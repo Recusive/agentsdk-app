@@ -16,7 +16,7 @@ export default function HomePage(): React.JSX.Element {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className="max-w-[1200px] mx-auto px-8">
+      <main className="relative max-w-[1000px] mx-auto px-[10px] border-x border-border">
         <Hero />
         <InstallSection />
         <FeaturesSection />

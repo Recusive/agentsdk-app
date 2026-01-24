@@ -53,6 +53,12 @@
   --input: #C4A98B;
   --ring: #E07A6B;
 
+  /* Tab active background */
+  --tab-active-bg: var(--card-bg);
+
+  /* Border faint for corner decorations */
+  --border-faint: var(--border);
+
   /* Brand colors as CSS variables for direct use */
   --brand-oat: #E8E0D5;
   --brand-clay: #C4A98B;
@@ -81,6 +87,8 @@
   --card: oklch(20% 0.012 55);
   --card-bg: oklch(20% 0.012 55);
   --card-foreground: oklch(92% 0.015 70);
+  --tab-active-bg: var(--card-bg);
+  --border-faint: var(--border);
   --popover: oklch(20% 0.012 55);
   --popover-foreground: oklch(92% 0.015 70);
   --primary: #E07A6B;
@@ -128,6 +136,7 @@
   --color-destructive: var(--destructive);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-tab-active-bg: var(--tab-active-bg);
 }
 
 @layer base {
@@ -277,5 +286,33 @@
 
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Themed scrollbar */
+  .scrollbar-themed {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+
+  .scrollbar-themed::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-themed::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-themed::-webkit-scrollbar-thumb {
+    background-color: var(--muted);
+    border-radius: 0;
+  }
+
+  .scrollbar-themed::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent);
+  }
+
+  .scrollbar-themed::-webkit-scrollbar-corner {
+    background: transparent;
   }
 }

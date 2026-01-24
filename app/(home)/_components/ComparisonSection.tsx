@@ -1,4 +1,5 @@
 import { SectionLabel } from '@/components/shared';
+import { SectionDivider } from '@/components/ui/section-divider';
 import {
   Table,
   TableBody,
@@ -35,10 +36,11 @@ const headers = ['Feature', 'agents-sdk', 'LangChain (Python)', 'LlamaIndex', 'R
 
 export function ComparisonSection(): React.JSX.Element {
   return (
-    <section className="py-16 border-b border-border">
-      <SectionLabel>How we compare</SectionLabel>
-      <div className="mt-8 overflow-x-auto">
-        <Table className="w-full text-sm">
+    <section className="pb-[30px]">
+      <div className="max-w-[900px] mx-auto">
+        <SectionLabel>How we compare</SectionLabel>
+        <div className="mt-8 overflow-x-auto">
+          <Table className="w-full text-sm">
           <TableHeader>
             <TableRow>
               {headers.map((header, idx) => (
@@ -80,8 +82,10 @@ export function ComparisonSection(): React.JSX.Element {
               </TableRow>
             ))}
           </TableBody>
-        </Table>
+          </Table>
+        </div>
       </div>
+      <SectionDivider className="mt-[30px]" />
     </section>
   );
 }

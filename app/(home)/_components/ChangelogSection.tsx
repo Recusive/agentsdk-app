@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
+import { SectionDivider } from '@/components/ui/section-divider';
 import { Badge } from '@/components/ui/badge';
 import { changelog } from '../_lib/data';
 import type { ChangelogEntry } from '../_lib/types';
@@ -27,19 +28,20 @@ function getTagStyles(tag: ChangelogEntry['tag']): { background: string; color: 
 
 export function ChangelogSection(): React.JSX.Element {
   return (
-    <section className="py-16 border-b border-border">
-      <div className="flex justify-between items-end mb-8">
-        <SectionLabel>Releases</SectionLabel>
-        <Link
-          href="#"
-          className="font-mono text-[13px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-foreground"
-        >
-          View full changelog
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
+    <section className="pb-[30px]">
+      <div className="max-w-[900px] mx-auto">
+        <div className="flex justify-between items-end mb-8">
+          <SectionLabel>Releases</SectionLabel>
+          <Link
+            href="#"
+            className="font-mono text-[13px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-foreground"
+          >
+            View full changelog
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
 
-      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
         {changelog.map((entry, idx) => {
           const tagStyles = getTagStyles(entry.tag);
           return (
@@ -91,7 +93,9 @@ export function ChangelogSection(): React.JSX.Element {
             </div>
           );
         })}
+        </div>
       </div>
+      <SectionDivider className="mt-[30px]" />
     </section>
   );
 }

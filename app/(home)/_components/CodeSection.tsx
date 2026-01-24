@@ -1,10 +1,12 @@
 import { SectionLabel, CodeBlock, CodeLine, Kw, Str, Fn, Typ, Cmt } from '@/components/shared';
+import { SectionDivider } from '@/components/ui/section-divider';
 
 export function CodeSection(): React.JSX.Element {
   return (
-    <section className="py-16 border-b border-border">
-      <SectionLabel>Quick Start</SectionLabel>
-      <div className="grid grid-cols-2 gap-8 mt-8">
+    <section className="pb-[30px]">
+      <div className="max-w-[900px] mx-auto">
+        <SectionLabel>Quick Start</SectionLabel>
+        <div className="grid grid-cols-2 gap-8 mt-8">
         {/* main.rs */}
         <CodeBlock filename="main.rs">
           <CodeLine num={1}>
@@ -97,7 +99,9 @@ export function CodeSection(): React.JSX.Element {
           <CodeLine num={14}>openai = []</CodeLine>
           <CodeLine num={15}>ollama = []</CodeLine>
         </CodeBlock>
+        </div>
       </div>
+      <SectionDivider className="mt-[30px]" />
     </section>
   );
 }

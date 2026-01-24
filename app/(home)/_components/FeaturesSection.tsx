@@ -8,6 +8,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
+import { SectionDivider } from '@/components/ui/section-divider';
 import { features } from '../_lib/data';
 
 const iconMap: Record<string, LucideIcon> = {
@@ -21,12 +22,13 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function FeaturesSection(): React.JSX.Element {
   return (
-    <section className="py-16 border-b border-border">
-      <SectionLabel>Why agents-sdk</SectionLabel>
-      <div
-        className="grid grid-cols-3 gap-px mt-8 rounded-xl overflow-hidden border border-border"
-        style={{ background: 'var(--border)' }}
-      >
+    <section className="pb-[30px]">
+      <div className="max-w-[900px] mx-auto">
+        <SectionLabel>Why agents-sdk</SectionLabel>
+        <div
+          className="grid grid-cols-3 gap-px mt-8 rounded-xl overflow-hidden border border-border"
+          style={{ background: 'var(--border)' }}
+        >
         {features.map((feature, idx) => {
           const IconComponent = iconMap[feature.icon];
           return (
@@ -46,7 +48,9 @@ export function FeaturesSection(): React.JSX.Element {
             </div>
           );
         })}
+        </div>
       </div>
+      <SectionDivider className="mt-[30px]" />
     </section>
   );
 }

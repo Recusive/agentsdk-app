@@ -1,11 +1,13 @@
 import { SectionLabel, ArrowDownIcon } from '@/components/shared';
+import { SectionDivider } from '@/components/ui/section-divider';
 import { architectureLayers, architectureLegend } from '../_lib/data';
 
 export function ArchitectureSection(): React.JSX.Element {
   return (
-    <section className="py-16 border-b border-border">
-      <SectionLabel>Architecture</SectionLabel>
-      <div className="bg-card-bg border border-border rounded-2xl p-12 mt-8">
+    <section className="pb-[30px]">
+      <div className="max-w-[900px] mx-auto">
+        <SectionLabel>Architecture</SectionLabel>
+        <div className="bg-card-bg border border-border rounded-2xl p-12 mt-8">
         <div className="flex flex-col gap-4 max-w-[800px] mx-auto">
           {architectureLayers.map((layer, layerIdx) => (
             <div key={layerIdx}>
@@ -60,7 +62,9 @@ export function ArchitectureSection(): React.JSX.Element {
             </div>
           ))}
         </div>
+        </div>
       </div>
+      <SectionDivider className="mt-[30px]" />
     </section>
   );
 }
