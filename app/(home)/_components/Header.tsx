@@ -17,7 +17,7 @@ export function Header(): React.JSX.Element {
           {/* Logo */}
           <div className="flex items-center gap-2 font-mono text-sm text-muted">
             <OrbitLogo className="h-7 w-7 sm:h-[32px] sm:w-[32px] text-accent" />
-            <span className="hidden sm:inline">/</span>
+            <span>/</span>
             <span className="text-foreground">AGENTS-SDK</span>
           </div>
 
