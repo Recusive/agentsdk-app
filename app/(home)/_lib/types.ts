@@ -17,6 +17,27 @@ export interface BenchmarkData {
   bars: BenchmarkBar[];
 }
 
+export interface RadarMetricPoint {
+  metric: string;
+  agentsSdk: number;
+  langchain: number;
+  llamaindex: number;
+  fullMark: number;
+}
+
+export interface BenchmarkMetric {
+  label: string;
+  key: string;
+  value: string;
+  unit: string;
+  comparison: string;
+  rawValues: {
+    agentsSdk: number;
+    langchain: number;
+    llamaindex: number;
+  };
+}
+
 export interface ChangelogEntry {
   version: string;
   date: string;
@@ -63,4 +84,10 @@ export interface ArchitectureLayer {
 export interface LegendItem {
   color: string;
   label: string;
+}
+
+export interface NavLink {
+  label: string;
+  href: string;
+  external?: boolean;
 }

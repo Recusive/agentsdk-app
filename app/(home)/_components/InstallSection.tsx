@@ -31,11 +31,10 @@ export function InstallSection(): React.JSX.Element {
         <div className="grid grid-cols-2 gap-16">
           {/* Install command */}
           <div>
-            <SectionLabel>Add to Cargo.toml</SectionLabel>
+            <SectionLabel>Get Started</SectionLabel>
             <InputGroup className="max-w-[380px]">
               <InputGroupText>
-                <span className="text-muted">$</span>&nbsp;cargo add{' '}
-                <span className="text-accent">agents-sdk</span>
+                <span className="text-muted">$</span>&nbsp;cargo add&nbsp;<span className="text-accent">agents-sdk</span>
               </InputGroupText>
               <InputGroupAddon align="inline-end">
                 <InputGroupButton

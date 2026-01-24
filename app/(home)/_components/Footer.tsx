@@ -12,11 +12,12 @@ export function Footer(): React.JSX.Element {
           <div className="flex gap-6">
             {footerLinks.map((link) => (
               <Link
-                key={link}
-                href="#"
+                key={link.label}
+                href={link.href}
+                {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
                 className="text-muted no-underline transition-colors duration-200 hover:text-foreground"
               >
-                {link}
+                {link.label}
               </Link>
             ))}
           </div>

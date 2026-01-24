@@ -1,88 +1,188 @@
+'use client';
+
+import { Check, X, Circle } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
 import { SectionDivider } from '@/components/ui/section-divider';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 import { comparisonData } from '../_lib/data';
 import type { ComparisonValue } from '../_lib/types';
 
-function ComparisonIndicator({ data }: { data: ComparisonValue }): React.JSX.Element {
+function StatusBadge({ data }: { data: ComparisonValue }): React.JSX.Element {
   if (typeof data === 'string') {
-    return <span>{data}</span>;
+    return (
+      <span className="font-mono text-[13px] text-foreground-secondary">
+        {data}
+      </span>
+    );
   }
 
-  const icons = {
-    check: { symbol: '✓', color: 'var(--brand-olive)' },
-    cross: { symbol: '✗', color: 'var(--muted)' },
-    partial: { symbol: '◐', color: 'var(--brand-clay)' },
+  const configs = {
+    check: {
+      icon: Check,
+      bg: 'rgba(139, 155, 122, 0.12)',
+      border: 'var(--brand-olive)',
+      color: 'var(--brand-olive)',
+    },
+    cross: {
+      icon: X,
+      bg: 'rgba(139, 115, 85, 0.08)',
+      border: 'var(--border)',
+      color: 'var(--muted)',
+    },
+    partial: {
+      icon: Circle,
+      bg: 'rgba(196, 169, 139, 0.12)',
+      border: 'var(--brand-clay)',
+      color: 'var(--brand-clay)',
+    },
   };
 
-  const { symbol, color } = icons[data.type];
+  const config = configs[data.type];
+  const Icon = config.icon;
 
   return (
-    <span>
-      <span style={{ color }}>{symbol}</span>
-      {data.label && <span className="ml-1.5">{data.label}</span>}
+    <span className="inline-flex items-center gap-1.5">
+      <span
+        className="inline-flex items-center justify-center w-5 h-5 rounded-full"
+        style={{
+          background: config.bg,
+          border: `1px solid ${config.border}`,
+        }}
+      >
+        <Icon
+          className="w-3 h-3"
+          style={{ color: config.color }}
+          strokeWidth={data.type === 'partial' ? 0 : 2.5}
+          fill={data.type === 'partial' ? config.color : 'none'}
+        />
+      </span>
+      {data.label && (
+        <span className="font-mono text-[12px] text-muted">{data.label}</span>
+      )}
     </span>
   );
 }
 
-const headers = ['Feature', 'agents-sdk', 'LangChain (Python)', 'LlamaIndex', 'Rig (Rust)'];
+const columns = [
+  { key: 'feature', label: 'Feature', highlight: false },
+  { key: 'agentsSdk', label: 'agents-sdk', highlight: true },
+  { key: 'langchain', label: 'LangChain', highlight: false },
+  { key: 'llamaindex', label: 'LlamaIndex', highlight: false },
+  { key: 'rig', label: 'Rig', highlight: false },
+] as const;
 
 export function ComparisonSection(): React.JSX.Element {
   return (
     <section className="pb-[30px]">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>How we compare</SectionLabel>
-        <div className="mt-8 overflow-x-auto">
-          <Table className="w-full text-sm">
-          <TableHeader>
-            <TableRow>
-              {headers.map((header, idx) => (
-                <TableHead
-                  key={header}
-                  className="text-left px-5 py-4 font-mono text-xs font-medium uppercase tracking-[0.5px] border-b border-border"
-                  style={{
-                    color: idx === 1 ? 'var(--accent)' : 'var(--muted)',
-                    background: idx === 1 ? 'rgba(224, 122, 107, 0.08)' : 'var(--card-bg)',
-                    borderRadius: idx === 0 ? '8px 0 0 0' : idx === 4 ? '0 8px 0 0' : '0',
-                  }}
-                >
-                  {header}
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {comparisonData.map((row, rowIdx) => (
-              <TableRow key={rowIdx}>
-                <TableCell className="px-5 py-4 border-b border-border font-medium text-foreground">
-                  {row.feature}
-                </TableCell>
-                <TableCell
-                  className="px-5 py-4 border-b border-border text-foreground-secondary"
-                  style={{ background: 'rgba(224, 122, 107, 0.04)' }}
-                >
-                  <ComparisonIndicator data={row.agentsSdk} />
-                </TableCell>
-                <TableCell className="px-5 py-4 border-b border-border text-foreground-secondary">
-                  <ComparisonIndicator data={row.langchain} />
-                </TableCell>
-                <TableCell className="px-5 py-4 border-b border-border text-foreground-secondary">
-                  <ComparisonIndicator data={row.llamaindex} />
-                </TableCell>
-                <TableCell className="px-5 py-4 border-b border-border text-foreground-secondary">
-                  <ComparisonIndicator data={row.rig} />
-                </TableCell>
-              </TableRow>
+
+        <div className="mt-8 border border-border rounded-xl overflow-hidden bg-card-bg">
+          {/* Header */}
+          <div
+            className="grid border-b border-border"
+            style={{ gridTemplateColumns: '1.4fr repeat(4, 1fr)' }}
+          >
+            {columns.map((col) => (
+              <div
+                key={col.key}
+                className={`
+                  px-5 py-4 font-mono text-[11px] uppercase tracking-[1px] font-medium text-left
+                  ${col.highlight ? 'text-accent' : 'text-muted'}
+                `}
+                style={{
+                  background: col.highlight
+                    ? 'rgba(224, 122, 107, 0.15)'
+                    : 'transparent',
+                }}
+              >
+                {col.label}
+                {col.highlight && (
+                  <span className="block text-[9px] tracking-normal normal-case text-accent/60 mt-0.5">
+                    Rust
+                  </span>
+                )}
+              </div>
             ))}
-          </TableBody>
-          </Table>
+          </div>
+
+          {/* Rows */}
+          <div>
+            {comparisonData.map((row, rowIdx) => (
+              <div
+                key={rowIdx}
+                className="grid transition-colors duration-150 hover:bg-background/50"
+                style={{ gridTemplateColumns: '1.4fr repeat(4, 1fr)' }}
+              >
+                {/* Feature name */}
+                <div className="px-5 py-4 font-medium text-[13px] text-foreground flex items-center border-b border-border/50">
+                  {row.feature}
+                </div>
+
+                {/* agents-sdk (highlighted) */}
+                <div
+                  className="px-5 py-4 flex items-center border-b border-border/50"
+                  style={{ background: 'rgba(224, 122, 107, 0.08)' }}
+                >
+                  <StatusBadge data={row.agentsSdk} />
+                </div>
+
+                {/* LangChain */}
+                <div className="px-5 py-4 flex items-center border-b border-border/50">
+                  <StatusBadge data={row.langchain} />
+                </div>
+
+                {/* LlamaIndex */}
+                <div className="px-5 py-4 flex items-center border-b border-border/50">
+                  <StatusBadge data={row.llamaindex} />
+                </div>
+
+                {/* Rig */}
+                <div className="px-5 py-4 flex items-center border-b border-border/50">
+                  <StatusBadge data={row.rig} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Footer legend */}
+          <div className="px-5 py-4 border-t border-border/50 flex items-center justify-center gap-6">
+            <div className="flex items-center gap-2">
+              <span
+                className="inline-flex items-center justify-center w-4 h-4 rounded-full"
+                style={{
+                  background: 'rgba(139, 155, 122, 0.12)',
+                  border: '1px solid var(--brand-olive)',
+                }}
+              >
+                <Check className="w-2.5 h-2.5" style={{ color: 'var(--brand-olive)' }} strokeWidth={2.5} />
+              </span>
+              <span className="font-mono text-[10px] text-muted">Supported</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                className="inline-flex items-center justify-center w-4 h-4 rounded-full"
+                style={{
+                  background: 'rgba(196, 169, 139, 0.12)',
+                  border: '1px solid var(--brand-clay)',
+                }}
+              >
+                <Circle className="w-2.5 h-2.5" fill="var(--brand-clay)" style={{ color: 'var(--brand-clay)' }} strokeWidth={0} />
+              </span>
+              <span className="font-mono text-[10px] text-muted">Partial</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                className="inline-flex items-center justify-center w-4 h-4 rounded-full"
+                style={{
+                  background: 'rgba(139, 115, 85, 0.08)',
+                  border: '1px solid var(--border)',
+                }}
+              >
+                <X className="w-2.5 h-2.5" style={{ color: 'var(--muted)' }} strokeWidth={2.5} />
+              </span>
+              <span className="font-mono text-[10px] text-muted">Not available</span>
+            </div>
+          </div>
         </div>
       </div>
       <SectionDivider className="mt-[30px]" />

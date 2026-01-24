@@ -2,10 +2,13 @@ import type {
   Feature,
   Provider,
   BenchmarkData,
+  BenchmarkMetric,
+  RadarMetricPoint,
   ChangelogEntry,
   ComparisonRow,
   ArchitectureLayer,
   LegendItem,
+  NavLink,
 } from './types';
 
 // ============================================================================
@@ -50,7 +53,7 @@ export const providers: Provider[] = [
   { name: 'Anthropic', icon: 'layers' },
   { name: 'Gemini', icon: 'hexagon' },
   { name: 'Ollama', icon: 'square' },
-  { name: 'Groq', icon: 'circle-dot' },
+  { name: 'Grok', icon: 'circle-dot' },
   { name: 'Mistral', icon: 'box' },
   { name: 'Local', icon: 'cpu' },
 ];
@@ -88,6 +91,85 @@ export const benchmarks: BenchmarkData[] = [
       { name: 'LangChain', value: '680', percentage: 8, variant: 'langchain' },
       { name: 'LlamaIndex', value: '920', percentage: 11, variant: 'llamaindex' },
     ],
+  },
+];
+
+// Radar chart data - normalized scores (higher = better)
+// Latency & Memory are inverted (100 - normalized value) since lower is better
+export const radarChartData: RadarMetricPoint[] = [
+  {
+    metric: 'Speed',
+    agentsSdk: 98,
+    langchain: 2,
+    llamaindex: 3,
+    fullMark: 100,
+  },
+  {
+    metric: 'Memory',
+    agentsSdk: 95,
+    langchain: 5,
+    llamaindex: 25,
+    fullMark: 100,
+  },
+  {
+    metric: 'Throughput',
+    agentsSdk: 100,
+    langchain: 8,
+    llamaindex: 11,
+    fullMark: 100,
+  },
+  {
+    metric: 'Type Safety',
+    agentsSdk: 100,
+    langchain: 20,
+    llamaindex: 20,
+    fullMark: 100,
+  },
+  {
+    metric: 'Bundle Size',
+    agentsSdk: 97,
+    langchain: 3,
+    llamaindex: 4,
+    fullMark: 100,
+  },
+];
+
+export const benchmarkMetrics: BenchmarkMetric[] = [
+  {
+    label: 'Cold Start',
+    key: 'latency',
+    value: '2.3',
+    unit: 'ms',
+    comparison: '47x faster',
+    rawValues: {
+      agentsSdk: 2.3,
+      langchain: 108,
+      llamaindex: 89,
+    },
+  },
+  {
+    label: 'Memory',
+    key: 'memory',
+    value: '12',
+    unit: 'MB',
+    comparison: '18x lighter',
+    rawValues: {
+      agentsSdk: 12,
+      langchain: 218,
+      llamaindex: 164,
+    },
+  },
+  {
+    label: 'Throughput',
+    key: 'throughput',
+    value: '8.4k',
+    unit: 'req/s',
+    comparison: '12x faster',
+    rawValues: {
+      agentsSdk: 8400,
+      langchain: 680,
+      llamaindex: 920,
+    },
   },
 ];
 
@@ -258,6 +340,16 @@ export const architectureLegend: LegendItem[] = [
   { color: 'var(--brand-olive)', label: 'Optional storage backends' },
 ];
 
-export const navLinks = ['Docs', 'Examples', 'crates.io', 'GitHub'];
+export const navLinks: NavLink[] = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+];
 
-export const footerLinks = ['Docs', 'crates.io', 'GitHub', 'Discord'];
+export const footerLinks: NavLink[] = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+  { label: 'Discord', href: 'https://discord.gg/recursive-labs', external: true },
+];

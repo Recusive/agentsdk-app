@@ -298,9 +298,9 @@ export function Terminal({
     >
       <div className="flex flex-col gap-y-2 border-b border-border p-3 shrink-0">
         <div className="flex flex-row gap-x-2">
-          <div className="h-2.5 w-2.5 rounded-full bg-accent" />
-          <div className="h-2.5 w-2.5 rounded-full bg-muted" />
-          <div className="h-2.5 w-2.5 rounded-full bg-muted" />
+          <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </div>
       </div>
       <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-themed p-4">

@@ -59,6 +59,13 @@
   /* Border faint for corner decorations */
   --border-faint: var(--border);
 
+  /* Chart colors for Recharts */
+  --chart-1: #E07A6B;
+  --chart-2: #C4A98B;
+  --chart-3: #9B8AA6;
+  --chart-4: #8B9B7A;
+  --chart-5: #7A6B8A;
+
   /* Brand colors as CSS variables for direct use */
   --brand-oat: #E8E0D5;
   --brand-clay: #C4A98B;
@@ -99,6 +106,13 @@
   --input: oklch(30% 0.02 55);
   --ring: #E07A6B;
 
+  /* Chart colors stay the same in dark mode */
+  --chart-1: #E07A6B;
+  --chart-2: #C4A98B;
+  --chart-3: #9B8AA6;
+  --chart-4: #8B9B7A;
+  --chart-5: #7A6B8A;
+
   /* Brand colors stay the same in dark mode */
   --brand-oat: #E8E0D5;
   --brand-clay: #C4A98B;
@@ -137,6 +151,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-tab-active-bg: var(--tab-active-bg);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 }
 
 @layer base {
@@ -314,5 +333,25 @@
 
   .scrollbar-themed::-webkit-scrollbar-corner {
     background: transparent;
+  }
+}
+
+/* Infinite marquee scroll animation */
+.marquee-scroll {
+  /* 7 cards × (72px + 16px gap) = 616px per set */
+  animation: marquee 10s linear infinite;
+}
+
+.marquee-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Exact width of one set: 7 cards × 72px + 7 gaps × 16px = 616px */
+    transform: translateX(-616px);
   }
 }

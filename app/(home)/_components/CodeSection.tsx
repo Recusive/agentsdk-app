@@ -1,6 +1,45 @@
 import { SectionLabel, CodeBlock, CodeLine, Kw, Str, Fn, Typ, Cmt } from '@/components/shared';
 import { SectionDivider } from '@/components/ui/section-divider';
 
+const mainRsCode = `use agents_sdk::{Agent, Tool};
+
+// Define a tool with derive macro
+#[derive(Tool)]
+struct SearchTool {
+    query: String,
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let agent = Agent::builder()
+        .model("claude-sonnet-4")
+        .tool(SearchTool::default())
+        .build()?;
+
+    let response = agent
+        .run("Find recent Rust news")
+        .await?;
+
+    println!("{}", response);
+    Ok(())
+}`;
+
+const cargoTomlCode = `[package]
+name = "my-agent"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+agents-sdk = "0.4"
+tokio = { version = "1", features = ["full"] }
+
+# Optional: enable specific providers
+[features]
+default = ["anthropic"]
+anthropic = []
+openai = []
+ollama = []`;
+
 export function CodeSection(): React.JSX.Element {
   return (
     <section className="pb-[30px]">
@@ -8,7 +47,7 @@ export function CodeSection(): React.JSX.Element {
         <SectionLabel>Quick Start</SectionLabel>
         <div className="grid grid-cols-2 gap-8 mt-8">
         {/* main.rs */}
-        <CodeBlock filename="main.rs">
+        <CodeBlock filename="main.rs" code={mainRsCode}>
           <CodeLine num={1}>
             <Kw>use</Kw> agents_sdk::{'{'}Agent, Tool{'}'};
           </CodeLine>
@@ -67,7 +106,7 @@ export function CodeSection(): React.JSX.Element {
         </CodeBlock>
 
         {/* Cargo.toml */}
-        <CodeBlock filename="Cargo.toml">
+        <CodeBlock filename="Cargo.toml" code={cargoTomlCode}>
           <CodeLine num={1}>[package]</CodeLine>
           <CodeLine num={2}>
             name = <Str>&quot;my-agent&quot;</Str>
