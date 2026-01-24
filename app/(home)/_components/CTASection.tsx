@@ -27,7 +27,7 @@ function CTACard({ icon, title, description, href, accent }: CTACardProps): Reac
   return (
     <Link
       href={href}
-      className="group relative flex flex-col p-6 rounded-xl border border-border bg-background transition-all duration-300 hover:bg-card-bg hover:border-accent/40 hover:scale-[1.02]"
+      className="group relative flex flex-col p-4 sm:p-6 rounded-xl border border-border bg-background transition-all duration-300 hover:bg-card-bg hover:border-accent/40 sm:hover:scale-[1.02]"
     >
       {/* Accent gradient overlay on hover */}
       <div
@@ -41,7 +41,7 @@ function CTACard({ icon, title, description, href, accent }: CTACardProps): Reac
 
       {/* Icon */}
       <div
-        className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 transition-colors duration-300"
+        className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-300"
         style={{
           background: accent ? 'rgba(224, 122, 107, 0.12)' : 'rgba(196, 169, 139, 0.12)',
           color: accent ? 'var(--accent)' : 'var(--muted)',
@@ -64,23 +64,23 @@ function CTACard({ icon, title, description, href, accent }: CTACardProps): Reac
 
 export function CTASection(): React.JSX.Element {
   return (
-    <section className="py-[30px]">
+    <section className="py-6 sm:py-[30px]">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>Get Started</SectionLabel>
 
         {/* Header */}
-        <div className="mt-6 mb-8">
-          <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+        <div className="mt-4 sm:mt-6 mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
             Start building with{' '}
             <span className="text-accent">Agents SDK</span>
           </h2>
-          <p className="text-[15px] text-muted mt-3 max-w-[460px]">
+          <p className="text-[14px] sm:text-[15px] text-muted mt-2 sm:mt-3 max-w-[460px]">
             Everything you need to build, test, and deploy AI agents with Rust.
           </p>
         </div>
 
         {/* CTA Cards Grid */}
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <CTACard
             icon={<BookOpen className="h-5 w-5" />}
             title="Documentation"

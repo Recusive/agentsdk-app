@@ -65,7 +65,7 @@ function LayerBox({
 
   return (
     <div
-      className="group relative flex-1 min-w-0 rounded-lg py-4 px-4 text-center transition-all duration-300 hover:scale-[1.03] cursor-default"
+      className="group relative flex-1 min-w-0 rounded-lg py-3 px-3 sm:py-4 sm:px-4 text-center transition-all duration-300 sm:hover:scale-[1.03] cursor-default"
       style={{
         background: styles.bg,
         border: `1px solid ${styles.border}`,
@@ -80,10 +80,10 @@ function LayerBox({
           }}
         />
       )}
-      <div className="font-mono text-[13px] font-medium text-foreground truncate">
+      <div className="font-mono text-[11px] sm:text-[13px] font-medium text-foreground truncate">
         {name}
       </div>
-      <div className="font-mono text-[11px] text-muted mt-1 truncate opacity-70 group-hover:opacity-100 transition-opacity">
+      <div className="font-mono text-[9px] sm:text-[11px] text-muted mt-1 truncate opacity-70 group-hover:opacity-100 transition-opacity">
         {sub}
       </div>
     </div>
@@ -145,7 +145,7 @@ function LayerRow({
 
   return (
     <div
-      className="relative rounded-xl p-5 transition-all duration-300"
+      className="relative rounded-xl p-3 sm:p-5 transition-all duration-300"
       style={{
         background: layerType === 'sdk'
           ? 'linear-gradient(135deg, rgba(224, 122, 107, 0.04) 0%, transparent 100%)'
@@ -153,32 +153,34 @@ function LayerRow({
       }}
     >
       {/* Layer label with indicator */}
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
         <div
-          className="w-2.5 h-2.5 rounded-full shrink-0"
+          className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0"
           style={{ background: getIndicatorColor() }}
         />
-        <span className="font-mono text-[11px] uppercase tracking-[1.5px] text-muted font-medium">
+        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[1.5px] text-muted font-medium">
           {label}
         </span>
         {layerType === 'sdk' && (
-          <span className="font-mono text-[9px] uppercase tracking-wide text-accent/60 ml-1">
+          <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wide text-accent/60 ml-1">
             (core)
           </span>
         )}
       </div>
 
-      {/* Boxes grid */}
-      <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${boxes.length}, 1fr)` }}>
-        {boxes.map((box, idx) => (
-          <LayerBox
-            key={idx}
-            name={box.name}
-            sub={box.sub}
-            highlight={box.highlight}
-            layerType={layerType}
-          />
-        ))}
+      {/* Boxes grid - scrollable on mobile */}
+      <div className="overflow-x-auto -mx-3 px-3 sm:mx-0 sm:px-0">
+        <div className="grid gap-2 sm:gap-3 min-w-max sm:min-w-0" style={{ gridTemplateColumns: `repeat(${boxes.length}, minmax(80px, 1fr))` }}>
+          {boxes.map((box, idx) => (
+            <LayerBox
+              key={idx}
+              name={box.name}
+              sub={box.sub}
+              highlight={box.highlight}
+              layerType={layerType}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -186,11 +188,11 @@ function LayerRow({
 
 export function ArchitectureSection(): React.JSX.Element {
   return (
-    <section className="pb-[30px]">
+    <section className="pb-6 sm:pb-[30px]">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>Architecture</SectionLabel>
 
-        <div className="bg-card-bg border border-border rounded-xl p-6 mt-6 overflow-hidden">
+        <div className="bg-card-bg border border-border rounded-xl p-3 sm:p-6 mt-4 sm:mt-6 overflow-hidden">
           {/* Architecture diagram */}
           <div className="space-y-0">
             {architectureLayers.map((layer, idx) => (

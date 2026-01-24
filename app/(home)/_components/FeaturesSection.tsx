@@ -22,11 +22,11 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function FeaturesSection(): React.JSX.Element {
   return (
-    <section className="pb-[30px]">
+    <section className="pb-6 sm:pb-[30px]">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>Why agents-sdk</SectionLabel>
         <div
-          className="grid grid-cols-3 gap-px mt-8 rounded-xl overflow-hidden border border-border"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px mt-6 sm:mt-8 rounded-xl overflow-hidden border border-border"
           style={{ background: 'var(--border)' }}
         >
         {features.map((feature, idx) => {
@@ -34,10 +34,10 @@ export function FeaturesSection(): React.JSX.Element {
           return (
             <div
               key={idx}
-              className="bg-background p-8 transition-colors duration-200 hover:bg-card-bg"
+              className="bg-background p-5 sm:p-6 lg:p-8 transition-colors duration-200 hover:bg-card-bg"
             >
-              <div className="mb-4 text-accent">
-                {IconComponent && <IconComponent className="h-6 w-6" />}
+              <div className="mb-3 sm:mb-4 text-accent">
+                {IconComponent && <IconComponent className="h-5 w-5 sm:h-6 sm:w-6" />}
               </div>
               <h3 className="font-mono text-sm font-medium mb-2 text-foreground">
                 {feature.title}
@@ -50,7 +50,7 @@ export function FeaturesSection(): React.JSX.Element {
         })}
         </div>
       </div>
-      <SectionDivider className="mt-[30px]" />
+      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

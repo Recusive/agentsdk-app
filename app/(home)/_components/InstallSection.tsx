@@ -26,13 +26,13 @@ export function InstallSection(): React.JSX.Element {
   };
 
   return (
-    <section className="py-[30px]">
+    <section className="py-6 sm:py-[30px]">
       <div className="max-w-[900px] mx-auto">
-        <div className="grid grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           {/* Install command */}
           <div>
             <SectionLabel>Get Started</SectionLabel>
-            <InputGroup className="max-w-[380px]">
+            <InputGroup className="w-full sm:max-w-[380px]">
               <InputGroupText>
                 <span className="text-muted">$</span>&nbsp;cargo add&nbsp;<span className="text-accent">agents-sdk</span>
               </InputGroupText>
@@ -52,7 +52,7 @@ export function InstallSection(): React.JSX.Element {
         </div>
       </div>
       {/* Full-width separator with corner decorations */}
-      <SectionDivider className="mt-[30px]" />
+      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

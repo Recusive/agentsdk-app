@@ -8,8 +8,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://agentsdk.dev"),
   title: {
-    default: "AgentSDK - A Rust SDK for AI Agents | Recursive Labs",
-    template: "%s | AgentSDK",
+    default: "Agents SDK",
+    template: "%s | Agents SDK",
   },
   description:
     "Type-safe, async-first primitives for building production AI agents. Orchestrate models, define tools, and manage state with zero runtime overhead.",
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://agentsdk.dev",
-    siteName: "AgentSDK",
-    title: "AgentSDK - A Rust SDK for AI Agents",
+    siteName: "Agents SDK",
+    title: "Agents SDK - A Rust SDK for AI Agents",
     description:
       "Type-safe, async-first primitives for building production AI agents. Orchestrate models, define tools, and manage state with zero runtime overhead.",
     images: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AgentSDK - A Rust SDK for AI Agents",
+    title: "Agents SDK - A Rust SDK for AI Agents",
     description:
       "Type-safe, async-first primitives for building production AI agents.",
     images: ["/og-image.png"],

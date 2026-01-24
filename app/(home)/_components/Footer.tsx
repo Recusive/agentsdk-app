@@ -5,11 +5,11 @@ import { SectionDivider } from '@/components/ui/section-divider';
 export function Footer(): React.JSX.Element {
   return (
     <footer className="bg-background">
-      <div className="max-w-[1000px] mx-auto px-[10px] border-x border-border">
+      <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border">
         <SectionDivider />
-        <div className="py-8 flex justify-between items-center text-[13px] text-muted">
+        <div className="py-6 sm:py-8 flex flex-col sm:flex-row sm:justify-between items-center gap-4 text-[13px] text-muted">
           <div>© 2026 Recursive Labs</div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {footerLinks.map((link) => (
               <Link
                 key={link.label}

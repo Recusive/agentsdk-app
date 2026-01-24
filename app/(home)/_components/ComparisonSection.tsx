@@ -72,11 +72,13 @@ const columns = [
 
 export function ComparisonSection(): React.JSX.Element {
   return (
-    <section className="pb-[30px]">
+    <section className="pb-6 sm:pb-[30px]">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>How we compare</SectionLabel>
 
-        <div className="mt-8 border border-border rounded-xl overflow-hidden bg-card-bg">
+        {/* Scrollable container on mobile */}
+        <div className="mt-6 sm:mt-8 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
+          <div className="min-w-[600px] sm:min-w-0 border border-border rounded-xl overflow-hidden bg-card-bg">
           {/* Header */}
           <div
             className="grid border-b border-border"
@@ -86,7 +88,7 @@ export function ComparisonSection(): React.JSX.Element {
               <div
                 key={col.key}
                 className={`
-                  px-5 py-4 font-mono text-[11px] uppercase tracking-[1px] font-medium text-left
+                  px-3 py-3 sm:px-5 sm:py-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[1px] font-medium text-left
                   ${col.highlight ? 'text-accent' : 'text-muted'}
                 `}
                 style={{
@@ -114,30 +116,30 @@ export function ComparisonSection(): React.JSX.Element {
                 style={{ gridTemplateColumns: '1.4fr repeat(4, 1fr)' }}
               >
                 {/* Feature name */}
-                <div className="px-5 py-4 font-medium text-[13px] text-foreground flex items-center border-b border-border/50">
+                <div className="px-3 py-3 sm:px-5 sm:py-4 font-medium text-[12px] sm:text-[13px] text-foreground flex items-center border-b border-border/50">
                   {row.feature}
                 </div>
 
                 {/* agents-sdk (highlighted) */}
                 <div
-                  className="px-5 py-4 flex items-center border-b border-border/50"
+                  className="px-3 py-3 sm:px-5 sm:py-4 flex items-center border-b border-border/50"
                   style={{ background: 'rgba(224, 122, 107, 0.08)' }}
                 >
                   <StatusBadge data={row.agentsSdk} />
                 </div>
 
                 {/* LangChain */}
-                <div className="px-5 py-4 flex items-center border-b border-border/50">
+                <div className="px-3 py-3 sm:px-5 sm:py-4 flex items-center border-b border-border/50">
                   <StatusBadge data={row.langchain} />
                 </div>
 
                 {/* LlamaIndex */}
-                <div className="px-5 py-4 flex items-center border-b border-border/50">
+                <div className="px-3 py-3 sm:px-5 sm:py-4 flex items-center border-b border-border/50">
                   <StatusBadge data={row.llamaindex} />
                 </div>
 
                 {/* Rig */}
-                <div className="px-5 py-4 flex items-center border-b border-border/50">
+                <div className="px-3 py-3 sm:px-5 sm:py-4 flex items-center border-b border-border/50">
                   <StatusBadge data={row.rig} />
                 </div>
               </div>
@@ -145,7 +147,7 @@ export function ComparisonSection(): React.JSX.Element {
           </div>
 
           {/* Footer legend */}
-          <div className="px-5 py-4 border-t border-border/50 flex items-center justify-center gap-6">
+          <div className="px-3 py-3 sm:px-5 sm:py-4 border-t border-border/50 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <div className="flex items-center gap-2">
               <span
                 className="inline-flex items-center justify-center w-4 h-4 rounded-full"
@@ -184,8 +186,9 @@ export function ComparisonSection(): React.JSX.Element {
             </div>
           </div>
         </div>
+        </div>
       </div>
-      <SectionDivider className="mt-[30px]" />
+      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

@@ -215,20 +215,20 @@ export function BenchmarksSection(): React.JSX.Element {
   };
 
   return (
-    <section className="pb-[30px]">
+    <section className="pb-6 sm:pb-[30px]">
       <div className="max-w-[900px] mx-auto">
-        <div className="flex justify-between items-end mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2 mb-6 sm:mb-8">
           <SectionLabel>Performance</SectionLabel>
-          <span className="font-mono text-xs text-muted">
+          <span className="font-mono text-[10px] sm:text-xs text-muted">
             M3 Max, 64GB RAM · Claude Sonnet 4 · 1000 iterations
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {benchmarkMetrics.map((metric) => (
             <div
               key={metric.key}
-              className="bg-card-bg border border-border rounded-xl p-6"
+              className="bg-card-bg border border-border rounded-xl p-4 sm:p-6"
             >
               {/* Header */}
               <div className="font-mono text-[11px] uppercase tracking-[1px] text-muted mb-1">
@@ -277,7 +277,7 @@ export function BenchmarksSection(): React.JSX.Element {
           ))}
         </div>
       </div>
-      <SectionDivider className="mt-[30px]" />
+      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

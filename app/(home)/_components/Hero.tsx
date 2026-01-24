@@ -15,41 +15,65 @@ const asciiSdk = `███████╗██████╗ ██╗  █�
 ███████║██████╔╝██║  ██╗
 ╚══════╝╚═════╝ ╚═╝  ╚═╝`;
 
+// Combined single-line ASCII for mobile (AGENTS + SDK side by side)
+const asciiCombined = ` █████╗  ██████╗ ███████╗███╗   ██╗████████╗███████╗    ███████╗██████╗ ██╗  ██╗
+██╔══██╗██╔════╝ ██╔════╝████╗  ██║╚══██╔══╝██╔════╝    ██╔════╝██╔══██╗██║ ██╔╝
+███████║██║  ███╗█████╗  ██╔██╗ ██║   ██║   ███████╗    ███████╗██║  ██║█████╔╝
+██╔══██║██║   ██║██╔══╝  ██║╚██╗██║   ██║   ╚════██║    ╚════██║██║  ██║██╔═██╗
+██║  ██║╚██████╔╝███████╗██║ ╚████║   ██║   ███████║    ███████║██████╔╝██║  ██╗
+╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚══════╝    ╚══════╝╚═════╝ ╚═╝  ╚═╝`;
+
+
 export function Hero(): React.JSX.Element {
   return (
-    <section className="pt-16 pb-12">
-      <div className="max-w-[900px] mx-auto grid grid-cols-[auto_1fr] gap-12 items-start">
-        {/* ASCII Art Logo */}
-        <div>
-        <div className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative">
-          {/* Shadow layer */}
-          <span className="text-muted opacity-40">
-            {asciiAgents}
-          </span>
-          {/* Foreground layer */}
-          <span className="absolute top-0 left-0 text-foreground">
-            {asciiAgents}
-          </span>
+    <section className="pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12">
+      <div className="max-w-[900px] mx-auto flex flex-col lg:grid lg:grid-cols-[auto_1fr] gap-6 lg:gap-12 items-start">
+        {/* ASCII Art Logo - hidden on mobile */}
+        <div className="hidden lg:block">
+          <div className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative">
+            {/* Shadow layer */}
+            <span className="text-muted opacity-40">
+              {asciiAgents}
+            </span>
+            {/* Foreground layer */}
+            <span className="absolute top-0 left-0 text-foreground">
+              {asciiAgents}
+            </span>
+          </div>
+          {/* SDK ASCII Art */}
+          <div className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mt-1">
+            <span className="text-muted opacity-40">
+              {asciiSdk}
+            </span>
+            <span className="absolute top-0 left-0 text-foreground">
+              {asciiSdk}
+            </span>
+          </div>
+          {/* Tagline */}
+          <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent mt-4 font-medium">
+            A Rust SDK for AI Agents
+          </p>
         </div>
-        {/* SDK ASCII Art */}
-        <div className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mt-1">
-          <span className="text-muted opacity-40">
-            {asciiSdk}
-          </span>
-          <span className="absolute top-0 left-0 text-foreground">
-            {asciiSdk}
-          </span>
-        </div>
-        {/* Tagline */}
-        <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent mt-4 font-medium">
-          A Rust SDK for AI Agents
-        </p>
-      </div>
 
-      {/* Terminal Demo with Tabs */}
-      <div className="pt-2 flex flex-col items-end">
-        <Tabs defaultValue="install" className="w-full max-w-[500px]">
-          <TabsList variant="line" className="w-full justify-start">
+        {/* Mobile/Tablet: Combined single-line ASCII (AGENTS SDK side by side) */}
+        <div className="lg:hidden w-full overflow-x-auto">
+          <div className="font-mono text-[5.5px] sm:text-[7px] md:text-[9px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative flex justify-center min-w-fit">
+            <span className="text-muted opacity-40">
+              {asciiCombined}
+            </span>
+            <span className="absolute text-foreground">
+              {asciiCombined}
+            </span>
+          </div>
+          <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[1px] text-accent mt-3 text-center font-medium">
+            A Rust SDK for AI Agents
+          </p>
+        </div>
+
+        {/* Terminal Demo with Tabs */}
+        <div className="pt-2 flex flex-col items-center lg:items-end w-full">
+          <Tabs defaultValue="install" className="w-full max-w-[500px]">
+            <TabsList variant="line" className="w-full justify-start overflow-x-auto">
             <TabsTrigger value="install">Install</TabsTrigger>
             <TabsTrigger value="crates">Crates</TabsTrigger>
             <TabsTrigger value="tools">Tools</TabsTrigger>
@@ -126,7 +150,7 @@ export function Hero(): React.JSX.Element {
               <AnimatedSpan className="text-accent">Active: anthropic/claude-sonnet-4-20250514</AnimatedSpan>
             </Terminal>
           </TabsContent>
-        </Tabs>
+          </Tabs>
         </div>
       </div>
     </section>

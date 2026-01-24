@@ -37,7 +37,7 @@ export function ThemeToggle(): React.JSX.Element {
       checked={isChecked}
       onCheckedChange={handleCheckedChange}
       aria-label="Toggle dark mode"
-      className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[4px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:bg-accent data-[state=unchecked]:bg-muted/40"
+      className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[4px] bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {/* Icons on track */}
       <Sun

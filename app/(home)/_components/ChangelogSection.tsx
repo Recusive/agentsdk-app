@@ -46,7 +46,7 @@ function ReleaseCard({
   const tagConfig = getTagConfig(entry.tag);
 
   return (
-    <div className="relative flex gap-6">
+    <div className="relative flex gap-4 sm:gap-6">
       {/* Timeline line and dot */}
       <div className="flex flex-col items-center">
         <div
@@ -69,13 +69,13 @@ function ReleaseCard({
       {/* Content */}
       <div className="flex-1 pb-8">
         {/* Header row */}
-        <div className="flex items-start gap-4 mb-3">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[17px] font-semibold text-foreground">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 mb-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="font-mono text-[15px] sm:text-[17px] font-semibold text-foreground">
               {entry.version}
             </span>
             <span
-              className="font-mono text-[10px] uppercase tracking-[0.5px] px-2 py-1 rounded"
+              className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.5px] px-1.5 sm:px-2 py-0.5 sm:py-1 rounded"
               style={{
                 background: tagConfig.bg,
                 color: tagConfig.color,
@@ -85,20 +85,20 @@ function ReleaseCard({
               {entry.tag}
             </span>
           </div>
-          <span className="font-mono text-[11px] text-muted mt-1">
+          <span className="font-mono text-[10px] sm:text-[11px] text-muted sm:mt-1">
             {entry.date}
           </span>
         </div>
 
         {/* Title */}
-        <h4 className="text-[14px] font-medium text-foreground mb-3">
+        <h4 className="text-[13px] sm:text-[14px] font-medium text-foreground mb-3">
           {entry.title}
         </h4>
 
         {/* Changes */}
         <ul className="space-y-2">
           {entry.changes.map((change, idx) => (
-            <li key={idx} className="flex items-start gap-2.5 text-[13px] text-muted">
+            <li key={idx} className="flex items-start gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] text-muted">
               <span
                 className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
                 style={{ background: 'var(--accent-secondary)' }}
@@ -114,22 +114,22 @@ function ReleaseCard({
 
 export function ChangelogSection(): React.JSX.Element {
   return (
-    <section className="pb-[30px]">
+    <section className="pb-6 sm:pb-[30px]">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-6 sm:mb-8">
           <SectionLabel>Releases</SectionLabel>
           <Link
             href="#"
-            className="font-mono text-[12px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
+            className="font-mono text-[11px] sm:text-[12px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
           >
             View full changelog
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           </Link>
         </div>
 
         {/* Timeline */}
-        <div className="bg-card-bg border border-border rounded-xl p-6 pl-8">
+        <div className="bg-card-bg border border-border rounded-xl p-4 pl-5 sm:p-6 sm:pl-8">
           {changelog.map((entry, idx) => (
             <ReleaseCard
               key={idx}
@@ -139,7 +139,7 @@ export function ChangelogSection(): React.JSX.Element {
           ))}
         </div>
       </div>
-      <SectionDivider className="mt-[30px]" />
+      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }
