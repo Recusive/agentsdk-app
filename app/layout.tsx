@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://agentsdk.dev"),
+  metadataBase: new URL("https://www.agentsdk.build"),
   title: {
     default: "Agents SDK",
     template: "%s | Agents SDK",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://agentsdk.dev",
+    url: "https://www.agentsdk.build",
     siteName: "Agents SDK",
     title: "Agents SDK - A Rust SDK for AI Agents",
     description:
@@ -64,8 +64,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
