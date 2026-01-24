@@ -1,68 +1,66 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { Button } from '@/components/ui/button';
-import { useEffect, useState } from 'react';
-
-function ThemeIcon({ className }: { className?: string }): React.JSX.Element {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4V20ZM22 12C22 17.5228 17.5228 22 12 22C11.6252 22 11.2549 21.9793 10.8901 21.939C5.88912 21.3862 2 17.148 2 12C2 6.85205 5.88912 2.61382 10.8901 2.06098C11.2549 2.02066 11.6252 2 12 2C17.5228 2 22 6.47715 22 12Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
+import { useEffect, useState, useRef } from 'react';
+import { Sun, Moon } from 'lucide-react';
+import * as SwitchPrimitive from '@radix-ui/react-switch';
 
 export function ThemeToggle(): React.JSX.Element {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  const isFirstRender = useRef(true);
 
-  // Avoid hydration mismatch by only rendering after mount
+  // Sync with theme on mount
   useEffect(() => {
-    // Using a function to avoid the set-state-in-effect warning
-    const handleMount = (): void => {
-      setMounted(true);
-    };
-    handleMount();
-  }, []);
+    setMounted(true);
+    setIsChecked(theme === 'dark');
+    isFirstRender.current = false;
+  }, [theme]);
 
-  const handleToggle = (): void => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
+  const handleCheckedChange = (checked: boolean): void => {
+    setIsChecked(checked);
+    // Small delay to let animation play before theme changes
+    setTimeout(() => {
+      setTheme(checked ? 'dark' : 'light');
+    }, 50);
   };
 
   if (!mounted) {
-    // Return a placeholder with the same dimensions to avoid layout shift
     return (
-      <Button
-        variant="ghost"
-        size="icon"
-        className="w-9 h-9 rounded-lg border border-border text-muted"
-        disabled
-      >
-        <span className="h-4 w-4" />
-      </Button>
+      <div className="relative h-6 w-11 rounded-[4px] bg-muted/20" />
     );
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={handleToggle}
-      className="w-9 h-9 rounded-lg border border-border text-muted hover:text-foreground transition-colors"
+    <SwitchPrimitive.Root
+      checked={isChecked}
+      onCheckedChange={handleCheckedChange}
+      aria-label="Toggle dark mode"
+      className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[4px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:bg-accent data-[state=unchecked]:bg-muted/40"
     >
-      <ThemeIcon className="h-4 w-4" />
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      {/* Icons on track */}
+      <Sun
+        className="absolute left-1 h-3 w-3 pointer-events-none transition-opacity duration-200"
+        style={{
+          opacity: isChecked ? 0.4 : 0.7,
+          color: isChecked ? 'var(--background)' : 'var(--foreground)',
+        }}
+        aria-hidden="true"
+      />
+      <Moon
+        className="absolute right-1 h-3 w-3 pointer-events-none transition-opacity duration-200"
+        style={{
+          opacity: isChecked ? 0.7 : 0.4,
+          color: isChecked ? 'var(--background)' : 'var(--foreground)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Thumb */}
+      <SwitchPrimitive.Thumb
+        className="pointer-events-none block h-5 w-5 rounded-[4px] bg-background shadow-sm transition-transform duration-200 ease-out data-[state=unchecked]:translate-x-0.5 data-[state=checked]:translate-x-[22px]"
+      />
+    </SwitchPrimitive.Root>
   );
 }
