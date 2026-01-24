@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { BlogCard } from "./BlogCard";
 import { BlogList } from "./BlogList";
 
 export const metadata: Metadata = {

@@ -1,28 +1,20 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Brand Colors */
-  --color-brand-oat: #e8e0d5;
-  --color-brand-clay: #c4a98b;
-  --color-brand-sand: #d4c5b5;
-  --color-brand-coral: #e07a6b;
-  --color-brand-brown: #8b7355;
-  --color-brand-dark-brown: #5c4f3d;
-  --color-brand-headline: #3d3630;
-  --color-brand-heather: #9b8aa6;
-  --color-brand-olive: #8b9b7a;
-  --color-brand-fig: #7a6b8a;
-
-  /* Semantic Colors - Light (default) */
-  --color-background: #e8e0d5;
-  --color-background-secondary: #d4c5b5;
-  --color-foreground: #3d3630;
-  --color-foreground-secondary: #5c4f3d;
-  --color-muted: #8b7355;
-  --color-accent: #e07a6b;
-  --color-accent-secondary: #c4a98b;
-  --color-border: #c4a98b;
-  --color-card-bg: #f5efe7;
+  /* Brand Colors - exact values from AgentsSDKPage.tsx */
+  --color-brand-oat: #E8E0D5;
+  --color-brand-clay: #C4A98B;
+  --color-brand-sand: #D4C5B5;
+  --color-brand-coral: #E07A6B;
+  --color-brand-brown: #8B7355;
+  --color-brand-dark-brown: #5C4F3D;
+  --color-brand-headline: #3D3630;
+  --color-brand-heather: #9B8AA6;
+  --color-brand-olive: #8B9B7A;
+  --color-brand-fig: #7A6B8A;
 
   /* Typography */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -30,24 +22,117 @@
 
   /* Spacing & Sizing */
   --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Dark mode overrides */
+/* Light mode (default) - exact values from AgentsSDKPage.tsx */
+:root {
+  --background: #E8E0D5;
+  --background-secondary: #D4C5B5;
+  --foreground: #3D3630;
+  --foreground-secondary: #5C4F3D;
+  --muted: #8B7355;
+  --muted-foreground: #8B7355;
+  --accent: #E07A6B;
+  --accent-secondary: #C4A98B;
+  --accent-foreground: #ffffff;
+  --border: #C4A98B;
+  --card: #F5EFE7;
+  --card-bg: #F5EFE7;
+  --card-foreground: #3D3630;
+  --popover: #F5EFE7;
+  --popover-foreground: #3D3630;
+  --primary: #E07A6B;
+  --primary-foreground: #ffffff;
+  --secondary: #C4A98B;
+  --secondary-foreground: #3D3630;
+  --destructive: #E07A6B;
+  --input: #C4A98B;
+  --ring: #E07A6B;
+
+  /* Brand colors as CSS variables for direct use */
+  --brand-oat: #E8E0D5;
+  --brand-clay: #C4A98B;
+  --brand-sand: #D4C5B5;
+  --brand-coral: #E07A6B;
+  --brand-brown: #8B7355;
+  --brand-dark-brown: #5C4F3D;
+  --brand-headline: #3D3630;
+  --brand-heather: #9B8AA6;
+  --brand-olive: #8B9B7A;
+  --brand-fig: #7A6B8A;
+}
+
+/* Dark mode - exact values from AgentsSDKPage.tsx */
 .dark {
-  --color-background: oklch(18% 0.012 55);
-  --color-background-secondary: oklch(22% 0.015 55);
-  --color-foreground: oklch(92% 0.015 70);
-  --color-foreground-secondary: oklch(75% 0.02 65);
-  --color-muted: oklch(55% 0.025 55);
-  --color-accent: #e07a6b;
-  --color-accent-secondary: #c4a98b;
-  --color-border: oklch(30% 0.02 55);
-  --color-card-bg: oklch(20% 0.012 55);
+  --background: oklch(18% 0.012 55);
+  --background-secondary: oklch(22% 0.015 55);
+  --foreground: oklch(92% 0.015 70);
+  --foreground-secondary: oklch(75% 0.02 65);
+  --muted: oklch(55% 0.025 55);
+  --muted-foreground: oklch(55% 0.025 55);
+  --accent: #E07A6B;
+  --accent-secondary: #C4A98B;
+  --accent-foreground: #ffffff;
+  --border: oklch(30% 0.02 55);
+  --card: oklch(20% 0.012 55);
+  --card-bg: oklch(20% 0.012 55);
+  --card-foreground: oklch(92% 0.015 70);
+  --popover: oklch(20% 0.012 55);
+  --popover-foreground: oklch(92% 0.015 70);
+  --primary: #E07A6B;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(30% 0.02 55);
+  --secondary-foreground: oklch(92% 0.015 70);
+  --destructive: #E07A6B;
+  --input: oklch(30% 0.02 55);
+  --ring: #E07A6B;
+
+  /* Brand colors stay the same in dark mode */
+  --brand-oat: #E8E0D5;
+  --brand-clay: #C4A98B;
+  --brand-sand: #D4C5B5;
+  --brand-coral: #E07A6B;
+  --brand-brown: #8B7355;
+  --brand-dark-brown: #5C4F3D;
+  --brand-headline: #3D3630;
+  --brand-heather: #9B8AA6;
+  --brand-olive: #8B9B7A;
+  --brand-fig: #7A6B8A;
+}
+
+/* Map shadcn variables to our theme */
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-bg: var(--card-bg);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    @apply border-border outline-ring/50;
   }
 
   html {
@@ -55,28 +140,30 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    @apply bg-background text-foreground;
     font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+    min-height: 100vh;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
-    color: var(--color-foreground);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+    color: var(--foreground);
   }
 }
 
 @layer components {
   .section-label {
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-foreground);
+    letter-spacing: 1px;
+    color: var(--foreground);
     font-weight: 500;
+    margin-bottom: 16px;
   }
 
   .prose {
@@ -87,7 +174,7 @@
     font-size: 1.875rem;
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--color-foreground);
+    color: var(--foreground);
     margin-bottom: 1rem;
     margin-top: 2rem;
   }
@@ -96,7 +183,7 @@
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: -0.025em;
-    color: var(--color-foreground);
+    color: var(--foreground);
     margin-bottom: 0.75rem;
     margin-top: 1.5rem;
   }
@@ -104,19 +191,19 @@
   .prose h3 {
     font-size: 1.25rem;
     font-weight: 600;
-    color: var(--color-foreground);
+    color: var(--foreground);
     margin-bottom: 0.5rem;
     margin-top: 1rem;
   }
 
   .prose p {
-    color: var(--color-foreground-secondary);
+    color: var(--foreground-secondary);
     line-height: 1.625;
     margin-bottom: 1rem;
   }
 
   .prose a {
-    color: var(--color-accent);
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 4px;
     transition: opacity 0.2s;
@@ -129,14 +216,14 @@
   .prose code {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    background-color: var(--color-background-secondary);
+    background-color: var(--background-secondary);
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
   }
 
   .prose pre {
-    background-color: var(--color-card-bg);
-    border: 1px solid var(--color-border);
+    background-color: var(--card);
+    border: 1px solid var(--border);
     border-radius: 0.5rem;
     padding: 1rem;
     overflow-x: auto;
@@ -151,7 +238,7 @@
     list-style-type: disc;
     list-style-position: inside;
     margin-bottom: 1rem;
-    color: var(--color-foreground-secondary);
+    color: var(--foreground-secondary);
   }
 
   .prose ul > li {
@@ -162,7 +249,7 @@
     list-style-type: decimal;
     list-style-position: inside;
     margin-bottom: 1rem;
-    color: var(--color-foreground-secondary);
+    color: var(--foreground-secondary);
   }
 
   .prose ol > li {
@@ -170,10 +257,10 @@
   }
 
   .prose blockquote {
-    border-left: 4px solid var(--color-accent);
+    border-left: 4px solid var(--accent);
     padding-left: 1rem;
     font-style: italic;
-    color: var(--color-muted);
+    color: var(--muted);
     margin: 1rem 0;
   }
 }

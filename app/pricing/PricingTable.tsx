@@ -100,7 +100,7 @@ function PricingCard({ tier }: PricingCardProps): React.JSX.Element {
       <ul className="space-y-3 mb-8">
         {tier.features.map((feature) => (
           <li key={feature} className="flex items-start gap-3 text-sm">
-            <Check className="h-4 w-4 text-brand-olive flex-shrink-0 mt-0.5" />
+            <Check className="h-4 w-4 text-brand-olive shrink-0 mt-0.5" />
             <span className="text-foreground-secondary">{feature}</span>
           </li>
         ))}

@@ -225,7 +225,7 @@ export async function generateMetadata({
   };
 }
 
-export function generateStaticParams(): Array<{ slug: string }> {
+export function generateStaticParams(): { slug: string }[] {
   return Object.keys(blogPosts).map((slug) => ({ slug }));
 }
 

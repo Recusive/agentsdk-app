@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import { ThemeProvider } from "@/components/providers";
 
 import "./globals.css";
 
@@ -92,7 +93,9 @@ export default function RootLayout({ children }: RootLayoutProps): React.JSX.Ele
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background font-sans text-foreground">
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

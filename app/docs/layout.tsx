@@ -59,7 +59,7 @@ function Header(): React.JSX.Element {
 
 function Sidebar(): React.JSX.Element {
   return (
-    <aside className="w-64 flex-shrink-0 border-r border-border">
+    <aside className="w-64 shrink-0 border-r border-border">
       <nav className="sticky top-[73px] p-6 space-y-8">
         {sidebarLinks.map((section) => (
           <div key={section.title}>
