@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Header, SectionLabel, SectionDivider } from "@/app/_shared/layout";
+import { MarkdownRenderer } from "@/app/_shared/code";
 import { getPostBySlug, getAllSlugs, getRelatedPosts } from "../_lib";
 
 interface BlogPostPageProps {
@@ -139,79 +140,7 @@ export default async function BlogPostPage({
 
         {/* Article Content Section */}
         <section className="py-8 sm:py-12 lg:px-[39px]">
-          <article className="prose max-w-3xl">
-            {post.content.split("\n\n").map((paragraph, index) => {
-              const trimmed = paragraph.trim();
-
-              if (trimmed.startsWith("## ")) {
-                return (
-                  <h2
-                    key={index}
-                    className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-3 mt-8 first:mt-0"
-                  >
-                    {trimmed.slice(3)}
-                  </h2>
-                );
-              }
-
-              if (trimmed.startsWith("### ")) {
-                return (
-                  <h3
-                    key={index}
-                    className="text-lg sm:text-xl font-semibold text-foreground mb-2 mt-6"
-                  >
-                    {trimmed.slice(4)}
-                  </h3>
-                );
-              }
-
-              if (trimmed.startsWith("```")) {
-                const lines = trimmed.split("\n");
-                const lang = lines[0]?.slice(3) ?? "";
-                const code = lines.slice(1, -1).join("\n");
-                return (
-                  <div key={index} className="my-6">
-                    {lang && (
-                      <div className="font-mono text-[10px] text-muted uppercase tracking-wide mb-2">
-                        {lang}
-                      </div>
-                    )}
-                    <pre className="bg-card-bg border border-border rounded-lg p-4 overflow-x-auto font-mono text-sm">
-                      <code>{code}</code>
-                    </pre>
-                  </div>
-                );
-              }
-
-              if (trimmed.startsWith("- ") || trimmed.startsWith("1. ")) {
-                const items = trimmed.split("\n");
-                const isOrdered = trimmed.startsWith("1. ");
-                const ListTag = isOrdered ? "ol" : "ul";
-                return (
-                  <ListTag
-                    key={index}
-                    className={`${isOrdered ? "list-decimal" : "list-disc"} list-inside space-y-2 mb-4 text-muted`}
-                  >
-                    {items.map((item, itemIndex) => (
-                      <li key={itemIndex} className="leading-relaxed">
-                        {item.replace(/^[-\d.]+\s+/, "")}
-                      </li>
-                    ))}
-                  </ListTag>
-                );
-              }
-
-              if (trimmed) {
-                return (
-                  <p key={index} className="text-muted leading-relaxed mb-4">
-                    {trimmed}
-                  </p>
-                );
-              }
-
-              return null;
-            })}
-          </article>
+          <MarkdownRenderer content={post.content} />
         </section>
 
         <SectionDivider />
