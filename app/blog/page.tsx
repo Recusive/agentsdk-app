@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-
+import Link from 'next/link';
+import { Header, SectionLabel } from '@/components/shared';
+import { SectionDivider } from '@/components/ui/section-divider';
 import { BlogList } from "./BlogList";
+import { getAllPosts } from '@/lib/blog';
+
+const asciiBlog = `██████╗ ██╗      ██████╗  ██████╗
+██╔══██╗██║     ██╔═══██╗██╔════╝
+██████╔╝██║     ██║   ██║██║  ███╗
+██╔══██╗██║     ██║   ██║██║   ██║
+██████╔╝███████╗╚██████╔╝╚██████╔╝
+╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝ `;
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -9,86 +18,94 @@ export const metadata: Metadata = {
     "News, updates, and insights about AgentSDK and the AI agents ecosystem.",
 };
 
-interface BlogPost {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  author: string;
-  tags: string[];
-}
-
-const blogPosts: BlogPost[] = [
-  {
-    slug: "introducing-agents-sdk",
-    title: "Introducing AgentSDK: A New Standard for AI Agents in Rust",
-    description:
-      "We're excited to announce AgentSDK, a type-safe, async-first SDK for building production AI agents in Rust.",
-    date: "2026-01-20",
-    author: "Recursive Labs",
-    tags: ["announcement", "release"],
-  },
-  {
-    slug: "multi-model-routing",
-    title: "Multi-Model Routing: Intelligent Task Distribution",
-    description:
-      "Learn how to leverage AgentSDK's built-in routing system to distribute tasks across multiple LLM providers.",
-    date: "2026-01-15",
-    author: "Engineering Team",
-    tags: ["tutorial", "architecture"],
-  },
-  {
-    slug: "performance-benchmarks",
-    title: "Why Rust? Performance Benchmarks vs Python Alternatives",
-    description:
-      "A deep dive into the performance characteristics of AgentSDK compared to LangChain and LlamaIndex.",
-    date: "2026-01-10",
-    author: "Engineering Team",
-    tags: ["performance", "benchmarks"],
-  },
+const footerLinks = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+  { label: 'Discord', href: 'https://discord.gg/recursive-labs', external: true },
 ];
 
-function Header(): React.JSX.Element {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
-        <Link href="/" className="flex items-center gap-2 font-mono text-sm">
-          <span className="text-accent text-lg">⬡</span>
-          <span className="text-muted">/</span>
-          <span className="text-foreground">agents-sdk</span>
-        </Link>
-        <nav className="flex items-center gap-6">
-          <Link href="/docs" className="text-muted hover:text-foreground text-sm transition-colors">
-            Docs
-          </Link>
-          <Link href="/blog" className="text-foreground text-sm transition-colors">
-            Blog
-          </Link>
-          <Link href="/pricing" className="text-muted hover:text-foreground text-sm transition-colors">
-            Pricing
-          </Link>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
 export default function BlogPage(): React.JSX.Element {
+  const blogPosts = getAllPosts();
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Header />
-      <main className="mx-auto max-w-4xl px-8 py-16">
-        <div className="mb-12">
-          <p className="section-label mb-4">Blog</p>
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground mb-4">
-            Latest Updates
+      <main className="relative max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border flex-1 flex flex-col">
+        {/* Blog Header Section */}
+        <section className="py-8 sm:py-12 lg:py-16 lg:px-[39px]">
+          {/* ASCII Art - Desktop */}
+          <div className="hidden sm:block">
+            <div className="font-mono text-[10px] sm:text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mb-4">
+              <span className="text-muted opacity-40">
+                {asciiBlog}
+              </span>
+              <span className="absolute top-0 left-0 text-foreground">
+                {asciiBlog}
+              </span>
+            </div>
+          </div>
+          {/* Mobile fallback */}
+          <h1 className="sm:hidden text-3xl font-semibold tracking-tight text-foreground mb-4">
+            Blog
           </h1>
-          <p className="text-lg text-muted max-w-2xl">
+          <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent font-medium mb-4">
+            Latest Updates
+          </p>
+          <p className="text-base sm:text-lg text-muted max-w-2xl">
             News, tutorials, and insights about AgentSDK and building AI agents in Rust.
           </p>
-        </div>
+        </section>
 
+        <SectionDivider />
+
+        {/* Blog Posts - each post is its own section */}
         <BlogList posts={blogPosts} />
+
+        <SectionDivider />
+
+        {/* CTA Section */}
+        <section className="py-12 sm:py-16 lg:py-20 lg:px-[39px] text-center">
+          <SectionLabel>Stay Updated</SectionLabel>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-4">
+            More Coming Soon
+          </h2>
+          <p className="text-base sm:text-lg text-muted max-w-xl mx-auto mb-8">
+            We&apos;re just getting started. Sign up to get notified when we publish new articles, tutorials, and release notes.
+          </p>
+          <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="you@example.com"
+              className="flex-1 px-4 py-3 bg-card-bg border border-border rounded-lg font-mono text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+            />
+            <button
+              type="submit"
+              className="px-6 py-3 bg-accent text-accent-foreground font-mono text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
+            >
+              Subscribe
+            </button>
+          </form>
+        </section>
+
+        <SectionDivider />
+
+        {/* Footer */}
+        <footer className="py-6 sm:py-8 flex flex-col sm:flex-row sm:justify-between items-center gap-4 text-[13px] text-muted">
+          <div>© 2026 Recursive Labs</div>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                className="text-muted no-underline transition-colors duration-200 hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </footer>
       </main>
     </div>
   );

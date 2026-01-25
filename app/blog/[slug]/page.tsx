@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Header, SectionLabel } from "@/components/shared";
+import { SectionDivider } from "@/components/ui/section-divider";
+import { getPostBySlug, getAllSlugs, getRelatedPosts } from "@/lib/blog";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -8,195 +11,12 @@ interface BlogPostPageProps {
   }>;
 }
 
-interface BlogPost {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  author: string;
-  content: string;
-}
-
-const blogPosts: Record<string, BlogPost> = {
-  "introducing-agents-sdk": {
-    slug: "introducing-agents-sdk",
-    title: "Introducing AgentSDK: A New Standard for AI Agents in Rust",
-    description:
-      "We're excited to announce AgentSDK, a type-safe, async-first SDK for building production AI agents in Rust.",
-    date: "2026-01-20",
-    author: "Recursive Labs",
-    content: `
-We're thrilled to announce AgentSDK, a new Rust SDK designed from the ground up for building production-grade AI agents.
-
-## Why Rust?
-
-When we started building AI agents at Recursive Labs, we quickly hit the limitations of existing Python-based solutions. Cold start times of 100ms+, memory usage in the hundreds of megabytes, and the constant fear of runtime type errors made it clear we needed a better foundation.
-
-Rust offered us everything we needed:
-- **Zero-cost abstractions** that compile down to highly optimized code
-- **Memory safety** without garbage collection overhead
-- **Fearless concurrency** with async/await and the tokio runtime
-- **Compile-time guarantees** that catch errors before they reach production
-
-## Key Features
-
-AgentSDK v0.4 includes:
-
-1. **Type-safe tool definitions** with derive macros
-2. **Multi-model routing** with automatic fallbacks
-3. **Built-in observability** via the tracing ecosystem
-4. **Streaming responses** with backpressure handling
-
-## Getting Started
-
-Add AgentSDK to your Cargo.toml:
-
-\`\`\`toml
-[dependencies]
-agents-sdk = "0.4"
-\`\`\`
-
-Then define your first agent:
-
-\`\`\`rust
-use agents_sdk::{Agent, Tool};
-
-#[derive(Tool)]
-struct SearchTool {
-    query: String,
-}
-
-#[tokio::main]
-async fn main() -> Result<()> {
-    let agent = Agent::builder()
-        .model("claude-sonnet-4")
-        .tool(SearchTool::default())
-        .build()?;
-
-    let response = agent
-        .run("Find recent Rust news")
-        .await?;
-
-    println!("{}", response);
-    Ok(())
-}
-\`\`\`
-
-## What's Next
-
-We're actively working on v0.5 which will include multi-agent orchestration, enabling agents to communicate and delegate tasks to each other.
-
-Stay tuned for more updates, and check out our [documentation](/docs) to get started today!
-    `.trim(),
-  },
-  "multi-model-routing": {
-    slug: "multi-model-routing",
-    title: "Multi-Model Routing: Intelligent Task Distribution",
-    description:
-      "Learn how to leverage AgentSDK's built-in routing system to distribute tasks across multiple LLM providers.",
-    date: "2026-01-15",
-    author: "Engineering Team",
-    content: `
-One of the most powerful features in AgentSDK v0.4 is the multi-model routing system. This guide will show you how to leverage it effectively.
-
-## Why Multi-Model Routing?
-
-Different LLM providers excel at different tasks. Claude is excellent for complex reasoning, GPT-4 handles creative tasks well, and local models can handle simple queries with zero latency.
-
-AgentSDK's Router trait lets you define custom routing logic to automatically select the best model for each task.
-
-## Basic Routing
-
-\`\`\`rust
-use agents_sdk::{Agent, Router, Model};
-
-struct CostAwareRouter;
-
-impl Router for CostAwareRouter {
-    fn select(&self, task: &Task) -> Model {
-        match task.complexity() {
-            Complexity::Simple => Model::Ollama("llama2"),
-            Complexity::Medium => Model::Anthropic("claude-haiku"),
-            Complexity::Complex => Model::Anthropic("claude-sonnet-4"),
-        }
-    }
-}
-\`\`\`
-
-## Automatic Fallbacks
-
-Configure fallback chains for resilience:
-
-\`\`\`rust
-let agent = Agent::builder()
-    .model("claude-sonnet-4")
-    .fallback("gpt-4")
-    .fallback("llama2")
-    .build()?;
-\`\`\`
-
-If Claude is unavailable, the agent automatically tries GPT-4, then falls back to local Llama2.
-
-Check out the [routing documentation](/docs) for more advanced patterns.
-    `.trim(),
-  },
-  "performance-benchmarks": {
-    slug: "performance-benchmarks",
-    title: "Why Rust? Performance Benchmarks vs Python Alternatives",
-    description:
-      "A deep dive into the performance characteristics of AgentSDK compared to LangChain and LlamaIndex.",
-    date: "2026-01-10",
-    author: "Engineering Team",
-    content: `
-We often get asked: why build an AI agent framework in Rust? The answer is performance.
-
-## Benchmark Methodology
-
-We tested three common operations across AgentSDK, LangChain, and LlamaIndex:
-- Cold start time
-- Memory usage at idle
-- Throughput (requests per second)
-
-All tests were run on an M3 Max MacBook Pro with 64GB RAM, using Claude Sonnet 4 as the backing model.
-
-## Results
-
-### Cold Start Latency
-- AgentSDK: **2.3ms**
-- LlamaIndex: 89ms
-- LangChain: 108ms
-
-That's a **47x improvement** over LangChain.
-
-### Memory Usage
-- AgentSDK: **12MB**
-- LlamaIndex: 164MB
-- LangChain: 218MB
-
-AgentSDK uses **18x less memory** than LangChain.
-
-### Throughput
-- AgentSDK: **8,400 req/s**
-- LlamaIndex: 920 req/s
-- LangChain: 680 req/s
-
-AgentSDK achieves **12x higher throughput**.
-
-## Why The Difference?
-
-The performance gap comes down to fundamental architectural differences:
-
-1. **No runtime type checking** - Rust catches errors at compile time
-2. **No garbage collection** - Predictable memory management
-3. **Zero-cost abstractions** - Traits compile to static dispatch
-4. **Native async** - tokio provides efficient green threads
-
-## Conclusion
-
-If you're building AI agents at scale, these performance characteristics matter. Check out our [getting started guide](/docs) to try AgentSDK today.
-    `.trim(),
-  },
-};
+const footerLinks = [
+  { label: "Docs", href: "/docs" },
+  { label: "crates.io", href: "https://crates.io/crates/agents-sdk", external: true },
+  { label: "GitHub", href: "https://github.com/recursive-labs/agents-sdk", external: true },
+  { label: "Discord", href: "https://discord.gg/recursive-labs", external: true },
+];
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -211,7 +31,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const resolvedParams = await params;
-  const post = blogPosts[resolvedParams.slug];
+  const post = getPostBySlug(resolvedParams.slug);
 
   if (!post) {
     return {
@@ -226,101 +46,103 @@ export async function generateMetadata({
 }
 
 export function generateStaticParams(): { slug: string }[] {
-  return Object.keys(blogPosts).map((slug) => ({ slug }));
-}
-
-function Header(): React.JSX.Element {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-4">
-        <Link href="/" className="flex items-center gap-2 font-mono text-sm">
-          <span className="text-accent text-lg">⬡</span>
-          <span className="text-muted">/</span>
-          <span className="text-foreground">agents-sdk</span>
-        </Link>
-        <nav className="flex items-center gap-6">
-          <Link href="/docs" className="text-muted hover:text-foreground text-sm transition-colors">
-            Docs
-          </Link>
-          <Link href="/blog" className="text-foreground text-sm transition-colors">
-            Blog
-          </Link>
-          <Link href="/pricing" className="text-muted hover:text-foreground text-sm transition-colors">
-            Pricing
-          </Link>
-        </nav>
-      </div>
-    </header>
-  );
+  return getAllSlugs().map((slug) => ({ slug }));
 }
 
 export default async function BlogPostPage({
   params,
 }: BlogPostPageProps): Promise<React.JSX.Element> {
   const resolvedParams = await params;
-  const post = blogPosts[resolvedParams.slug];
+  const post = getPostBySlug(resolvedParams.slug);
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-background text-foreground flex flex-col">
         <Header />
-        <main className="mx-auto max-w-4xl px-8 py-16 text-center">
-          <h1 className="text-4xl font-semibold text-foreground mb-4">
-            Post Not Found
-          </h1>
-          <p className="text-muted mb-8">
-            The blog post you&apos;re looking for doesn&apos;t exist.
-          </p>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Blog
-          </Link>
+        <main className="relative max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border flex-1 flex flex-col">
+          <section className="py-16 lg:px-[39px] text-center">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-foreground mb-4">
+              Post Not Found
+            </h1>
+            <p className="text-muted mb-8">
+              The blog post you&apos;re looking for doesn&apos;t exist.
+            </p>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Blog
+            </Link>
+          </section>
         </main>
       </div>
     );
   }
 
+  const relatedPosts = getRelatedPosts(post.slug);
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Header />
-      <main className="mx-auto max-w-3xl px-8 py-16">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-muted hover:text-foreground transition-colors mb-8"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Blog
-        </Link>
+      <main className="relative max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border flex-1 flex flex-col">
+        {/* Article Header Section */}
+        <section className="py-8 sm:py-12 lg:py-16 lg:px-[39px]">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-muted hover:text-foreground transition-colors mb-6 font-mono text-sm"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Blog
+          </Link>
 
-        <article>
-          <header className="mb-8">
-            <div className="flex items-center gap-3 mb-4">
-              <time dateTime={post.date} className="font-mono text-sm text-muted">
-                {formatDate(post.date)}
-              </time>
-              <span className="text-border">•</span>
-              <span className="font-mono text-sm text-muted">{post.author}</span>
-            </div>
+          <div className="flex items-center gap-3 mb-4">
+            <time
+              dateTime={post.date}
+              className="font-mono text-[11px] sm:text-xs text-muted uppercase tracking-wide"
+            >
+              {formatDate(post.date)}
+            </time>
+            <span className="text-border">·</span>
+            <span className="font-mono text-[11px] sm:text-xs text-muted">
+              {post.author}
+            </span>
+          </div>
 
-            <h1 className="text-4xl font-semibold tracking-tight text-foreground mb-4">
-              {post.title}
-            </h1>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-foreground mb-4">
+            {post.title}
+          </h1>
 
-            <p className="text-xl text-muted leading-relaxed">
-              {post.description}
-            </p>
-          </header>
+          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-3xl">
+            {post.description}
+          </p>
 
-          <div className="prose max-w-none">
+          <div className="flex flex-wrap gap-2 mt-6">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center rounded-md bg-card-bg border border-border px-2 py-0.5 font-mono text-[10px] sm:text-[11px] text-muted"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <SectionDivider />
+
+        {/* Article Content Section */}
+        <section className="py-8 sm:py-12 lg:px-[39px]">
+          <article className="prose max-w-3xl">
             {post.content.split("\n\n").map((paragraph, index) => {
               const trimmed = paragraph.trim();
 
               if (trimmed.startsWith("## ")) {
                 return (
-                  <h2 key={index} className="text-2xl font-semibold tracking-tight text-foreground mb-3 mt-8">
+                  <h2
+                    key={index}
+                    className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-3 mt-8 first:mt-0"
+                  >
                     {trimmed.slice(3)}
                   </h2>
                 );
@@ -328,7 +150,10 @@ export default async function BlogPostPage({
 
               if (trimmed.startsWith("### ")) {
                 return (
-                  <h3 key={index} className="text-xl font-semibold text-foreground mb-2 mt-6">
+                  <h3
+                    key={index}
+                    className="text-lg sm:text-xl font-semibold text-foreground mb-2 mt-6"
+                  >
                     {trimmed.slice(4)}
                   </h3>
                 );
@@ -336,11 +161,19 @@ export default async function BlogPostPage({
 
               if (trimmed.startsWith("```")) {
                 const lines = trimmed.split("\n");
+                const lang = lines[0]?.slice(3) ?? "";
                 const code = lines.slice(1, -1).join("\n");
                 return (
-                  <pre key={index} className="bg-card-bg border border-border rounded-lg p-4 overflow-x-auto my-4 font-mono text-sm">
-                    <code>{code}</code>
-                  </pre>
+                  <div key={index} className="my-6">
+                    {lang && (
+                      <div className="font-mono text-[10px] text-muted uppercase tracking-wide mb-2">
+                        {lang}
+                      </div>
+                    )}
+                    <pre className="bg-card-bg border border-border rounded-lg p-4 overflow-x-auto font-mono text-sm">
+                      <code>{code}</code>
+                    </pre>
+                  </div>
                 );
               }
 
@@ -349,7 +182,10 @@ export default async function BlogPostPage({
                 const isOrdered = trimmed.startsWith("1. ");
                 const ListTag = isOrdered ? "ol" : "ul";
                 return (
-                  <ListTag key={index} className={`${isOrdered ? "list-decimal" : "list-disc"} list-inside space-y-2 mb-4 text-foreground-secondary`}>
+                  <ListTag
+                    key={index}
+                    className={`${isOrdered ? "list-decimal" : "list-disc"} list-inside space-y-2 mb-4 text-muted`}
+                  >
                     {items.map((item, itemIndex) => (
                       <li key={itemIndex} className="leading-relaxed">
                         {item.replace(/^[-\d.]+\s+/, "")}
@@ -361,7 +197,7 @@ export default async function BlogPostPage({
 
               if (trimmed) {
                 return (
-                  <p key={index} className="text-foreground-secondary leading-relaxed mb-4">
+                  <p key={index} className="text-muted leading-relaxed mb-4">
                     {trimmed}
                   </p>
                 );
@@ -369,8 +205,65 @@ export default async function BlogPostPage({
 
               return null;
             })}
+          </article>
+        </section>
+
+        <SectionDivider />
+
+        {/* Related Posts Section */}
+        <section className="py-8 sm:py-12 lg:px-[39px]">
+          <SectionLabel>Related Posts</SectionLabel>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {relatedPosts.map((relatedPost) => (
+              <Link
+                key={relatedPost.slug}
+                href={`/blog/${relatedPost.slug}`}
+                className="group block p-4 sm:p-6 bg-card-bg border border-border rounded-lg hover:border-accent transition-colors"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <time
+                    dateTime={relatedPost.date}
+                    className="font-mono text-[10px] text-muted uppercase tracking-wide"
+                  >
+                    {formatDate(relatedPost.date)}
+                  </time>
+                </div>
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
+                  {relatedPost.title}
+                </h3>
+                <p className="text-sm text-muted line-clamp-2">
+                  {relatedPost.description}
+                </p>
+                <span className="inline-flex items-center gap-1 text-sm text-accent mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                  Read more
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </Link>
+            ))}
           </div>
-        </article>
+        </section>
+
+        <SectionDivider />
+
+        {/* Footer */}
+        <footer className="py-6 sm:py-8 flex flex-col sm:flex-row sm:justify-between items-center gap-4 text-[13px] text-muted">
+          <div>© 2026 Recursive Labs</div>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                {...(link.external && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+                className="text-muted no-underline transition-colors duration-200 hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </footer>
       </main>
     </div>
   );

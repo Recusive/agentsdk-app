@@ -1,6 +1,18 @@
 import Link from 'next/link';
-import { footerLinks } from '../_lib/data';
 import { SectionDivider } from '@/components/ui/section-divider';
+
+interface NavLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const footerLinks: NavLink[] = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+  { label: 'Discord', href: 'https://discord.gg/recursive-labs', external: true },
+];
 
 export function Footer(): React.JSX.Element {
   return (

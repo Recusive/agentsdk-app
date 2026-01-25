@@ -1,5 +1,5 @@
+import { Header, Footer } from '@/components/shared';
 import {
-  Header,
   Hero,
   InstallSection,
   FeaturesSection,
@@ -9,7 +9,6 @@ import {
   ChangelogSection,
   CodeSection,
   CTASection,
-  Footer,
 } from './(home)/_components';
 
 export default function HomePage(): React.JSX.Element {

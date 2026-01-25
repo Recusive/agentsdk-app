@@ -1,4 +1,3 @@
-export { Header } from './Header';
 export { Hero } from './Hero';
 export { InstallSection } from './InstallSection';
 export { ProvidersStrip } from './ProvidersStrip';
@@ -9,4 +8,3 @@ export { ComparisonSection } from './ComparisonSection';
 export { ChangelogSection } from './ChangelogSection';
 export { CodeSection } from './CodeSection';
 export { CTASection } from './CTASection';
-export { Footer } from './Footer';

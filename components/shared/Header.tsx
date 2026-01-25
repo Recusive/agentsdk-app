@@ -2,23 +2,55 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { ThemeToggle, OrbitLogo } from '@/components/shared';
+import { ThemeToggle } from './ThemeToggle';
+import { OrbitLogo } from './OrbitLogo';
 import { SectionDivider } from '@/components/ui/section-divider';
-import { navLinks } from '../_lib/data';
+
+const pageNames: Record<string, string> = {
+  '/blog': 'Blog',
+  '/docs': 'Docs',
+  '/pricing': 'Pricing',
+};
+
+interface NavLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const navLinks: NavLink[] = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+];
 
 export function Header(): React.JSX.Element {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Get current page name from pathname (e.g., /blog -> "Blog")
+  const currentPage = pageNames[pathname] ?? null;
 
   return (
     <header className="sticky top-0 bg-background z-50">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border">
         <div className="py-3 sm:py-4 flex justify-between items-center">
-          {/* Logo */}
+          {/* Logo + Breadcrumb */}
           <div className="flex items-center gap-2 font-mono text-sm text-muted">
-            <OrbitLogo className="h-7 w-7 sm:h-[32px] sm:w-[32px] text-accent" />
-            <span>/</span>
-            <span className="text-foreground">AGENTS-SDK</span>
+            <Link href="/" className="flex items-center gap-2 hover:text-foreground transition-colors">
+              <OrbitLogo className="h-7 w-7 sm:h-[32px] sm:w-[32px] text-accent" />
+              <span>/</span>
+              <span className="text-foreground">AGENTS-SDK</span>
+            </Link>
+            {currentPage && (
+              <>
+                <span>/</span>
+                <span className="text-foreground">{currentPage}</span>
+              </>
+            )}
           </div>
 
           {/* Desktop Navigation */}

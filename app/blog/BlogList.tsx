@@ -1,32 +1,30 @@
+import type { BlogPostMeta } from "@/lib/blog";
 import { BlogCard } from "./BlogCard";
-
-interface BlogPost {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
-  author: string;
-  tags: string[];
-}
+import { SectionDivider } from "@/components/ui/section-divider";
 
 interface BlogListProps {
-  posts: BlogPost[];
+  posts: BlogPostMeta[];
 }
 
 export function BlogList({ posts }: BlogListProps): React.JSX.Element {
   if (posts.length === 0) {
     return (
-      <div className="text-center py-16">
-        <p className="text-muted">No blog posts yet. Check back soon!</p>
+      <div className="text-center py-16 lg:px-[39px]">
+        <p className="text-muted font-mono text-sm">No blog posts yet. Check back soon!</p>
       </div>
     );
   }
 
   return (
-    <div className="divide-y divide-border">
-      {posts.map((post) => (
-        <BlogCard key={post.slug} {...post} />
+    <>
+      {posts.map((post, index) => (
+        <div key={post.slug}>
+          <section className="py-8 sm:py-12 lg:px-[39px]">
+            <BlogCard {...post} />
+          </section>
+          {index < posts.length - 1 && <SectionDivider />}
+        </div>
       ))}
-    </div>
+    </>
   );
 }
