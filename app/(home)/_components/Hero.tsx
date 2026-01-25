@@ -26,11 +26,31 @@ const asciiCombined = ` █████╗  ██████╗ ████�
 ██║  ██║╚██████╔╝███████╗██║ ╚████║   ██║   ███████║    ███████║██████╔╝██║  ██╗
 ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚══════╝    ╚══════╝╚═════╝ ╚═╝  ╚═╝`;
 
+/**
+ * Smooth ease-out curve for gentle deceleration
+ * Reference: Animation best practices guide
+ */
+const SMOOTH_EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+/** Helper to create transition style with proper easing */
+function createTransition(duration: number, delay: number = 0): React.CSSProperties {
+  return {
+    transition: `opacity ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms, transform ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms`,
+  };
+}
 
 export function Hero(): React.JSX.Element {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setMounted(true);
+      return;
+    }
+
     // Small delay to ensure browser paints initial state before animating
     const timer = setTimeout(() => {
       setMounted(true);
@@ -48,8 +68,8 @@ export function Hero(): React.JSX.Element {
             className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative"
             style={{
               opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translateY(0)' : 'translateY(16px)',
-              transition: 'opacity 0.7s ease-out, transform 0.7s ease-out',
+              transform: mounted ? 'none' : 'translateY(16px)',
+              ...createTransition(300),
             }}
           >
             {/* Shadow layer */}
@@ -66,8 +86,8 @@ export function Hero(): React.JSX.Element {
             className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mt-1"
             style={{
               opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translateY(0)' : 'translateY(16px)',
-              transition: 'opacity 0.7s ease-out 0.15s, transform 0.7s ease-out 0.15s',
+              transform: mounted ? 'none' : 'translateY(16px)',
+              ...createTransition(300, 100),
             }}
           >
             <span className="text-muted opacity-40">
@@ -82,8 +102,8 @@ export function Hero(): React.JSX.Element {
             className="font-mono text-[13px] uppercase tracking-[1px] text-accent mt-4 font-medium"
             style={{
               opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 0.5s ease-out 0.3s, transform 0.5s ease-out 0.3s',
+              transform: mounted ? 'none' : 'translateY(12px)',
+              ...createTransition(250, 200),
             }}
           >
             A Rust SDK for AI Agents
@@ -96,8 +116,8 @@ export function Hero(): React.JSX.Element {
             className="font-mono text-[5.5px] sm:text-[7px] md:text-[9px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative flex justify-center min-w-fit"
             style={{
               opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translateY(0)' : 'translateY(16px)',
-              transition: 'opacity 0.7s ease-out, transform 0.7s ease-out',
+              transform: mounted ? 'none' : 'translateY(16px)',
+              ...createTransition(300),
             }}
           >
             <span className="text-muted opacity-40">
@@ -111,8 +131,8 @@ export function Hero(): React.JSX.Element {
             className="font-mono text-[10px] sm:text-xs uppercase tracking-[1px] text-accent mt-3 text-center font-medium"
             style={{
               opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 0.5s ease-out 0.2s, transform 0.5s ease-out 0.2s',
+              transform: mounted ? 'none' : 'translateY(12px)',
+              ...createTransition(250, 150),
             }}
           >
             A Rust SDK for AI Agents
@@ -124,8 +144,8 @@ export function Hero(): React.JSX.Element {
           className="pt-2 flex flex-col items-center lg:items-end w-full"
           style={{
             opacity: mounted ? 1 : 0,
-            transform: mounted ? 'translateY(0)' : 'translateY(20px)',
-            transition: 'opacity 0.7s ease-out 0.2s, transform 0.7s ease-out 0.2s',
+            transform: mounted ? 'none' : 'translateY(20px)',
+            ...createTransition(300, 150),
           }}
         >
           <Tabs defaultValue="install" className="w-full max-w-[500px]">

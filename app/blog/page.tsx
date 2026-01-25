@@ -52,12 +52,12 @@ export default function BlogPage(): React.JSX.Element {
               Blog
             </h1>
           </FadeIn>
-          <FadeIn delay={100}>
+          <FadeIn delay={50}>
             <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent font-medium mb-4">
               Latest Updates
             </p>
           </FadeIn>
-          <FadeIn delay={200}>
+          <FadeIn delay={100}>
             <p className="text-base sm:text-lg text-muted max-w-2xl">
               News, tutorials, and insights about AgentSDK and building AI agents in Rust.
             </p>
