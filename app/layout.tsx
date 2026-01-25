@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { ThemeProvider } from "@/components/providers";
+import { ThemeProvider } from "@/app/_shared/theme";
 
 import "./globals.css";
 

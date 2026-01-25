@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from 'next/link';
-import { Header, SectionLabel } from '@/components/shared';
-import { FadeIn } from '@/components/ui/fade-in';
-import { SectionDivider } from '@/components/ui/section-divider';
-import { BlogList } from "./BlogList";
-import { getAllPosts } from '@/lib/blog';
+import { Header, SectionLabel, SectionDivider } from '@/app/_shared/layout';
+import { FadeIn } from '@/app/_shared/animation';
+import { BlogList } from "./_components";
+import { getAllPosts } from './_lib';
 
 const asciiBlog = `██████╗ ██╗      ██████╗  ██████╗
 ██╔══██╗██║     ██╔═══██╗██╔════╝

@@ -1,8 +1,7 @@
 export { Hero } from './Hero';
-export { InstallSection } from './InstallSection';
-export { ProvidersStrip } from './ProvidersStrip';
+export { InstallSection, ProvidersStrip } from './InstallSection';
 export { FeaturesSection } from './FeaturesSection';
-export { BenchmarksSection } from './BenchmarksSection';
+export { BenchmarksSection, MetricPieChart, MetricPieChartWrapper } from './BenchmarksSection';
 export { ArchitectureSection } from './ArchitectureSection';
 export { ComparisonSection } from './ComparisonSection';
 export { ChangelogSection } from './ChangelogSection';

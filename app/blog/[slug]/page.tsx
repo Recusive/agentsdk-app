@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Header, SectionLabel } from "@/components/shared";
-import { SectionDivider } from "@/components/ui/section-divider";
-import { getPostBySlug, getAllSlugs, getRelatedPosts } from "@/lib/blog";
+import { Header, SectionLabel, SectionDivider } from "@/app/_shared/layout";
+import { getPostBySlug, getAllSlugs, getRelatedPosts } from "../_lib";
 
 interface BlogPostPageProps {
   params: Promise<{

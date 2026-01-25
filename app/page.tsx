@@ -1,5 +1,4 @@
-import { Header, Footer } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
+import { Header, Footer, SectionDivider } from '@/app/_shared/layout';
 import {
   Hero,
   InstallSection,

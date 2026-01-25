@@ -48,9 +48,6 @@ function Header(): React.JSX.Element {
           <Link href="/blog" className="text-muted hover:text-foreground text-sm transition-colors">
             Blog
           </Link>
-          <Link href="/pricing" className="text-muted hover:text-foreground text-sm transition-colors">
-            Pricing
-          </Link>
         </nav>
       </div>
     </header>
