@@ -36,15 +36,14 @@ Orbit Rust SDK is an open-source AI agent backend that handles:
 
 ## Comparison
 
-| Feature             | Orbit SDK              | Claude Agent SDK  | Codex Agent SDK  | OpenCode               |
+| Feature             | Orbit SDK              | Claude Agent SDK  | Codex CLI        | OpenCode               |
 | ------------------- | ---------------------- | ----------------- | ---------------- | ---------------------- |
-| Language            | Rust                   | Python/TypeScript | Python           | TypeScript             |
+| Language            | Rust                   | Python/TypeScript | TypeScript       | TypeScript             |
 | Memory Usage        | ~20-50MB               | ~200-400MB        | ~150-300MB       | ~200-500MB             |
 | Startup Time        | <100ms                 | 1-2s              | 1-2s             | 1-3s                   |
 | Binary Distribution | Single static binary   | Runtime required  | Runtime required | Runtime required       |
 | Provider Agnostic   | ✅ All major providers | ❌ Anthropic only | ❌ OpenAI only   | ✅ All major providers |
-| Open Source         | ✅ MIT                 | ✅ MIT            | ✅ MIT           | ✅ MIT                 |
-| Native Desktop      | ✅ Tauri integration   | ❌                | ❌               | ❌                     |
+| Open Source         | ✅ MIT                 | ❌ Proprietary    | ✅ Apache 2.0    | ✅ MIT                 |
 | Tool Execution      | ✅ Parallel            | ✅ Sequential     | ✅ Sequential    | ✅ Sequential          |
 
 ## Installation
