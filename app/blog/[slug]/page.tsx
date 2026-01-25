@@ -3,7 +3,43 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Header, SectionLabel, SectionDivider } from '@/app/_shared/layout';
 import { MarkdownRenderer } from '@/app/_shared/code';
-import { getPostBySlug, getAllSlugs, getRelatedPosts } from '../_lib';
+import { getPostBySlug, getAllSlugs, getRelatedPosts, type BlogPost } from '../_lib';
+
+const BASE_URL = 'https://www.agentsdk.build';
+
+/**
+ * Generate JSON-LD structured data for a blog post.
+ * Helps search engines display rich snippets with author, date, and article info.
+ */
+function generateArticleSchema(post: BlogPost): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    author: {
+      '@type': 'Person',
+      name: post.author,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Recursive Labs',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${BASE_URL}/android-chrome-512x512.png`,
+      },
+    },
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${BASE_URL}/blog/${post.slug}`,
+    },
+    image: `${BASE_URL}/og-preview.png`,
+    keywords: post.tags.join(', '),
+    url: `${BASE_URL}/blog/${post.slug}`,
+  };
+}
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -86,9 +122,14 @@ export default async function BlogPostPage({
   }
 
   const relatedPosts = getRelatedPosts(post.slug);
+  const articleSchema = generateArticleSchema(post);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Header />
       <main className="relative max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border flex-1 flex flex-col">
         {/* Article Header Section */}

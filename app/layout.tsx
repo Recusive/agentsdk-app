@@ -5,6 +5,65 @@ import { ThemeProvider } from '@/app/_shared/theme';
 
 import './globals.css';
 
+/**
+ * JSON-LD structured data for Organization and WebSite.
+ * Helps search engines understand the site and display rich results.
+ */
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://www.agentsdk.build/#organization',
+      name: 'Recursive Labs',
+      url: 'https://recursive.ac/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.agentsdk.build/android-chrome-512x512.png',
+        width: 512,
+        height: 512,
+      },
+      sameAs: [
+        'https://github.com/Recusive/agentsdk',
+        'https://twitter.com/recursivelabs',
+        'https://discord.gg/recursive-labs',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.agentsdk.build/#website',
+      url: 'https://www.agentsdk.build',
+      name: 'Agents SDK',
+      description: 'Type-safe, async-first primitives for building production AI agents in Rust.',
+      publisher: {
+        '@id': 'https://www.agentsdk.build/#organization',
+      },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://www.agentsdk.build/#software',
+      name: 'Agents SDK',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cross-platform',
+      programmingLanguage: 'Rust',
+      description:
+        'Type-safe, async-first primitives for building production AI agents. Orchestrate models, define tools, and manage state with zero runtime overhead.',
+      url: 'https://www.agentsdk.build',
+      downloadUrl: 'https://crates.io/crates/agents-sdk',
+      softwareVersion: '0.1',
+      author: {
+        '@id': 'https://www.agentsdk.build/#organization',
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.agentsdk.build'),
   title: {
@@ -94,6 +153,12 @@ export default function RootLayout({ children }: RootLayoutProps): React.JSX.Ele
       className={`${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
