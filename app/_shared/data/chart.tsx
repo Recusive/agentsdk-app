@@ -1,13 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {
-  ResponsiveContainer,
-  Tooltip,
-  Legend,
-  type TooltipProps,
-  type LegendProps,
-} from 'recharts';
+import { ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
 import { cn } from '@/app/_shared/utils';
 
@@ -24,6 +18,23 @@ export type ChartConfig = Record<
     | { color?: never; theme: Record<keyof typeof THEMES, string> }
   )
 >;
+
+// Local type definitions for recharts v3 compatibility
+interface TooltipPayloadItem {
+  name?: string;
+  value?: number;
+  dataKey?: string | number;
+  type?: string;
+  color?: string;
+  payload?: Record<string, unknown>;
+}
+
+interface LegendPayloadItem {
+  value?: string | number;
+  dataKey?: string | number;
+  type?: string;
+  color?: string;
+}
 
 interface ChartContextProps {
   config: ChartConfig;
@@ -138,14 +149,26 @@ function ChartTooltipContent({
   color,
   nameKey,
   labelKey,
-}: TooltipProps<number, string> &
-  React.ComponentProps<'div'> & {
-    hideLabel?: boolean;
-    hideIndicator?: boolean;
-    indicator?: 'line' | 'dot' | 'dashed';
-    nameKey?: string;
-    labelKey?: string;
-  }): React.JSX.Element | null {
+}: React.ComponentProps<'div'> & {
+  active?: boolean;
+  payload?: TooltipPayloadItem[];
+  label?: string | number;
+  labelFormatter?: (label: unknown, payload: TooltipPayloadItem[]) => React.ReactNode;
+  labelClassName?: string;
+  formatter?: (
+    value: number,
+    name: string,
+    item: TooltipPayloadItem,
+    index: number,
+    payload: TooltipPayloadItem[]
+  ) => React.ReactNode;
+  hideLabel?: boolean;
+  hideIndicator?: boolean;
+  indicator?: 'line' | 'dot' | 'dashed';
+  nameKey?: string;
+  labelKey?: string;
+  color?: string;
+}): React.JSX.Element | null {
   const { config } = useChart();
 
   const tooltipLabel = React.useMemo(() => {
@@ -267,11 +290,12 @@ function ChartLegendContent({
   payload,
   verticalAlign = 'bottom',
   nameKey,
-}: React.ComponentProps<'div'> &
-  Pick<LegendProps, 'payload' | 'verticalAlign'> & {
-    hideIcon?: boolean;
-    nameKey?: string;
-  }): React.JSX.Element | null {
+}: React.ComponentProps<'div'> & {
+  payload?: LegendPayloadItem[];
+  verticalAlign?: 'top' | 'bottom';
+  hideIcon?: boolean;
+  nameKey?: string;
+}): React.JSX.Element | null {
   const { config } = useChart();
 
   if (!payload?.length) {
@@ -287,8 +311,8 @@ function ChartLegendContent({
       )}
     >
       {payload
-        .filter((item) => item.type !== 'none')
-        .map((item) => {
+        .filter((item: LegendPayloadItem) => item.type !== 'none')
+        .map((item: LegendPayloadItem) => {
           const key = String(nameKey ?? item.dataKey ?? 'value');
           const itemConfig = getPayloadConfigFromPayload(config, item, key);
 

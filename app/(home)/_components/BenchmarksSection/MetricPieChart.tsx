@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Pie, PieChart, Cell, Sector } from 'recharts';
+import { Pie, PieChart, Sector, type PieSectorShapeProps } from 'recharts';
 import {
   ChartContainer,
   ChartTooltip,
@@ -136,16 +136,20 @@ export function MetricPieChart({ metricKey, rawValues }: MetricPieChartProps): R
           content={
             <ChartTooltipContent
               hideLabel
-              formatter={(value, _name, item) => {
-                const payload = item.payload as { color: string; name: string };
+              formatter={(
+                value: number,
+                _name: string,
+                item: { payload?: Record<string, unknown> }
+              ) => {
+                const payload = item.payload as { color?: string; name?: string } | undefined;
                 return (
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
                       <div
                         className="w-2.5 h-2.5 rounded-full"
-                        style={{ backgroundColor: payload.color }}
+                        style={{ backgroundColor: payload?.color }}
                       />
-                      <span className="text-muted-foreground">{payload.name}</span>
+                      <span className="text-muted-foreground">{payload?.name}</span>
                     </div>
                     <span className="font-mono font-medium tabular-nums">{value}%</span>
                   </div>
@@ -162,8 +166,6 @@ export function MetricPieChart({ metricKey, rawValues }: MetricPieChartProps): R
           outerRadius={65}
           paddingAngle={8}
           dataKey="value"
-          activeIndex={activeIndex}
-          activeShape={renderActiveShape}
           onMouseEnter={(_, index) => {
             setActiveIndex(index);
           }}
@@ -171,18 +173,24 @@ export function MetricPieChart({ metricKey, rawValues }: MetricPieChartProps): R
             setActiveIndex(undefined);
           }}
           style={{ cursor: 'pointer' }}
-        >
-          {chartData.map((entry, index) => (
-            <Cell
-              key={`cell-${String(index)}`}
-              fill="transparent"
-              stroke={entry.fill}
-              strokeWidth={8}
-              strokeDasharray="1 6"
-              strokeLinecap="round"
-            />
-          ))}
-        </Pie>
+          shape={(props: PieSectorShapeProps, index: number) => {
+            const isActive = index === activeIndex;
+            const fillColor = props.fill ?? 'transparent';
+            return (
+              <>
+                <Sector
+                  {...props}
+                  fill="transparent"
+                  stroke={fillColor}
+                  strokeWidth={8}
+                  strokeDasharray="1 6"
+                  strokeLinecap="round"
+                />
+                {isActive && renderActiveShape({ ...props, fill: fillColor, stroke: fillColor })}
+              </>
+            );
+          }}
+        />
       </PieChart>
     </ChartContainer>
   );
