@@ -2,6 +2,7 @@
 
 import { Check, X, Circle } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 
 // ============================================================================
 // TYPES
@@ -328,13 +329,17 @@ export function ComparisonSection(): React.JSX.Element {
   return (
     <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
-        <SectionLabel>How we compare</SectionLabel>
+        <FadeIn>
+          <SectionLabel>How we compare</SectionLabel>
+        </FadeIn>
 
-        <div className="mt-5">
-          <FirstInRustBadge />
-          <MobileView />
-          <DesktopView />
-        </div>
+        <FadeIn delay={100}>
+          <div className="mt-5">
+            <FirstInRustBadge />
+            <MobileView />
+            <DesktopView />
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

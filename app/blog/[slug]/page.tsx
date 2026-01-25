@@ -18,13 +18,20 @@ const footerLinks = [
   { label: "Discord", href: "https://discord.gg/recursive-labs", external: true },
 ];
 
+// Cache formatted dates to avoid repeated Date object creation (rule: js-cache-function-results)
+const dateCache = new Map<string, string>();
+
 function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
+  const cached = dateCache.get(dateString);
+  if (cached) return cached;
+
+  const formatted = new Date(dateString).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
+  dateCache.set(dateString, formatted);
+  return formatted;
 }
 
 export async function generateMetadata({

@@ -37,7 +37,7 @@ export function Header(): React.JSX.Element {
   return (
     <header className="sticky top-0 bg-background z-50">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border">
-        <div className="py-3 sm:py-4 flex justify-between items-center">
+        <div className="animate-in fade-in duration-500 fill-mode-forwards py-3 sm:py-4 flex justify-between items-center">
           {/* Logo + Breadcrumb */}
           <div className="flex items-center gap-2 font-mono text-sm text-muted">
             <Link href="/" className="flex items-center gap-2 hover:text-foreground transition-colors">

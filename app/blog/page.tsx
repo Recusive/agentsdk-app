@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from 'next/link';
 import { Header, SectionLabel } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 import { SectionDivider } from '@/components/ui/section-divider';
 import { BlogList } from "./BlogList";
 import { getAllPosts } from '@/lib/blog';
@@ -34,27 +35,33 @@ export default function BlogPage(): React.JSX.Element {
       <main className="relative max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-[10px] lg:border-x lg:border-border flex-1 flex flex-col">
         {/* Blog Header Section */}
         <section className="py-8 sm:py-12 lg:py-16 lg:px-[39px]">
-          {/* ASCII Art - Desktop */}
-          <div className="hidden sm:block">
-            <div className="font-mono text-[10px] sm:text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mb-4">
-              <span className="text-muted opacity-40">
-                {asciiBlog}
-              </span>
-              <span className="absolute top-0 left-0 text-foreground">
-                {asciiBlog}
-              </span>
+          <FadeIn>
+            {/* ASCII Art - Desktop */}
+            <div className="hidden sm:block">
+              <div className="font-mono text-[10px] sm:text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mb-4">
+                <span className="text-muted opacity-40">
+                  {asciiBlog}
+                </span>
+                <span className="absolute top-0 left-0 text-foreground">
+                  {asciiBlog}
+                </span>
+              </div>
             </div>
-          </div>
-          {/* Mobile fallback */}
-          <h1 className="sm:hidden text-3xl font-semibold tracking-tight text-foreground mb-4">
-            Blog
-          </h1>
-          <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent font-medium mb-4">
-            Latest Updates
-          </p>
-          <p className="text-base sm:text-lg text-muted max-w-2xl">
-            News, tutorials, and insights about AgentSDK and building AI agents in Rust.
-          </p>
+            {/* Mobile fallback */}
+            <h1 className="sm:hidden text-3xl font-semibold tracking-tight text-foreground mb-4">
+              Blog
+            </h1>
+          </FadeIn>
+          <FadeIn delay={100}>
+            <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent font-medium mb-4">
+              Latest Updates
+            </p>
+          </FadeIn>
+          <FadeIn delay={200}>
+            <p className="text-base sm:text-lg text-muted max-w-2xl">
+              News, tutorials, and insights about AgentSDK and building AI agents in Rust.
+            </p>
+          </FadeIn>
         </section>
 
         <SectionDivider />
@@ -66,26 +73,30 @@ export default function BlogPage(): React.JSX.Element {
 
         {/* CTA Section */}
         <section className="py-12 sm:py-16 lg:py-20 lg:px-[39px] text-center">
-          <SectionLabel>Stay Updated</SectionLabel>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-4">
-            More Coming Soon
-          </h2>
-          <p className="text-base sm:text-lg text-muted max-w-xl mx-auto mb-8">
-            We&apos;re just getting started. Sign up to get notified when we publish new articles, tutorials, and release notes.
-          </p>
-          <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="you@example.com"
-              className="flex-1 px-4 py-3 bg-card-bg border border-border rounded-lg font-mono text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-            />
-            <button
-              type="submit"
-              className="px-6 py-3 bg-accent text-accent-foreground font-mono text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
-            >
-              Subscribe
-            </button>
-          </form>
+          <FadeIn>
+            <SectionLabel>Stay Updated</SectionLabel>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-4">
+              More Coming Soon
+            </h2>
+            <p className="text-base sm:text-lg text-muted max-w-xl mx-auto mb-8">
+              We&apos;re just getting started. Sign up to get notified when we publish new articles, tutorials, and release notes.
+            </p>
+          </FadeIn>
+          <FadeIn delay={100}>
+            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="flex-1 px-4 py-3 bg-card-bg border border-border rounded-lg font-mono text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+              />
+              <button
+                type="submit"
+                className="px-6 py-3 bg-accent text-accent-foreground font-mono text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
+              >
+                Subscribe
+              </button>
+            </form>
+          </FadeIn>
         </section>
 
         <SectionDivider />

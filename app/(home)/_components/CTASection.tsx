@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Code2 } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 
 function GitHubIcon({ className }: { className?: string }): React.JSX.Element {
   return (
@@ -66,41 +67,45 @@ export function CTASection(): React.JSX.Element {
   return (
     <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
-        <SectionLabel>Get Started</SectionLabel>
+        <FadeIn>
+          <SectionLabel>Get Started</SectionLabel>
 
-        {/* Header */}
-        <div className="mt-4 sm:mt-6 mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            Start building with{' '}
-            <span className="text-accent">Agents SDK</span>
-          </h2>
-          <p className="text-[14px] sm:text-[15px] text-muted mt-2 sm:mt-3 max-w-[460px]">
-            Everything you need to build, test, and deploy AI agents with Rust.
-          </p>
-        </div>
+          {/* Header */}
+          <div className="mt-4 sm:mt-6 mb-6 sm:mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+              Start building with{' '}
+              <span className="text-accent">Agents SDK</span>
+            </h2>
+            <p className="text-[14px] sm:text-[15px] text-muted mt-2 sm:mt-3 max-w-[460px]">
+              Everything you need to build, test, and deploy AI agents with Rust.
+            </p>
+          </div>
+        </FadeIn>
 
         {/* CTA Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <CTACard
-            icon={<BookOpen className="h-5 w-5" />}
-            title="Documentation"
-            description="Comprehensive guides, API reference, and best practices for building agents."
-            href="/docs"
-            accent
-          />
-          <CTACard
-            icon={<Code2 className="h-5 w-5" />}
-            title="Examples"
-            description="Ready-to-run examples from simple chatbots to complex multi-agent systems."
-            href="/docs/examples"
-          />
-          <CTACard
-            icon={<GitHubIcon className="h-5 w-5" />}
-            title="GitHub"
-            description="View the source, report issues, and contribute to the project."
-            href="https://github.com/Recusive/agentsdk"
-          />
-        </div>
+        <FadeIn delay={100}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <CTACard
+              icon={<BookOpen className="h-5 w-5" />}
+              title="Documentation"
+              description="Comprehensive guides, API reference, and best practices for building agents."
+              href="/docs"
+              accent
+            />
+            <CTACard
+              icon={<Code2 className="h-5 w-5" />}
+              title="Examples"
+              description="Ready-to-run examples from simple chatbots to complex multi-agent systems."
+              href="/docs/examples"
+            />
+            <CTACard
+              icon={<GitHubIcon className="h-5 w-5" />}
+              title="GitHub"
+              description="View the source, report issues, and contribute to the project."
+              href="https://github.com/Recusive/agentsdk"
+            />
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

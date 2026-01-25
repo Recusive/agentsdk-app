@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   experimental: {
     mdxRs: true,
+    optimizePackageImports: [
+      "lucide-react",
+      "recharts",
+      "@radix-ui/react-tabs",
+      "@radix-ui/react-tooltip",
+      "@radix-ui/react-switch",
+      "@radix-ui/react-separator",
+      "motion",
+    ],
   },
   images: {
     remotePatterns: [],

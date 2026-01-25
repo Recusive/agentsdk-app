@@ -1,4 +1,5 @@
 import type { BlogPostMeta } from "@/lib/blog";
+import { FadeIn } from "@/components/ui/fade-in";
 import { BlogCard } from "./BlogCard";
 import { SectionDivider } from "@/components/ui/section-divider";
 
@@ -20,7 +21,9 @@ export function BlogList({ posts }: BlogListProps): React.JSX.Element {
       {posts.map((post, index) => (
         <div key={post.slug}>
           <section className="py-8 sm:py-12 lg:px-[39px]">
-            <BlogCard {...post} />
+            <FadeIn>
+              <BlogCard {...post} />
+            </FadeIn>
           </section>
           {index < posts.length - 1 && <SectionDivider />}
         </div>

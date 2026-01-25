@@ -1,4 +1,5 @@
 import { SectionLabel, CodeBlock, CodeLine, Kw, Str, Fn, Typ, Cmt } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 
 const mainRsCode = `use agents_sdk::{Agent, Tool};
 
@@ -43,7 +44,10 @@ export function CodeSection(): React.JSX.Element {
   return (
     <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
-        <SectionLabel>Quick Start</SectionLabel>
+        <FadeIn>
+          <SectionLabel>Quick Start</SectionLabel>
+        </FadeIn>
+        <FadeIn delay={100}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 mt-6 sm:mt-8">
         {/* main.rs */}
         <CodeBlock filename="main.rs" code={mainRsCode}>
@@ -138,6 +142,7 @@ export function CodeSection(): React.JSX.Element {
           <CodeLine num={15}>ollama = []</CodeLine>
         </CodeBlock>
         </div>
+        </FadeIn>
       </div>
     </section>
   );

@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { Terminal, TypingAnimation, AnimatedSpan } from '@/components/ui/terminal';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -25,12 +28,30 @@ const asciiCombined = ` █████╗  ██████╗ ████�
 
 
 export function Hero(): React.JSX.Element {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    // Small delay to ensure browser paints initial state before animating
+    const timer = setTimeout(() => {
+      setMounted(true);
+    }, 50);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto flex flex-col lg:grid lg:grid-cols-[auto_1fr] gap-6 lg:gap-12 items-start">
         {/* ASCII Art Logo - hidden on mobile */}
         <div className="hidden lg:block">
-          <div className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative">
+          {/* AGENTS ASCII Art */}
+          <div
+            className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? 'translateY(0)' : 'translateY(16px)',
+              transition: 'opacity 0.7s ease-out, transform 0.7s ease-out',
+            }}
+          >
             {/* Shadow layer */}
             <span className="text-muted opacity-40">
               {asciiAgents}
@@ -41,7 +62,14 @@ export function Hero(): React.JSX.Element {
             </span>
           </div>
           {/* SDK ASCII Art */}
-          <div className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mt-1">
+          <div
+            className="font-mono text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mt-1"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? 'translateY(0)' : 'translateY(16px)',
+              transition: 'opacity 0.7s ease-out 0.15s, transform 0.7s ease-out 0.15s',
+            }}
+          >
             <span className="text-muted opacity-40">
               {asciiSdk}
             </span>
@@ -50,14 +78,28 @@ export function Hero(): React.JSX.Element {
             </span>
           </div>
           {/* Tagline */}
-          <p className="font-mono text-[13px] uppercase tracking-[1px] text-accent mt-4 font-medium">
+          <p
+            className="font-mono text-[13px] uppercase tracking-[1px] text-accent mt-4 font-medium"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? 'translateY(0)' : 'translateY(12px)',
+              transition: 'opacity 0.5s ease-out 0.3s, transform 0.5s ease-out 0.3s',
+            }}
+          >
             A Rust SDK for AI Agents
           </p>
         </div>
 
         {/* Mobile/Tablet: Combined single-line ASCII (AGENTS SDK side by side) */}
         <div className="lg:hidden w-full overflow-x-auto">
-          <div className="font-mono text-[5.5px] sm:text-[7px] md:text-[9px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative flex justify-center min-w-fit">
+          <div
+            className="font-mono text-[5.5px] sm:text-[7px] md:text-[9px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative flex justify-center min-w-fit"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? 'translateY(0)' : 'translateY(16px)',
+              transition: 'opacity 0.7s ease-out, transform 0.7s ease-out',
+            }}
+          >
             <span className="text-muted opacity-40">
               {asciiCombined}
             </span>
@@ -65,13 +107,27 @@ export function Hero(): React.JSX.Element {
               {asciiCombined}
             </span>
           </div>
-          <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[1px] text-accent mt-3 text-center font-medium">
+          <p
+            className="font-mono text-[10px] sm:text-xs uppercase tracking-[1px] text-accent mt-3 text-center font-medium"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? 'translateY(0)' : 'translateY(12px)',
+              transition: 'opacity 0.5s ease-out 0.2s, transform 0.5s ease-out 0.2s',
+            }}
+          >
             A Rust SDK for AI Agents
           </p>
         </div>
 
         {/* Terminal Demo with Tabs */}
-        <div className="pt-2 flex flex-col items-center lg:items-end w-full">
+        <div
+          className="pt-2 flex flex-col items-center lg:items-end w-full"
+          style={{
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? 'translateY(0)' : 'translateY(20px)',
+            transition: 'opacity 0.7s ease-out 0.2s, transform 0.7s ease-out 0.2s',
+          }}
+        >
           <Tabs defaultValue="install" className="w-full max-w-[500px]">
             <TabsList variant="line" className="w-full justify-start overflow-x-auto">
             <TabsTrigger value="install">Install</TabsTrigger>

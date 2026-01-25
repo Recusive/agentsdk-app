@@ -356,3 +356,17 @@
     transform: translateX(-616px);
   }
 }
+
+
+/* Content visibility optimization for terminal items (rule: rendering-content-visibility)
+   Defers rendering of off-screen items for faster initial paint */
+.terminal-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 24px;
+}
+
+/* Content visibility for blog post list items */
+.blog-post-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 120px;
+}

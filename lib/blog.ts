@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { cache } from 'react';
 
 const BLOG_DIR = path.join(process.cwd(), 'content/blog');
 
@@ -31,7 +32,7 @@ interface Frontmatter {
   tags?: string[];
 }
 
-export function getAllPosts(): BlogPostMeta[] {
+export const getAllPosts = cache((): BlogPostMeta[] => {
   if (!fs.existsSync(BLOG_DIR)) {
     return [];
   }
@@ -56,10 +57,10 @@ export function getAllPosts(): BlogPostMeta[] {
   });
 
   // Sort by date (newest first)
-  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-}
+  return posts.toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+});
 
-export function getPostBySlug(slug: string): BlogPost | null {
+export const getPostBySlug = cache((slug: string): BlogPost | null => {
   const filePath = path.join(BLOG_DIR, `${slug}.mdx`);
 
   if (!fs.existsSync(filePath)) {
@@ -79,7 +80,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     tags: frontmatter.tags ?? [],
     content,
   };
-}
+});
 
 export function getAllSlugs(): string[] {
   if (!fs.existsSync(BLOG_DIR)) {

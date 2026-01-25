@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 import { changelog } from '../_lib/data';
 import type { ChangelogEntry } from '../_lib/types';
 
@@ -116,27 +117,31 @@ export function ChangelogSection(): React.JSX.Element {
     <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-6 sm:mb-8">
-          <SectionLabel>Releases</SectionLabel>
-          <Link
-            href="#"
-            className="font-mono text-[11px] sm:text-[12px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
-          >
-            View full changelog
-            <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          </Link>
-        </div>
+        <FadeIn>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-6 sm:mb-8">
+            <SectionLabel>Releases</SectionLabel>
+            <Link
+              href="#"
+              className="font-mono text-[11px] sm:text-[12px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
+            >
+              View full changelog
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            </Link>
+          </div>
+        </FadeIn>
 
         {/* Timeline */}
-        <div className="bg-card-bg border border-border rounded-xl p-4 pl-5 sm:p-6 sm:pl-8">
-          {changelog.map((entry, idx) => (
-            <ReleaseCard
-              key={idx}
-              entry={entry}
-              isFirst={idx === 0}
-            />
-          ))}
-        </div>
+        <FadeIn delay={100}>
+          <div className="bg-card-bg border border-border rounded-xl p-4 pl-5 sm:p-6 sm:pl-8">
+            {changelog.map((entry, idx) => (
+              <ReleaseCard
+                key={idx}
+                entry={entry}
+                isFirst={idx === 0}
+              />
+            ))}
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

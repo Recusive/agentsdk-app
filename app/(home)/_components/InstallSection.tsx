@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 
 import { SectionLabel, CopyIcon } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 import {
   InputGroup,
   InputGroupText,
@@ -29,7 +30,7 @@ export function InstallSection(): React.JSX.Element {
       <div className="max-w-[900px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           {/* Install command */}
-          <div>
+          <FadeIn>
             <SectionLabel>Get Started</SectionLabel>
             <InputGroup className="w-full sm:max-w-[380px]">
               <InputGroupText>
@@ -44,10 +45,12 @@ export function InstallSection(): React.JSX.Element {
                 </InputGroupButton>
               </InputGroupAddon>
             </InputGroup>
-          </div>
+          </FadeIn>
 
           {/* Providers */}
-          <ProvidersStrip />
+          <FadeIn delay={100}>
+            <ProvidersStrip />
+          </FadeIn>
         </div>
       </div>
     </section>

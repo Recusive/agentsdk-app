@@ -20,7 +20,7 @@ export function BlogCard({
   tags,
 }: BlogPostMeta): React.JSX.Element {
   return (
-    <article className="group">
+    <article className="blog-post-item group">
       <Link href={`/blog/${slug}`} className="block">
         <div className="flex items-center gap-3 mb-3">
           <time

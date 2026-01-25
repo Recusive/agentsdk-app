@@ -1,6 +1,7 @@
 'use client';
 
 import { SectionLabel } from '@/components/shared';
+import { FadeIn } from '@/components/ui/fade-in';
 
 // ============================================================================
 // DATA
@@ -233,9 +234,12 @@ export function ArchitectureSection(): React.JSX.Element {
   return (
     <section className="py-10 md:py-14">
       <div className="max-w-[700px] mx-auto">
-        <SectionLabel>Architecture</SectionLabel>
+        <FadeIn>
+          <SectionLabel>Architecture</SectionLabel>
+        </FadeIn>
 
         {/* Main container */}
+        <FadeIn delay={100}>
         <div className="mt-5">
           {layers.map((layer, idx) => (
             <LayerCard
@@ -246,9 +250,12 @@ export function ArchitectureSection(): React.JSX.Element {
             />
           ))}
         </div>
+        </FadeIn>
 
         {/* Competitor comparison */}
-        <CompetitorComparison />
+        <FadeIn delay={200}>
+          <CompetitorComparison />
+        </FadeIn>
       </div>
     </section>
   );

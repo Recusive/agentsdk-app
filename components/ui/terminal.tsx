@@ -13,6 +13,15 @@ import { motion, type MotionProps, useInView } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 
+// Hoisted static JSX - avoids recreation on each render (rule: rendering-hoist-jsx)
+const trafficLights = (
+  <div className="flex flex-row gap-x-2">
+    <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+    <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+    <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+  </div>
+);
+
 interface SequenceContextValue {
   completeItem: (index: number) => void;
   activeIndex: number;
@@ -51,18 +60,22 @@ export function AnimatedSpan({
   const [hasStarted, setHasStarted] = useState(false);
   const [hasCompleted, setHasCompleted] = useState(false);
 
+  // Extract primitives for narrower effect dependencies (rule: rerender-dependencies)
+  const activeIndex = sequence?.activeIndex;
+  const sequenceStarted = sequence?.sequenceStarted;
+
   // Store sequence.completeItem in a ref to avoid stale closures
   const completeItemRef = useRef(sequence?.completeItem);
   completeItemRef.current = sequence?.completeItem;
 
   useEffect(() => {
-    if (!sequence || itemIndex === null) return;
-    if (!sequence.sequenceStarted) return;
+    if (activeIndex === undefined || itemIndex === null) return;
+    if (!sequenceStarted) return;
     if (hasStarted) return;
-    if (sequence.activeIndex === itemIndex) {
+    if (activeIndex === itemIndex) {
       setHasStarted(true);
     }
-  }, [sequence?.activeIndex, sequence?.sequenceStarted, hasStarted, itemIndex, sequence]);
+  }, [activeIndex, sequenceStarted, hasStarted, itemIndex]);
 
   // Auto-scroll: Keep newly animated content visible in the terminal
   // Uses getBoundingClientRect for accurate position calculation relative to viewport
@@ -94,7 +107,7 @@ export function AnimatedSpan({
       initial={{ opacity: 0, y: -5 }}
       animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: -5 }}
       transition={{ duration: 0.3, delay: sequence ? 0 : delay / 1000 }}
-      className={cn('text-sm font-normal tracking-tight whitespace-pre', className)}
+      className={cn('terminal-item text-sm font-normal tracking-tight whitespace-pre', className)}
       onAnimationComplete={(definition) => {
         // Only complete when animating TO visible state, not when hiding
         if (typeof definition === 'object' && 'opacity' in definition && definition.opacity === 1) {
@@ -155,38 +168,43 @@ export function TypingAnimation({
   const sequence = useSequence();
   const itemIndex = useItemIndex();
 
+  // Extract primitives for narrower effect dependencies (rule: rerender-dependencies)
+  const sequenceActiveIndex = sequence?.activeIndex;
+  const sequenceStarted = sequence?.sequenceStarted;
+  const hasSequence = sequence !== null;
+
   // Store sequence.completeItem in a ref to avoid effect re-runs
   const completeItemRef = useRef(sequence?.completeItem);
   completeItemRef.current = sequence?.completeItem;
 
   useEffect(() => {
-    if (sequence && itemIndex !== null) {
-      if (!sequence.sequenceStarted) return;
+    if (hasSequence && itemIndex !== null) {
+      if (!sequenceStarted) return;
       if (started) return;
-      if (sequence.activeIndex === itemIndex) {
+      if (sequenceActiveIndex === itemIndex) {
         setStarted(true);
       }
       return;
     }
 
     if (!startOnView) {
-      const startTimeout = setTimeout(() => setStarted(true), delay);
-      return () => clearTimeout(startTimeout);
+      const startTimeout = setTimeout(() => { setStarted(true); }, delay);
+      return () => { clearTimeout(startTimeout); };
     }
 
     if (!isInView) return;
 
-    const startTimeout = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(startTimeout);
+    const startTimeout = setTimeout(() => { setStarted(true); }, delay);
+    return () => { clearTimeout(startTimeout); };
   }, [
     delay,
     startOnView,
     isInView,
     started,
-    sequence?.activeIndex,
-    sequence?.sequenceStarted,
+    sequenceActiveIndex,
+    sequenceStarted,
     itemIndex,
-    sequence,
+    hasSequence,
   ]);
 
   // Auto-scroll: Keep newly animated content visible in the terminal
@@ -236,7 +254,7 @@ export function TypingAnimation({
   return (
     <MotionComponent
       ref={elementRef}
-      className={cn('text-sm font-normal tracking-tight whitespace-pre', className)}
+      className={cn('terminal-item text-sm font-normal tracking-tight whitespace-pre', className)}
       {...props}
     >
       {displayedText}
@@ -297,11 +315,7 @@ export function Terminal({
       )}
     >
       <div className="flex flex-col gap-y-2 border-b border-border p-3 shrink-0">
-        <div className="flex flex-row gap-x-2">
-          <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-          <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-          <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        </div>
+        {trafficLights}
       </div>
       <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-themed p-4">
         <code className="grid gap-y-1 font-mono text-foreground">
