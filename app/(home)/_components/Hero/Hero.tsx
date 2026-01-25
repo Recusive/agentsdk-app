@@ -33,7 +33,7 @@ const asciiCombined = ` █████╗  ██████╗ ████�
 const SMOOTH_EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
 /** Helper to create transition style with proper easing */
-function createTransition(duration: number, delay: number = 0): React.CSSProperties {
+function createTransition(duration: number, delay = 0): React.CSSProperties {
   return {
     transition: `opacity ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms, transform ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms`,
   };
@@ -55,7 +55,7 @@ export function Hero(): React.JSX.Element {
     const timer = setTimeout(() => {
       setMounted(true);
     }, 50);
-    return () => clearTimeout(timer);
+    return () => { clearTimeout(timer); };
   }, []);
 
   return (

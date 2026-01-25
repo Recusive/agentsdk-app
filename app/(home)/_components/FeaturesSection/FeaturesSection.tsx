@@ -56,7 +56,7 @@ export function FeaturesSection(): React.JSX.Element {
       observer.observe(gridRef.current);
     }
 
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); };
   }, []);
 
   return (

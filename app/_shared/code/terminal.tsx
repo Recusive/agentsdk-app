@@ -83,7 +83,7 @@ export function AnimatedSpan({
   // The +8 provides a small buffer so content isn't flush with the bottom edge
   useEffect(() => {
     if (hasStarted && elementRef.current) {
-      const container = elementRef.current.closest('.overflow-y-auto') as HTMLElement;
+      const container = elementRef.current.closest('.overflow-y-auto')!;
       if (container) {
         const containerRect = container.getBoundingClientRect();
         const elementRect = elementRef.current.getBoundingClientRect();
@@ -213,7 +213,7 @@ export function TypingAnimation({
   // The +8 provides a small buffer so content isn't flush with the bottom edge
   useEffect(() => {
     if (started && elementRef.current) {
-      const container = elementRef.current.closest('.overflow-y-auto') as HTMLElement;
+      const container = elementRef.current.closest('.overflow-y-auto')!;
       if (container) {
         const containerRect = container.getBoundingClientRect();
         const elementRect = elementRef.current.getBoundingClientRect();

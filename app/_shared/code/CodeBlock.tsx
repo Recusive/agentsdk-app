@@ -18,7 +18,7 @@ export function CodeBlock({ filename, children, code }: CodeBlockProps): React.J
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => { setCopied(false); }, 2000);
     } catch (err) {
       // Clipboard API failed, ignore
     }

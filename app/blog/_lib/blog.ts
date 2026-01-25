@@ -93,7 +93,7 @@ export function getAllSlugs(): string[] {
     .map((file) => file.replace(/\.mdx$/, ''));
 }
 
-export function getRelatedPosts(currentSlug: string, limit: number = 2): BlogPostMeta[] {
+export function getRelatedPosts(currentSlug: string, limit = 2): BlogPostMeta[] {
   return getAllPosts()
     .filter((post) => post.slug !== currentSlug)
     .slice(0, limit);
