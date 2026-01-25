@@ -10,7 +10,6 @@ import {
   InputGroupAddon,
   InputGroupButton,
 } from '@/components/ui/input-group';
-import { SectionDivider } from '@/components/ui/section-divider';
 
 import { ProvidersStrip } from './ProvidersStrip';
 
@@ -26,7 +25,7 @@ export function InstallSection(): React.JSX.Element {
   };
 
   return (
-    <section className="py-6 sm:py-[30px]">
+    <section className="pb-10 md:pb-14">
       <div className="max-w-[900px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           {/* Install command */}
@@ -51,8 +50,6 @@ export function InstallSection(): React.JSX.Element {
           <ProvidersStrip />
         </div>
       </div>
-      {/* Full-width separator with corner decorations */}
-      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

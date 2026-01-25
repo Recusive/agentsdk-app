@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Pie, PieChart, Cell, Sector } from 'recharts';
 import { SectionLabel } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
 import {
   ChartContainer,
   ChartTooltip,
@@ -215,7 +214,7 @@ export function BenchmarksSection(): React.JSX.Element {
   };
 
   return (
-    <section className="pb-6 sm:pb-[30px]">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2 mb-6 sm:mb-8">
           <SectionLabel>Performance</SectionLabel>
@@ -277,7 +276,6 @@ export function BenchmarksSection(): React.JSX.Element {
           ))}
         </div>
       </div>
-      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

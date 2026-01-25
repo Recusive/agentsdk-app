@@ -8,7 +8,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
 import { features } from '../_lib/data';
 
 const iconMap: Record<string, LucideIcon> = {
@@ -22,7 +21,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function FeaturesSection(): React.JSX.Element {
   return (
-    <section className="pb-6 sm:pb-[30px]">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>Why agents-sdk</SectionLabel>
         <div
@@ -50,7 +49,6 @@ export function FeaturesSection(): React.JSX.Element {
         })}
         </div>
       </div>
-      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

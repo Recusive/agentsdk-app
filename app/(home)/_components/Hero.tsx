@@ -26,7 +26,7 @@ const asciiCombined = ` █████╗  ██████╗ ████�
 
 export function Hero(): React.JSX.Element {
   return (
-    <section className="pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-12">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto flex flex-col lg:grid lg:grid-cols-[auto_1fr] gap-6 lg:gap-12 items-start">
         {/* ASCII Art Logo - hidden on mobile */}
         <div className="hidden lg:block">

@@ -24,7 +24,7 @@ const tiers: PricingTier[] = [
       "Self-hosted",
     ],
     cta: "Get Started",
-    ctaHref: "https://github.com/recursive-labs/agents-sdk",
+    ctaHref: "https://github.com/Recusive/agentsdk",
   },
   {
     name: "Pro",

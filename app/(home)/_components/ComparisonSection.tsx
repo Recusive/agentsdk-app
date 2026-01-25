@@ -2,7 +2,6 @@
 
 import { Check, X, Circle } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
 
 // ============================================================================
 // TYPES
@@ -327,7 +326,7 @@ function FirstInRustBadge(): React.JSX.Element {
 
 export function ComparisonSection(): React.JSX.Element {
   return (
-    <section className="pb-6 md:pb-8">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>How we compare</SectionLabel>
 
@@ -337,8 +336,6 @@ export function ComparisonSection(): React.JSX.Element {
           <DesktopView />
         </div>
       </div>
-
-      <SectionDivider className="mt-8" />
     </section>
   );
 }

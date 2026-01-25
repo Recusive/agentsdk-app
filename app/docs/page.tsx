@@ -64,7 +64,7 @@ export default function DocsPage(): React.JSX.Element {
 
       <div className="grid gap-4 md:grid-cols-2">
         <Link
-          href="https://github.com/recursive-labs/agents-sdk"
+          href="https://github.com/Recusive/agentsdk"
           target="_blank"
           rel="noopener noreferrer"
           className="group rounded-xl border border-border bg-background p-6 transition-colors hover:border-accent/50"
@@ -122,7 +122,7 @@ export default function DocsPage(): React.JSX.Element {
           </Link>{" "}
           or browse the{" "}
           <Link
-            href="https://github.com/recursive-labs/agents-sdk/tree/main/examples"
+            href="https://github.com/Recusive/agentsdk/tree/main/examples"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:text-accent/80 transition-colors"

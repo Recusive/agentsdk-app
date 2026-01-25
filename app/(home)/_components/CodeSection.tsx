@@ -1,5 +1,4 @@
 import { SectionLabel, CodeBlock, CodeLine, Kw, Str, Fn, Typ, Cmt } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
 
 const mainRsCode = `use agents_sdk::{Agent, Tool};
 
@@ -42,7 +41,7 @@ ollama = []`;
 
 export function CodeSection(): React.JSX.Element {
   return (
-    <section className="pb-6 sm:pb-[30px]">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>Quick Start</SectionLabel>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 mt-6 sm:mt-8">
@@ -140,7 +139,6 @@ export function CodeSection(): React.JSX.Element {
         </CodeBlock>
         </div>
       </div>
-      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

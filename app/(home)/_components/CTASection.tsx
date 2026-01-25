@@ -64,7 +64,7 @@ function CTACard({ icon, title, description, href, accent }: CTACardProps): Reac
 
 export function CTASection(): React.JSX.Element {
   return (
-    <section className="py-6 sm:py-[30px]">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         <SectionLabel>Get Started</SectionLabel>
 
@@ -98,7 +98,7 @@ export function CTASection(): React.JSX.Element {
             icon={<GitHubIcon className="h-5 w-5" />}
             title="GitHub"
             description="View the source, report issues, and contribute to the project."
-            href="https://github.com/recursive-labs/agents-sdk"
+            href="https://github.com/Recusive/agentsdk"
           />
         </div>
       </div>

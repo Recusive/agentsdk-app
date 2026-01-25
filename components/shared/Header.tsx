@@ -24,7 +24,7 @@ const navLinks: NavLink[] = [
   { label: 'Docs', href: '/docs' },
   { label: 'Blog', href: '/blog' },
   { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
-  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/Recusive/agentsdk', external: true },
 ];
 
 export function Header(): React.JSX.Element {

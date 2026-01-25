@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SectionLabel } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
 import { changelog } from '../_lib/data';
 import type { ChangelogEntry } from '../_lib/types';
 
@@ -114,7 +113,7 @@ function ReleaseCard({
 
 export function ChangelogSection(): React.JSX.Element {
   return (
-    <section className="pb-6 sm:pb-[30px]">
+    <section className="py-10 md:py-14">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-6 sm:mb-8">
@@ -139,7 +138,6 @@ export function ChangelogSection(): React.JSX.Element {
           ))}
         </div>
       </div>
-      <SectionDivider className="mt-6 sm:mt-[30px]" />
     </section>
   );
 }

@@ -300,12 +300,12 @@ export const navLinks: NavLink[] = [
   { label: 'Docs', href: '/docs' },
   { label: 'Blog', href: '/blog' },
   { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
-  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/Recusive/agentsdk', external: true },
 ];
 
 export const footerLinks: NavLink[] = [
   { label: 'Docs', href: '/docs' },
   { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
-  { label: 'GitHub', href: 'https://github.com/recursive-labs/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/Recusive/agentsdk', external: true },
   { label: 'Discord', href: 'https://discord.gg/recursive-labs', external: true },
 ];

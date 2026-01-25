@@ -1,7 +1,6 @@
 'use client';
 
 import { SectionLabel } from '@/components/shared';
-import { SectionDivider } from '@/components/ui/section-divider';
 
 // ============================================================================
 // DATA
@@ -169,25 +168,56 @@ function LayerCard({
   );
 }
 
+const competitors = [
+  { name: 'Claude Code', lang: 'TS' },
+  { name: 'Codex CLI', lang: 'TS' },
+  { name: 'OpenCode', lang: 'TS' },
+];
+
 function CompetitorComparison(): React.JSX.Element {
   return (
-    <div className="mt-6 pt-5 border-t border-border/30">
-      <div className="text-center mb-4">
-        <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-muted">
-          First native Rust alternative to
-        </span>
+    <div className="mt-8 md:mt-10 pt-6 border-t border-border/40">
+      {/* Header with Rust badge */}
+      <div className="flex items-center justify-center gap-3 mb-5">
+        <div className="h-px flex-1 max-w-16 bg-gradient-to-r from-transparent to-border/60" />
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-muted">
+            Native
+          </span>
+          <span
+            className="font-mono text-[9px] md:text-[10px] font-bold tracking-wider px-2 py-0.5 rounded"
+            style={{
+              background: 'var(--accent)',
+              color: 'white',
+            }}
+          >
+            RUST
+          </span>
+          <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-muted">
+            alternative to
+          </span>
+        </div>
+        <div className="h-px flex-1 max-w-16 bg-gradient-to-l from-transparent to-border/60" />
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
-        {['Claude Code CLI', 'Codex CLI', 'OpenCode CLI'].map((name, idx) => (
+
+      {/* Competitor chips */}
+      <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
+        {competitors.map((comp, idx) => (
           <div
             key={idx}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background border border-border/50"
+            className="group relative flex items-center gap-2.5 px-4 py-2 rounded-lg bg-card-bg/50 border border-border/40 transition-all duration-200 hover:border-border"
           >
-            <div className="w-1.5 h-1.5 rounded-full bg-muted/50" />
-            <span className="font-mono text-[10px] md:text-[11px] text-muted line-through decoration-muted/40">
-              {name}
+            {/* Strikethrough line */}
+            <div className="absolute inset-x-4 top-1/2 h-px bg-muted/30" />
+
+            <span className="font-mono text-[11px] md:text-xs text-muted/70 relative">
+              {comp.name}
             </span>
-            <span className="font-mono text-[9px] text-muted/60">TS/PY</span>
+            <span
+              className="font-mono text-[8px] md:text-[9px] px-1.5 py-0.5 rounded text-muted/50 bg-background/80 relative"
+            >
+              {comp.lang}
+            </span>
           </div>
         ))}
       </div>
@@ -201,7 +231,7 @@ function CompetitorComparison(): React.JSX.Element {
 
 export function ArchitectureSection(): React.JSX.Element {
   return (
-    <section className="pb-6 md:pb-8">
+    <section className="py-10 md:py-14">
       <div className="max-w-[700px] mx-auto">
         <SectionLabel>Architecture</SectionLabel>
 
@@ -220,8 +250,6 @@ export function ArchitectureSection(): React.JSX.Element {
         {/* Competitor comparison */}
         <CompetitorComparison />
       </div>
-
-      <SectionDivider className="mt-8" />
     </section>
   );
 }
