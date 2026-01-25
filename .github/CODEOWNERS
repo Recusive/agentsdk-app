@@ -1,0 +1,20 @@
+# CODEOWNERS - Define code ownership for automatic review requests
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+* @Recusive/engineering
+
+# CI/CD configuration
+/.github/ @Recusive/engineering
+
+# Core application code
+/app/ @Recusive/engineering
+
+# Shared components and utilities
+/components/ @Recusive/engineering
+/lib/ @Recusive/engineering
+
+# Configuration files
+/*.config.* @Recusive/engineering
+/tsconfig.json @Recusive/engineering
+/package.json @Recusive/engineering
