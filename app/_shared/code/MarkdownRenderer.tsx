@@ -2,13 +2,75 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import Link from "next/link";
 import type { Components } from "react-markdown";
+import type { CSSProperties } from "react";
 
 interface MarkdownRendererProps {
   content: string;
   className?: string;
 }
+
+// Custom syntax theme that matches the site's design
+const syntaxTheme: Record<string, CSSProperties> = {
+  'code[class*="language-"]': {
+    color: "#a6acb9",
+    background: "none",
+    fontFamily: 'var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
+    fontSize: "0.875rem",
+    textAlign: "left",
+    whiteSpace: "pre",
+    wordSpacing: "normal",
+    wordBreak: "normal",
+    wordWrap: "normal",
+    lineHeight: "1.6",
+  },
+  'pre[class*="language-"]': {
+    color: "#a6acb9",
+    background: "none",
+    fontFamily: 'var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace',
+    fontSize: "0.875rem",
+    textAlign: "left",
+    whiteSpace: "pre",
+    wordSpacing: "normal",
+    wordBreak: "normal",
+    wordWrap: "normal",
+    lineHeight: "1.6",
+    margin: 0,
+    padding: 0,
+    overflow: "auto",
+  },
+  comment: { color: "#6b7280" },
+  prolog: { color: "#6b7280" },
+  doctype: { color: "#6b7280" },
+  cdata: { color: "#6b7280" },
+  punctuation: { color: "#a6acb9" },
+  property: { color: "#e07a6b" },
+  tag: { color: "#e07a6b" },
+  boolean: { color: "#d19a66" },
+  number: { color: "#d19a66" },
+  constant: { color: "#d19a66" },
+  symbol: { color: "#d19a66" },
+  deleted: { color: "#e07a6b" },
+  selector: { color: "#98c379" },
+  "attr-name": { color: "#d19a66" },
+  string: { color: "#98c379" },
+  char: { color: "#98c379" },
+  builtin: { color: "#56b6c2" },
+  inserted: { color: "#98c379" },
+  operator: { color: "#c678dd" },
+  entity: { color: "#56b6c2", cursor: "help" },
+  url: { color: "#56b6c2" },
+  variable: { color: "#e07a6b" },
+  atrule: { color: "#c678dd" },
+  "attr-value": { color: "#98c379" },
+  function: { color: "#61afef" },
+  "class-name": { color: "#e5c07b" },
+  keyword: { color: "#c678dd" },
+  regex: { color: "#56b6c2" },
+  important: { color: "#c678dd", fontWeight: "bold" },
+};
 
 export function MarkdownRenderer({
   content,
@@ -109,9 +171,12 @@ export function MarkdownRenderer({
       </blockquote>
     ),
     code: ({ className, children, ...props }) => {
-      const isCodeBlock = className?.includes("language-");
-      if (isCodeBlock) {
-        const language = className?.replace("language-", "") ?? "";
+      const match = /language-(\w+)/.exec(className ?? "");
+      const language = match?.[1] ?? "";
+      const codeString = String(children).replace(/\n$/, "");
+
+      // Check if this is a code block (has language class from markdown)
+      if (match) {
         return (
           <div className="my-6">
             {language && (
@@ -119,17 +184,28 @@ export function MarkdownRenderer({
                 {language}
               </div>
             )}
-            <pre className="bg-card-bg border border-border rounded-lg p-4 overflow-x-auto">
-              <code className="font-mono text-sm" {...props}>
-                {children}
-              </code>
-            </pre>
+            <div className="bg-card-bg border border-border rounded-lg p-4 overflow-x-auto">
+              <SyntaxHighlighter
+                style={syntaxTheme}
+                language={language}
+                PreTag="div"
+                customStyle={{
+                  margin: 0,
+                  padding: 0,
+                  background: "transparent",
+                }}
+              >
+                {codeString}
+              </SyntaxHighlighter>
+            </div>
           </div>
         );
       }
+
+      // Inline code
       return (
         <code
-          className="font-mono text-sm bg-card-bg px-1.5 py-0.5 rounded border border-border"
+          className="font-mono text-sm bg-card-bg px-1.5 py-0.5 rounded border border-border text-accent"
           {...props}
         >
           {children}
