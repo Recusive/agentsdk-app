@@ -211,7 +211,7 @@ export function TableOfContents({
 
   return (
     <nav
-      className="hidden [@media(min-width:1280px)]:block sticky top-14 w-64 mr-4 self-start pt-8 pb-8 flex-shrink-0"
+      className="hidden [@media(min-width:1280px)]:block sticky top-14 w-64 mr-4 self-start pt-8 pb-8 shrink-0"
       aria-label="Table of contents"
     >
       <button
