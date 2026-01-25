@@ -140,22 +140,25 @@ export function MetricPieChart({
           content={
             <ChartTooltipContent
               hideLabel
-              formatter={(value, _name, item) => (
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: item.payload.color }}
-                    />
-                    <span className="text-muted-foreground">
-                      {item.payload.name}
+              formatter={(value, _name, item) => {
+                const payload = item.payload as { color: string; name: string };
+                return (
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2">
+                      <div
+                        className="w-2.5 h-2.5 rounded-full"
+                        style={{ backgroundColor: payload.color }}
+                      />
+                      <span className="text-muted-foreground">
+                        {payload.name}
+                      </span>
+                    </div>
+                    <span className="font-mono font-medium tabular-nums">
+                      {value}%
                     </span>
                   </div>
-                  <span className="font-mono font-medium tabular-nums">
-                    {value}%
-                  </span>
-                </div>
-              )}
+                );
+              }}
             />
           }
         />
@@ -175,7 +178,7 @@ export function MetricPieChart({
         >
           {chartData.map((entry, index) => (
             <Cell
-              key={`cell-${index}`}
+              key={`cell-${String(index)}`}
               fill="transparent"
               stroke={entry.fill}
               strokeWidth={8}

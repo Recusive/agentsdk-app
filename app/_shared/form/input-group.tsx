@@ -100,7 +100,7 @@ function InputGroupButton({
       className={cn(
         'flex h-full items-center justify-center rounded-none px-2 transition-colors',
         'bg-background-secondary text-muted hover:bg-border hover:text-foreground',
-        'cursor-pointer border-l border-border outline-none',
+        'cursor-pointer border-l border-border outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset',
         className
       )}
       {...props}

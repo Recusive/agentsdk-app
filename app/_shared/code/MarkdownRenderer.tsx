@@ -173,7 +173,9 @@ export function MarkdownRenderer({
     code: ({ className, children, ...props }) => {
       const match = /language-(\w+)/.exec(className ?? "");
       const language = match?.[1] ?? "";
-      const codeString = String(children).replace(/\n$/, "");
+      // Extract text content from children - handles both string and ReactNode
+      const childrenText = typeof children === 'string' ? children : Array.isArray(children) ? children.join('') : '';
+      const codeString = childrenText.replace(/\n$/, "");
 
       // Check if this is a code block (has language class from markdown)
       if (match) {

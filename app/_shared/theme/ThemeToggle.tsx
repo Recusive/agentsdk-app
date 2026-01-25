@@ -1,29 +1,28 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 
 export function ThemeToggle(): React.JSX.Element {
-  const { theme, setTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  const isFirstRender = useRef(true);
 
-  // Sync with theme on mount
+  // Sync local state with theme on mount and theme changes
   useEffect(() => {
     setMounted(true);
-    setIsChecked(theme === 'dark');
-    isFirstRender.current = false;
-  }, [theme]);
+    setIsChecked(resolvedTheme === 'dark');
+  }, [resolvedTheme]);
 
   const handleCheckedChange = (checked: boolean): void => {
+    // Update local state immediately for smooth animation
     setIsChecked(checked);
-    // Small delay to let animation play before theme changes
+    // Delay theme change to let the slider animation complete
     setTimeout(() => {
       setTheme(checked ? 'dark' : 'light');
-    }, 50);
+    }, 150);
   };
 
   if (!mounted) {

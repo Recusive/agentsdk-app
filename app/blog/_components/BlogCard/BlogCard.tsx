@@ -53,7 +53,7 @@ export function BlogCard({
 
           <span className="inline-flex items-center gap-1 text-sm text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             Read more
-            <ArrowRight className="h-3 w-3" />
+            <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </span>
         </div>
       </Link>

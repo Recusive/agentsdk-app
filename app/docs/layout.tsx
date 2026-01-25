@@ -131,7 +131,7 @@ function SearchBar(): React.JSX.Element {
           <Search className="h-4 w-4 text-muted" aria-hidden="true" />
         </div>
         <div className="w-full pl-9 pr-12 py-2 text-sm text-left bg-card-bg border border-border rounded-lg text-muted transition-all hover:border-accent/50 hover:bg-background select-none">
-          Search...
+          Search…
         </div>
         <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
           <span className="text-xs text-muted font-mono">⌘K</span>

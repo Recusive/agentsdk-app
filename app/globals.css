@@ -30,6 +30,7 @@
 
 /* Light mode (default) - exact values from AgentsSDKPage.tsx */
 :root {
+  color-scheme: light;
   --background: #E8E0D5;
   --background-secondary: #D4C5B5;
   --foreground: #3D3630;
@@ -81,6 +82,7 @@
 
 /* Dark mode - exact values from AgentsSDKPage.tsx */
 .dark {
+  color-scheme: dark;
   --background: oklch(18% 0.012 55);
   --background-secondary: oklch(22% 0.015 55);
   --foreground: oklch(92% 0.015 70);
@@ -369,4 +371,11 @@
 .blog-post-item {
   content-visibility: auto;
   contain-intrinsic-size: 0 120px;
+}
+
+/* Scroll margin for anchor navigation (accounts for fixed header) */
+h2[id],
+h3[id],
+h4[id] {
+  scroll-margin-top: 5rem;
 }

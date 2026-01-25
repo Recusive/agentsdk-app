@@ -23,8 +23,14 @@ bun run start
 # Linting
 bun run lint
 
+# Linting with auto-fix
+bun run lint:fix
+
 # Type checking
 bun run typecheck
+
+# Run all checks (typecheck + lint)
+bun run check
 ```
 
 ## Architecture
@@ -84,13 +90,19 @@ Strict mode enabled with additional checks:
 - `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`
 - All functions require explicit return types (ESLint rule)
 
-### ESLint Rules
+### ESLint Configuration
+
+Uses ESLint 9 flat config (`eslint.config.mjs`) with TypeScript-ESLint strict mode.
 
 Key enforced rules:
-- `@typescript-eslint/explicit-function-return-type`: error
+- `@typescript-eslint/explicit-function-return-type`: error (all functions need return types)
 - `@typescript-eslint/no-explicit-any`: error
-- `import/order`: alphabetized with newlines between groups
-- `no-console`: error (except warn/error)
+- `@typescript-eslint/no-floating-promises`: error
+- `@typescript-eslint/no-misused-promises`: error
+- `@typescript-eslint/no-unused-vars`: error (prefix with `_` to ignore)
+- `no-console`: warn (except warn/error)
+- React Hooks rules from `eslint-plugin-react-hooks`
+- Next.js rules from `@next/eslint-plugin-next`
 
 ### MDX Support
 

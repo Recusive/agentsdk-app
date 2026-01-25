@@ -77,9 +77,6 @@ export default tseslint.config(
       "*.config.js",
       "*.config.mjs",
       "*.config.ts",
-      "AgentsSDKPage.tsx",
-      "mdx-components.tsx",
-      "components/ui/**", // shadcn auto-generated components
     ],
   },
 );

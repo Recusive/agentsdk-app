@@ -33,6 +33,12 @@ const getInitialTransform = (direction: FadeInProps['direction']): string => {
  */
 const SMOOTH_EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
+/** Check if user prefers reduced motion (SSR-safe) */
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function FadeIn({
   children,
   className = '',
@@ -41,15 +47,12 @@ export function FadeIn({
   direction = 'up',
 }: FadeInProps): React.JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  // Initialize with reduced motion preference to avoid flash
+  const [isVisible, setIsVisible] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      // Skip animation entirely for users who prefer reduced motion
-      setIsVisible(true);
+    // If reduced motion is preferred, already visible from initial state
+    if (prefersReducedMotion()) {
       return;
     }
 
@@ -67,7 +70,9 @@ export function FadeIn({
       observer.observe(ref.current);
     }
 
-    return () => { observer.disconnect(); };
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -77,7 +82,7 @@ export function FadeIn({
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'none' : getInitialTransform(direction),
-        transition: `opacity ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms, transform ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms`,
+        transition: `opacity ${String(duration)}ms ${SMOOTH_EASE_OUT} ${String(delay)}ms, transform ${String(duration)}ms ${SMOOTH_EASE_OUT} ${String(delay)}ms`,
       }}
     >
       {children}

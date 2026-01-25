@@ -29,16 +29,20 @@ const iconMap: Record<string, LucideIcon> = {
  */
 const SMOOTH_EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
+/** Check if user prefers reduced motion (SSR-safe) */
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function FeaturesSection(): React.JSX.Element {
   const gridRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  // Initialize with reduced motion preference to avoid flash
+  const [isVisible, setIsVisible] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      setIsVisible(true);
+    // If reduced motion is preferred, already visible from initial state
+    if (prefersReducedMotion()) {
       return;
     }
 
@@ -56,7 +60,9 @@ export function FeaturesSection(): React.JSX.Element {
       observer.observe(gridRef.current);
     }
 
-    return () => { observer.disconnect(); };
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -84,7 +90,7 @@ export function FeaturesSection(): React.JSX.Element {
                   style={{
                     opacity: isVisible ? 1 : 0,
                     transform: isVisible ? 'none' : 'translateY(20px)',
-                    transition: `opacity 300ms ${SMOOTH_EASE_OUT} ${delay}ms, transform 300ms ${SMOOTH_EASE_OUT} ${delay}ms`,
+                    transition: `opacity 300ms ${SMOOTH_EASE_OUT} ${String(delay)}ms, transform 300ms ${SMOOTH_EASE_OUT} ${String(delay)}ms`,
                   }}
                 >
                   <div className="mb-3 sm:mb-4 text-accent">

@@ -4,7 +4,7 @@ import Link from "next/link";
 function Heading1({ children, ...props }: React.ComponentPropsWithoutRef<"h1">): React.JSX.Element {
   return (
     <h1
-      className="text-3xl font-bold tracking-tight text-foreground mb-4 mt-8"
+      className="text-3xl font-bold tracking-tight text-foreground mb-4 mt-8 scroll-mt-20"
       {...props}
     >
       {children}
@@ -15,7 +15,7 @@ function Heading1({ children, ...props }: React.ComponentPropsWithoutRef<"h1">):
 function Heading2({ children, ...props }: React.ComponentPropsWithoutRef<"h2">): React.JSX.Element {
   return (
     <h2
-      className="text-2xl font-semibold tracking-tight text-foreground mb-3 mt-6"
+      className="text-2xl font-semibold tracking-tight text-foreground mb-3 mt-6 scroll-mt-20"
       {...props}
     >
       {children}
@@ -26,7 +26,7 @@ function Heading2({ children, ...props }: React.ComponentPropsWithoutRef<"h2">):
 function Heading3({ children, ...props }: React.ComponentPropsWithoutRef<"h3">): React.JSX.Element {
   return (
     <h3
-      className="text-xl font-semibold text-foreground mb-2 mt-4"
+      className="text-xl font-semibold text-foreground mb-2 mt-4 scroll-mt-20"
       {...props}
     >
       {children}

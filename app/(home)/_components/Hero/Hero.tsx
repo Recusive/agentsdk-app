@@ -35,19 +35,23 @@ const SMOOTH_EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 /** Helper to create transition style with proper easing */
 function createTransition(duration: number, delay = 0): React.CSSProperties {
   return {
-    transition: `opacity ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms, transform ${duration}ms ${SMOOTH_EASE_OUT} ${delay}ms`,
+    transition: `opacity ${String(duration)}ms ${SMOOTH_EASE_OUT} ${String(delay)}ms, transform ${String(duration)}ms ${SMOOTH_EASE_OUT} ${String(delay)}ms`,
   };
 }
 
+/** Check if user prefers reduced motion (SSR-safe) */
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function Hero(): React.JSX.Element {
-  const [mounted, setMounted] = useState(false);
+  // Initialize with reduced motion preference to avoid flash
+  const [mounted, setMounted] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      setMounted(true);
+    // If reduced motion is preferred, already mounted from initial state
+    if (prefersReducedMotion()) {
       return;
     }
 
@@ -55,7 +59,9 @@ export function Hero(): React.JSX.Element {
     const timer = setTimeout(() => {
       setMounted(true);
     }, 50);
-    return () => { clearTimeout(timer); };
+    return () => {
+      clearTimeout(timer);
+    };
   }, []);
 
   return (

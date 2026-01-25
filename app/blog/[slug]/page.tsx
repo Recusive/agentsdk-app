@@ -78,7 +78,7 @@ export default async function BlogPostPage({
               href="/blog"
               className="inline-flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to Blog
             </Link>
           </section>
@@ -99,7 +99,7 @@ export default async function BlogPostPage({
             href="/blog"
             className="inline-flex items-center gap-2 text-muted hover:text-foreground transition-colors mb-6 font-mono text-sm"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Blog
           </Link>
 
@@ -171,7 +171,7 @@ export default async function BlogPostPage({
                 </p>
                 <span className="inline-flex items-center gap-1 text-sm text-accent mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
                   Read more
-                  <ArrowRight className="h-3 w-3" />
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </span>
               </Link>
             ))}

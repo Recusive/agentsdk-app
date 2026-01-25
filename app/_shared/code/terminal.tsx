@@ -57,25 +57,18 @@ export function AnimatedSpan({
 
   const sequence = useSequence();
   const itemIndex = useItemIndex();
-  const [hasStarted, setHasStarted] = useState(false);
   const [hasCompleted, setHasCompleted] = useState(false);
 
   // Extract primitives for narrower effect dependencies (rule: rerender-dependencies)
   const activeIndex = sequence?.activeIndex;
   const sequenceStarted = sequence?.sequenceStarted;
+  const completeItem = sequence?.completeItem;
 
-  // Store sequence.completeItem in a ref to avoid stale closures
-  const completeItemRef = useRef(sequence?.completeItem);
-  completeItemRef.current = sequence?.completeItem;
-
-  useEffect(() => {
-    if (activeIndex === undefined || itemIndex === null) return;
-    if (!sequenceStarted) return;
-    if (hasStarted) return;
-    if (activeIndex === itemIndex) {
-      setHasStarted(true);
-    }
-  }, [activeIndex, sequenceStarted, hasStarted, itemIndex]);
+  // Derive hasStarted from context state - item should start when activeIndex reaches it
+  const hasStarted = sequenceStarted === true &&
+    activeIndex !== undefined &&
+    itemIndex !== null &&
+    activeIndex >= itemIndex;
 
   // Auto-scroll: Keep newly animated content visible in the terminal
   // Uses getBoundingClientRect for accurate position calculation relative to viewport
@@ -83,7 +76,7 @@ export function AnimatedSpan({
   // The +8 provides a small buffer so content isn't flush with the bottom edge
   useEffect(() => {
     if (hasStarted && elementRef.current) {
-      const container = elementRef.current.closest('.overflow-y-auto')!;
+      const container = elementRef.current.closest('.overflow-y-auto');
       if (container) {
         const containerRect = container.getBoundingClientRect();
         const elementRect = elementRef.current.getBoundingClientRect();
@@ -114,8 +107,8 @@ export function AnimatedSpan({
           if (hasCompleted) return;
           if (itemIndex === null) return;
           setHasCompleted(true);
-          if (completeItemRef.current) {
-            completeItemRef.current(itemIndex);
+          if (completeItem) {
+            completeItem(itemIndex);
           }
         }
       }}
@@ -172,10 +165,7 @@ export function TypingAnimation({
   const sequenceActiveIndex = sequence?.activeIndex;
   const sequenceStarted = sequence?.sequenceStarted;
   const hasSequence = sequence !== null;
-
-  // Store sequence.completeItem in a ref to avoid effect re-runs
-  const completeItemRef = useRef(sequence?.completeItem);
-  completeItemRef.current = sequence?.completeItem;
+  const sequenceCompleteItem = sequence?.completeItem;
 
   useEffect(() => {
     if (hasSequence && itemIndex !== null) {
@@ -213,7 +203,7 @@ export function TypingAnimation({
   // The +8 provides a small buffer so content isn't flush with the bottom edge
   useEffect(() => {
     if (started && elementRef.current) {
-      const container = elementRef.current.closest('.overflow-y-auto')!;
+      const container = elementRef.current.closest('.overflow-y-auto');
       if (container) {
         const containerRect = container.getBoundingClientRect();
         const elementRect = elementRef.current.getBoundingClientRect();
@@ -240,8 +230,8 @@ export function TypingAnimation({
       } else {
         clearInterval(typingEffect);
         setCompleted(true);
-        if (completeItemRef.current && itemIndex !== null) {
-          completeItemRef.current(itemIndex);
+        if (sequenceCompleteItem && itemIndex !== null) {
+          sequenceCompleteItem(itemIndex);
         }
       }
     }, duration);
@@ -249,7 +239,7 @@ export function TypingAnimation({
     return () => {
       clearInterval(typingEffect);
     };
-  }, [children, duration, started, completed, itemIndex]);
+  }, [children, duration, started, completed, itemIndex, sequenceCompleteItem]);
 
   return (
     <MotionComponent

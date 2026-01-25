@@ -12,16 +12,20 @@ interface CodeBlockProps {
 export function CodeBlock({ filename, children, code }: CodeBlockProps): React.JSX.Element {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = async (): Promise<void> => {
+  const handleCopy = (): void => {
     if (!code) return;
 
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => { setCopied(false); }, 2000);
-    } catch (err) {
-      // Clipboard API failed, ignore
-    }
+    navigator.clipboard.writeText(code).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => {
+          setCopied(false);
+        }, 2000);
+      },
+      () => {
+        // Clipboard API failed, ignore
+      }
+    );
   };
 
   return (

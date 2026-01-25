@@ -83,8 +83,13 @@ export default function BlogPage(): React.JSX.Element {
           </FadeIn>
           <FadeIn delay={100}>
             <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <label htmlFor="newsletter-email" className="sr-only">Email address</label>
               <input
+                id="newsletter-email"
+                name="email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 placeholder="you@example.com"
                 className="flex-1 px-4 py-3 bg-card-bg border border-border rounded-lg font-mono text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
               />

@@ -46,7 +46,7 @@ export default function NotFound(): React.JSX.Element {
                 bg-accent text-accent-foreground font-medium text-sm
                 hover:bg-accent/90 transition-colors"
             >
-              <Home className="h-4 w-4" />
+              <Home className="h-4 w-4" aria-hidden="true" />
               Go home
             </Link>
             <Link
@@ -55,7 +55,7 @@ export default function NotFound(): React.JSX.Element {
                 border border-border bg-background text-foreground font-medium text-sm
                 hover:bg-card-bg hover:border-accent/50 transition-colors"
             >
-              <BookOpen className="h-4 w-4" />
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
               View docs
             </Link>
           </div>
@@ -65,9 +65,9 @@ export default function NotFound(): React.JSX.Element {
             <button
               type="button"
               onClick={() => { if (typeof window !== 'undefined') window.history.back(); }}
-              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm text-muted hover:text-foreground hover:bg-card-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Go back
             </button>
           </div>

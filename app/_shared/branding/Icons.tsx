@@ -12,6 +12,7 @@ export function CopyIcon({ className }: IconProps): React.JSX.Element {
       viewBox="0 0 16 16"
       fill="currentColor"
       className={className}
+      aria-hidden="true"
     >
       <path
         fillRule="evenodd"
@@ -32,6 +33,7 @@ export function HexagonIcon({ className }: IconProps): React.JSX.Element {
       stroke="currentColor"
       strokeWidth="2"
       className={className}
+      aria-hidden="true"
     >
       <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
     </svg>
@@ -48,6 +50,7 @@ export function ArrowDownIcon({ className }: IconProps): React.JSX.Element {
       stroke="currentColor"
       strokeWidth="2"
       className={className}
+      aria-hidden="true"
     >
       <path d="M12 5v14M5 12l7 7 7-7" />
     </svg>

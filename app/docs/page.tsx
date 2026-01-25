@@ -258,7 +258,7 @@ async fn main() -> Result<()> {
               A basic conversational agent with memory and streaming responses.
             </p>
             <span className="inline-flex items-center gap-1 text-sm text-accent">
-              View Example <ArrowRight className="h-3 w-3" />
+              View Example <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </span>
           </Link>
 
@@ -273,7 +273,7 @@ async fn main() -> Result<()> {
               An agent that can read, write, and execute code with file system tools.
             </p>
             <span className="inline-flex items-center gap-1 text-sm text-accent">
-              View Example <ArrowRight className="h-3 w-3" />
+              View Example <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </span>
           </Link>
 
@@ -288,7 +288,7 @@ async fn main() -> Result<()> {
               Retrieval-augmented generation with vector search and document ingestion.
             </p>
             <span className="inline-flex items-center gap-1 text-sm text-accent">
-              View Example <ArrowRight className="h-3 w-3" />
+              View Example <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </span>
           </Link>
 
@@ -303,7 +303,7 @@ async fn main() -> Result<()> {
               Multiple specialized agents collaborating on complex tasks.
             </p>
             <span className="inline-flex items-center gap-1 text-sm text-accent">
-              View Example <ArrowRight className="h-3 w-3" />
+              View Example <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </span>
           </Link>
         </div>
@@ -370,7 +370,7 @@ async fn main() -> Result<()> {
               <h3 className="font-semibold text-foreground">Installation Guide</h3>
               <p className="text-sm text-muted">Set up your development environment</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" />
+            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
           </Link>
 
           <Link
@@ -384,7 +384,7 @@ async fn main() -> Result<()> {
               <h3 className="font-semibold text-foreground">Quick Start Tutorial</h3>
               <p className="text-sm text-muted">Build your first agent in 5 minutes</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" />
+            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
           </Link>
 
           <Link
@@ -398,7 +398,7 @@ async fn main() -> Result<()> {
               <h3 className="font-semibold text-foreground">Core Concepts Deep Dive</h3>
               <p className="text-sm text-muted">Understand agents, tools, and providers</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" />
+            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
           </Link>
         </div>
       </section>

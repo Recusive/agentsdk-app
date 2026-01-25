@@ -125,7 +125,7 @@ export function ChangelogSection(): React.JSX.Element {
               className="font-mono text-[11px] sm:text-[12px] text-muted no-underline flex items-center gap-1.5 transition-colors duration-200 hover:text-accent"
             >
               View full changelog
-              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </FadeIn>
