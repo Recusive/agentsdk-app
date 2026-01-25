@@ -1,0 +1,5 @@
+# Run type checking on the entire project first
+bun run typecheck
+
+# Run lint-staged on staged files (ESLint + Prettier with auto-fix)
+bunx lint-staged
