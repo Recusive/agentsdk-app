@@ -15,6 +15,24 @@ const asciiBlog = `██████╗ ██╗      ██████╗  �
 export const metadata: Metadata = {
   title: 'Blog',
   description: 'News, updates, and insights about AgentSDK and the AI agents ecosystem.',
+  openGraph: {
+    title: 'Blog | Agents SDK',
+    description: 'News, updates, and insights about AgentSDK and the AI agents ecosystem.',
+    images: [
+      {
+        url: '/og-blog.png',
+        width: 1200,
+        height: 630,
+        alt: 'Agents SDK Blog',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Blog | Agents SDK',
+    description: 'News, updates, and insights about AgentSDK and the AI agents ecosystem.',
+    images: ['/og-blog.png'],
+  },
 };
 
 const footerLinks = [
