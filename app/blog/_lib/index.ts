@@ -5,4 +5,4 @@ export {
   getRelatedPosts,
   type BlogPost,
   type BlogPostMeta,
-} from "./blog";
+} from './blog';

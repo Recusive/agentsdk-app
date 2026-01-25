@@ -8,11 +8,7 @@ interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
-function InputGroup({
-  className,
-  children,
-  ...props
-}: InputGroupProps): React.JSX.Element {
+function InputGroup({ className, children, ...props }: InputGroupProps): React.JSX.Element {
   return (
     <div
       data-slot="input-group"
@@ -33,18 +29,11 @@ interface InputGroupTextProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
-function InputGroupText({
-  className,
-  children,
-  ...props
-}: InputGroupTextProps): React.JSX.Element {
+function InputGroupText({ className, children, ...props }: InputGroupTextProps): React.JSX.Element {
   return (
     <div
       data-slot="input-group-text"
-      className={cn(
-        'flex flex-1 items-center px-3 text-sm font-mono text-foreground',
-        className
-      )}
+      className={cn('flex flex-1 items-center px-3 text-sm font-mono text-foreground', className)}
       {...props}
     >
       {children}
@@ -83,8 +72,7 @@ function InputGroupAddon({
   );
 }
 
-interface InputGroupButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface InputGroupButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
 }
 

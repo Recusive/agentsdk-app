@@ -1,2 +1,2 @@
-export { InstallSection } from "./InstallSection";
-export { ProvidersStrip } from "./ProvidersStrip";
+export { InstallSection } from './InstallSection';
+export { ProvidersStrip } from './ProvidersStrip';

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Header, SectionLabel, SectionDivider } from "@/app/_shared/layout";
-import { MarkdownRenderer } from "@/app/_shared/code";
-import { getPostBySlug, getAllSlugs, getRelatedPosts } from "../_lib";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Header, SectionLabel, SectionDivider } from '@/app/_shared/layout';
+import { MarkdownRenderer } from '@/app/_shared/code';
+import { getPostBySlug, getAllSlugs, getRelatedPosts } from '../_lib';
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -12,10 +12,10 @@ interface BlogPostPageProps {
 }
 
 const footerLinks = [
-  { label: "Docs", href: "/docs" },
-  { label: "crates.io", href: "https://crates.io/crates/agents-sdk", external: true },
-  { label: "GitHub", href: "https://github.com/Recusive/agentsdk", external: true },
-  { label: "Discord", href: "https://discord.gg/recursive-labs", external: true },
+  { label: 'Docs', href: '/docs' },
+  { label: 'crates.io', href: 'https://crates.io/crates/agents-sdk', external: true },
+  { label: 'GitHub', href: 'https://github.com/Recusive/agentsdk', external: true },
+  { label: 'Discord', href: 'https://discord.gg/recursive-labs', external: true },
 ];
 
 // Cache formatted dates to avoid repeated Date object creation (rule: js-cache-function-results)
@@ -25,24 +25,22 @@ function formatDate(dateString: string): string {
   const cached = dateCache.get(dateString);
   if (cached) return cached;
 
-  const formatted = new Date(dateString).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  const formatted = new Date(dateString).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   });
   dateCache.set(dateString, formatted);
   return formatted;
 }
 
-export async function generateMetadata({
-  params,
-}: BlogPostPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const post = getPostBySlug(resolvedParams.slug);
 
   if (!post) {
     return {
-      title: "Post Not Found",
+      title: 'Post Not Found',
     };
   }
 
@@ -111,9 +109,7 @@ export default async function BlogPostPage({
               {formatDate(post.date)}
             </time>
             <span className="text-border">·</span>
-            <span className="font-mono text-[11px] sm:text-xs text-muted">
-              {post.author}
-            </span>
+            <span className="font-mono text-[11px] sm:text-xs text-muted">{post.author}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-foreground mb-4">
@@ -166,9 +162,7 @@ export default async function BlogPostPage({
                 <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
                   {relatedPost.title}
                 </h3>
-                <p className="text-sm text-muted line-clamp-2">
-                  {relatedPost.description}
-                </p>
+                <p className="text-sm text-muted line-clamp-2">{relatedPost.description}</p>
                 <span className="inline-flex items-center gap-1 text-sm text-accent mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
                   Read more
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -196,8 +190,8 @@ export default async function BlogPostPage({
                 key={link.label}
                 href={link.href}
                 {...(link.external && {
-                  target: "_blank",
-                  rel: "noopener noreferrer",
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
                 })}
                 className="text-muted no-underline transition-colors duration-200 hover:text-foreground"
               >

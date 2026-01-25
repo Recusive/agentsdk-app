@@ -18,12 +18,17 @@ interface FadeInProps {
  */
 const getInitialTransform = (direction: FadeInProps['direction']): string => {
   switch (direction) {
-    case 'up': return 'translateY(20px)';
-    case 'down': return 'translateY(-20px)';
-    case 'left': return 'translateX(20px)';
-    case 'right': return 'translateX(-20px)';
+    case 'up':
+      return 'translateY(20px)';
+    case 'down':
+      return 'translateY(-20px)';
+    case 'left':
+      return 'translateX(20px)';
+    case 'right':
+      return 'translateX(-20px)';
     case 'none':
-    default: return 'none';
+    default:
+      return 'none';
   }
 };
 

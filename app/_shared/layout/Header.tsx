@@ -39,7 +39,10 @@ export function Header(): React.JSX.Element {
         <div className="animate-in fade-in duration-500 fill-mode-forwards py-3 sm:py-4 flex justify-between items-center">
           {/* Logo + Breadcrumb */}
           <div className="flex items-center gap-2 font-mono text-sm text-muted">
-            <Link href="/" className="flex items-center gap-2 hover:text-foreground transition-colors">
+            <Link
+              href="/"
+              className="flex items-center gap-2 hover:text-foreground transition-colors"
+            >
               <OrbitLogo className="h-7 w-7 sm:h-[32px] sm:w-[32px] text-accent" />
               <span>/</span>
               <span className="text-foreground">AGENTS-SDK</span>
@@ -74,7 +77,9 @@ export function Header(): React.JSX.Element {
             <ThemeToggle />
             <button
               type="button"
-              onClick={() => { setMobileMenuOpen(!mobileMenuOpen); }}
+              onClick={() => {
+                setMobileMenuOpen((prev) => !prev);
+              }}
               className="p-2 text-muted hover:text-foreground transition-colors"
               aria-label="Toggle menu"
             >
@@ -92,7 +97,9 @@ export function Header(): React.JSX.Element {
                   key={link.label}
                   href={link.href}
                   {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                  onClick={() => { setMobileMenuOpen(false); }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                  }}
                   className="text-muted text-sm hover:text-foreground transition-colors duration-200 py-2"
                 >
                   {link.label}

@@ -1,1 +1,1 @@
-export { ComparisonSection } from "./ComparisonSection";
+export { ComparisonSection } from './ComparisonSection';

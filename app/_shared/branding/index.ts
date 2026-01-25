@@ -1,2 +1,2 @@
-export { OrbitLogo } from "./OrbitLogo";
-export { CopyIcon } from "./Icons";
+export { OrbitLogo } from './OrbitLogo';
+export { CopyIcon } from './Icons';

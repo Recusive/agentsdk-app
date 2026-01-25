@@ -1,20 +1,20 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
   /* Brand Colors - exact values from AgentsSDKPage.tsx */
-  --color-brand-oat: #E8E0D5;
-  --color-brand-clay: #C4A98B;
-  --color-brand-sand: #D4C5B5;
-  --color-brand-coral: #E07A6B;
-  --color-brand-brown: #8B7355;
-  --color-brand-dark-brown: #5C4F3D;
-  --color-brand-headline: #3D3630;
-  --color-brand-heather: #9B8AA6;
-  --color-brand-olive: #8B9B7A;
-  --color-brand-fig: #7A6B8A;
+  --color-brand-oat: #e8e0d5;
+  --color-brand-clay: #c4a98b;
+  --color-brand-sand: #d4c5b5;
+  --color-brand-coral: #e07a6b;
+  --color-brand-brown: #8b7355;
+  --color-brand-dark-brown: #5c4f3d;
+  --color-brand-headline: #3d3630;
+  --color-brand-heather: #9b8aa6;
+  --color-brand-olive: #8b9b7a;
+  --color-brand-fig: #7a6b8a;
 
   /* Typography */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -31,28 +31,28 @@
 /* Light mode (default) - exact values from AgentsSDKPage.tsx */
 :root {
   color-scheme: light;
-  --background: #E8E0D5;
-  --background-secondary: #D4C5B5;
-  --foreground: #3D3630;
-  --foreground-secondary: #5C4F3D;
-  --muted: #8B7355;
-  --muted-foreground: #8B7355;
-  --accent: #E07A6B;
-  --accent-secondary: #C4A98B;
+  --background: #e8e0d5;
+  --background-secondary: #d4c5b5;
+  --foreground: #3d3630;
+  --foreground-secondary: #5c4f3d;
+  --muted: #8b7355;
+  --muted-foreground: #8b7355;
+  --accent: #e07a6b;
+  --accent-secondary: #c4a98b;
   --accent-foreground: #ffffff;
-  --border: #C4A98B;
-  --card: #F5EFE7;
-  --card-bg: #F5EFE7;
-  --card-foreground: #3D3630;
-  --popover: #F5EFE7;
-  --popover-foreground: #3D3630;
-  --primary: #E07A6B;
+  --border: #c4a98b;
+  --card: #f5efe7;
+  --card-bg: #f5efe7;
+  --card-foreground: #3d3630;
+  --popover: #f5efe7;
+  --popover-foreground: #3d3630;
+  --primary: #e07a6b;
   --primary-foreground: #ffffff;
-  --secondary: #C4A98B;
-  --secondary-foreground: #3D3630;
-  --destructive: #E07A6B;
-  --input: #C4A98B;
-  --ring: #E07A6B;
+  --secondary: #c4a98b;
+  --secondary-foreground: #3d3630;
+  --destructive: #e07a6b;
+  --input: #c4a98b;
+  --ring: #e07a6b;
 
   /* Tab active background */
   --tab-active-bg: var(--card-bg);
@@ -61,23 +61,23 @@
   --border-faint: var(--border);
 
   /* Chart colors for Recharts */
-  --chart-1: #E07A6B;
-  --chart-2: #C4A98B;
-  --chart-3: #9B8AA6;
-  --chart-4: #8B9B7A;
-  --chart-5: #7A6B8A;
+  --chart-1: #e07a6b;
+  --chart-2: #c4a98b;
+  --chart-3: #9b8aa6;
+  --chart-4: #8b9b7a;
+  --chart-5: #7a6b8a;
 
   /* Brand colors as CSS variables for direct use */
-  --brand-oat: #E8E0D5;
-  --brand-clay: #C4A98B;
-  --brand-sand: #D4C5B5;
-  --brand-coral: #E07A6B;
-  --brand-brown: #8B7355;
-  --brand-dark-brown: #5C4F3D;
-  --brand-headline: #3D3630;
-  --brand-heather: #9B8AA6;
-  --brand-olive: #8B9B7A;
-  --brand-fig: #7A6B8A;
+  --brand-oat: #e8e0d5;
+  --brand-clay: #c4a98b;
+  --brand-sand: #d4c5b5;
+  --brand-coral: #e07a6b;
+  --brand-brown: #8b7355;
+  --brand-dark-brown: #5c4f3d;
+  --brand-headline: #3d3630;
+  --brand-heather: #9b8aa6;
+  --brand-olive: #8b9b7a;
+  --brand-fig: #7a6b8a;
 }
 
 /* Dark mode - exact values from AgentsSDKPage.tsx */
@@ -89,8 +89,8 @@
   --foreground-secondary: oklch(75% 0.02 65);
   --muted: oklch(55% 0.025 55);
   --muted-foreground: oklch(55% 0.025 55);
-  --accent: #E07A6B;
-  --accent-secondary: #C4A98B;
+  --accent: #e07a6b;
+  --accent-secondary: #c4a98b;
   --accent-foreground: #ffffff;
   --border: oklch(30% 0.02 55);
   --card: oklch(20% 0.012 55);
@@ -100,32 +100,32 @@
   --border-faint: var(--border);
   --popover: oklch(20% 0.012 55);
   --popover-foreground: oklch(92% 0.015 70);
-  --primary: #E07A6B;
+  --primary: #e07a6b;
   --primary-foreground: #ffffff;
   --secondary: oklch(30% 0.02 55);
   --secondary-foreground: oklch(92% 0.015 70);
-  --destructive: #E07A6B;
+  --destructive: #e07a6b;
   --input: oklch(30% 0.02 55);
-  --ring: #E07A6B;
+  --ring: #e07a6b;
 
   /* Chart colors stay the same in dark mode */
-  --chart-1: #E07A6B;
-  --chart-2: #C4A98B;
-  --chart-3: #9B8AA6;
-  --chart-4: #8B9B7A;
-  --chart-5: #7A6B8A;
+  --chart-1: #e07a6b;
+  --chart-2: #c4a98b;
+  --chart-3: #9b8aa6;
+  --chart-4: #8b9b7a;
+  --chart-5: #7a6b8a;
 
   /* Brand colors stay the same in dark mode */
-  --brand-oat: #E8E0D5;
-  --brand-clay: #C4A98B;
-  --brand-sand: #D4C5B5;
-  --brand-coral: #E07A6B;
-  --brand-brown: #8B7355;
-  --brand-dark-brown: #5C4F3D;
-  --brand-headline: #3D3630;
-  --brand-heather: #9B8AA6;
-  --brand-olive: #8B9B7A;
-  --brand-fig: #7A6B8A;
+  --brand-oat: #e8e0d5;
+  --brand-clay: #c4a98b;
+  --brand-sand: #d4c5b5;
+  --brand-coral: #e07a6b;
+  --brand-brown: #8b7355;
+  --brand-dark-brown: #5c4f3d;
+  --brand-headline: #3d3630;
+  --brand-heather: #9b8aa6;
+  --brand-olive: #8b9b7a;
+  --brand-fig: #7a6b8a;
 }
 
 /* Map shadcn variables to our theme */
@@ -173,7 +173,9 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.6;
@@ -359,7 +361,6 @@
   }
 }
 
-
 /* Content visibility optimization for terminal items (rule: rendering-content-visibility)
    Defers rendering of off-screen items for faster initial paint */
 .terminal-item {
@@ -378,4 +379,11 @@ h2[id],
 h3[id],
 h4[id] {
   scroll-margin-top: 5rem;
+}
+
+/* Performance: Skip rendering off-screen prose content (rule: rendering-content-visibility)
+   Improves initial render time for long blog posts and documentation */
+.prose > * {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 80px;
 }

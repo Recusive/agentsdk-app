@@ -16,10 +16,7 @@ function LegendDot({
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <div
-          className="w-2 h-2 rounded-full"
-          style={{ backgroundColor: color }}
-        />
+        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
         <span className="font-mono text-[11px] text-muted">{label}</span>
       </div>
       <span className="font-mono text-[11px] text-foreground-secondary">{value}</span>
@@ -28,7 +25,10 @@ function LegendDot({
 }
 
 // Pre-computed display values - no need to recalculate
-const metricDisplayValues: Record<string, { agentsSdk: string; langchain: string; llamaindex: string }> = {
+const metricDisplayValues: Record<
+  string,
+  { agentsSdk: string; langchain: string; llamaindex: string }
+> = {
   latency: { agentsSdk: '2.3ms', langchain: '108ms', llamaindex: '89ms' },
   memory: { agentsSdk: '12MB', langchain: '218MB', llamaindex: '164MB' },
   throughput: { agentsSdk: '8.4k', langchain: '680', llamaindex: '920' },
@@ -49,10 +49,7 @@ export function BenchmarksSection(): React.JSX.Element {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {benchmarkMetrics.map((metric, idx) => (
-            <div
-              key={metric.key}
-              className="bg-card-bg border border-border rounded-xl p-4 sm:p-6"
-            >
+            <div key={metric.key} className="bg-card-bg border border-border rounded-xl p-4 sm:p-6">
               <FadeIn delay={idx * 100}>
                 {/* Header */}
                 <div className="font-mono text-[11px] uppercase tracking-[1px] text-muted mb-1">
@@ -66,18 +63,12 @@ export function BenchmarksSection(): React.JSX.Element {
                 </div>
 
                 {/* Comparison */}
-                <div
-                  className="text-[13px] mb-4"
-                  style={{ color: 'var(--brand-olive)' }}
-                >
+                <div className="text-[13px] mb-4" style={{ color: 'var(--brand-olive)' }}>
                   {metric.comparison}
                 </div>
 
                 {/* Pie Chart */}
-                <MetricPieChartWrapper
-                  metricKey={metric.key}
-                  rawValues={metric.rawValues}
-                />
+                <MetricPieChartWrapper metricKey={metric.key} rawValues={metric.rawValues} />
 
                 {/* Legend */}
                 <div className="space-y-1.5 mt-2">

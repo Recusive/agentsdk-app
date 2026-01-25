@@ -38,9 +38,7 @@ export function Section({
 }: SectionProps): React.JSX.Element {
   return (
     <section className={cn(spacingClasses[spacing], className)}>
-      <div className={maxWidthClasses[maxWidth]}>
-        {children}
-      </div>
+      <div className={maxWidthClasses[maxWidth]}>{children}</div>
     </section>
   );
 }

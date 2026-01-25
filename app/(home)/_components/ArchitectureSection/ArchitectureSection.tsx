@@ -44,7 +44,13 @@ const layers = [
 // COMPONENTS
 // ============================================================================
 
-function VerticalConnector({ color, isLast }: { color: string; isLast: boolean }): React.JSX.Element | null {
+function VerticalConnector({
+  color,
+  isLast,
+}: {
+  color: string;
+  isLast: boolean;
+}): React.JSX.Element | null {
   if (isLast) return null;
 
   return (
@@ -58,18 +64,8 @@ function VerticalConnector({ color, isLast }: { color: string; isLast: boolean }
           }}
         />
         {/* Arrow */}
-        <svg
-          width="12"
-          height="8"
-          viewBox="0 0 12 8"
-          fill="none"
-          className="text-border"
-        >
-          <path
-            d="M6 8L0.803848 0.5L11.1962 0.5L6 8Z"
-            fill={color}
-            fillOpacity="0.5"
-          />
+        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" className="text-border">
+          <path d="M6 8L0.803848 0.5L11.1962 0.5L6 8Z" fill={color} fillOpacity="0.5" />
         </svg>
       </div>
     </div>
@@ -81,7 +77,7 @@ function LayerCard({
   index,
   isLast,
 }: {
-  layer: typeof layers[0];
+  layer: (typeof layers)[0];
   index: number;
   isLast: boolean;
 }): React.JSX.Element {
@@ -101,10 +97,7 @@ function LayerCard({
         }}
       >
         {/* Accent line on left */}
-        <div
-          className="absolute left-0 top-0 bottom-0 w-1"
-          style={{ background: layer.color }}
-        />
+        <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: layer.color }} />
 
         <div className="p-4 md:p-5 pl-5 md:pl-6">
           {/* Header row */}
@@ -126,9 +119,7 @@ function LayerCard({
                   </span>
                 )}
               </div>
-              <p className="font-mono text-[11px] md:text-xs text-muted">
-                {layer.description}
-              </p>
+              <p className="font-mono text-[11px] md:text-xs text-muted">{layer.description}</p>
             </div>
 
             {/* Layer number */}
@@ -214,9 +205,7 @@ function CompetitorComparison(): React.JSX.Element {
             <span className="font-mono text-[11px] md:text-xs text-muted/70 relative">
               {comp.name}
             </span>
-            <span
-              className="font-mono text-[8px] md:text-[9px] px-1.5 py-0.5 rounded text-muted/50 bg-background/80 relative"
-            >
+            <span className="font-mono text-[8px] md:text-[9px] px-1.5 py-0.5 rounded text-muted/50 bg-background/80 relative">
               {comp.lang}
             </span>
           </div>
@@ -240,16 +229,16 @@ export function ArchitectureSection(): React.JSX.Element {
 
         {/* Main container */}
         <FadeIn delay={100}>
-        <div className="mt-5">
-          {layers.map((layer, idx) => (
-            <LayerCard
-              key={layer.id}
-              layer={layer}
-              index={idx}
-              isLast={idx === layers.length - 1}
-            />
-          ))}
-        </div>
+          <div className="mt-5">
+            {layers.map((layer, idx) => (
+              <LayerCard
+                key={layer.id}
+                layer={layer}
+                index={idx}
+                isLast={idx === layers.length - 1}
+              />
+            ))}
+          </div>
         </FadeIn>
 
         {/* Competitor comparison */}

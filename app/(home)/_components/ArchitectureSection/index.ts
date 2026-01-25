@@ -1,1 +1,1 @@
-export { ArchitectureSection } from "./ArchitectureSection";
+export { ArchitectureSection } from './ArchitectureSection';

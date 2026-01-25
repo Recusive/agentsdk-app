@@ -1,9 +1,9 @@
 ---
-title: "Why Rust? Performance Benchmarks vs Python Alternatives"
-description: "A deep dive into the performance characteristics of AgentSDK compared to LangChain and LlamaIndex."
-date: "2026-01-10"
-author: "Engineering Team"
-tags: ["performance", "benchmarks"]
+title: 'Why Rust? Performance Benchmarks vs Python Alternatives'
+description: 'A deep dive into the performance characteristics of AgentSDK compared to LangChain and LlamaIndex.'
+date: '2026-01-10'
+author: 'Engineering Team'
+tags: ['performance', 'benchmarks']
 ---
 
 We often get asked: why build an AI agent framework in Rust? The answer is performance.
@@ -11,6 +11,7 @@ We often get asked: why build an AI agent framework in Rust? The answer is perfo
 ## Benchmark Methodology
 
 We tested three common operations across AgentSDK, LangChain, and LlamaIndex:
+
 - Cold start time
 - Memory usage at idle
 - Throughput (requests per second)
@@ -20,6 +21,7 @@ All tests were run on an M3 Max MacBook Pro with 64GB RAM, using Claude Sonnet 4
 ## Results
 
 ### Cold Start Latency
+
 - AgentSDK: **2.3ms**
 - LlamaIndex: 89ms
 - LangChain: 108ms
@@ -27,6 +29,7 @@ All tests were run on an M3 Max MacBook Pro with 64GB RAM, using Claude Sonnet 4
 That's a **47x improvement** over LangChain.
 
 ### Memory Usage
+
 - AgentSDK: **12MB**
 - LlamaIndex: 164MB
 - LangChain: 218MB
@@ -34,6 +37,7 @@ That's a **47x improvement** over LangChain.
 AgentSDK uses **18x less memory** than LangChain.
 
 ### Throughput
+
 - AgentSDK: **8,400 req/s**
 - LlamaIndex: 920 req/s
 - LangChain: 680 req/s

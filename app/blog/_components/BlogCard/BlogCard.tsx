@@ -1,13 +1,13 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import type { BlogPostMeta } from "@/app/blog/_lib";
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import type { BlogPostMeta } from '@/app/blog/_lib';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   });
 }
 

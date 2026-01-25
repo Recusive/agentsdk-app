@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header, SectionLabel, SectionDivider } from '@/app/_shared/layout';
 import { FadeIn } from '@/app/_shared/animation';
-import { BlogList } from "./_components";
+import { BlogList } from './_components';
 import { getAllPosts } from './_lib';
 
 const asciiBlog = `██████╗ ██╗      ██████╗  ██████╗
@@ -13,9 +13,8 @@ const asciiBlog = `██████╗ ██╗      ██████╗  �
 ╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝ `;
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "News, updates, and insights about AgentSDK and the AI agents ecosystem.",
+  title: 'Blog',
+  description: 'News, updates, and insights about AgentSDK and the AI agents ecosystem.',
 };
 
 const footerLinks = [
@@ -38,12 +37,8 @@ export default function BlogPage(): React.JSX.Element {
             {/* ASCII Art - Desktop */}
             <div className="hidden sm:block">
               <div className="font-mono text-[10px] sm:text-[11px] leading-[1.15] tracking-[-0.5px] whitespace-pre select-none relative mb-4">
-                <span className="text-muted opacity-40">
-                  {asciiBlog}
-                </span>
-                <span className="absolute top-0 left-0 text-foreground">
-                  {asciiBlog}
-                </span>
+                <span className="text-muted opacity-40">{asciiBlog}</span>
+                <span className="absolute top-0 left-0 text-foreground">{asciiBlog}</span>
               </div>
             </div>
             {/* Mobile fallback */}
@@ -78,12 +73,15 @@ export default function BlogPage(): React.JSX.Element {
               More Coming Soon
             </h2>
             <p className="text-base sm:text-lg text-muted max-w-xl mx-auto mb-8">
-              We&apos;re just getting started. Sign up to get notified when we publish new articles, tutorials, and release notes.
+              We&apos;re just getting started. Sign up to get notified when we publish new articles,
+              tutorials, and release notes.
             </p>
           </FadeIn>
           <FadeIn delay={100}>
             <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+              <label htmlFor="newsletter-email" className="sr-only">
+                Email address
+              </label>
               <input
                 id="newsletter-email"
                 name="email"

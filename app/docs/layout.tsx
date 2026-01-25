@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
-import { OrbitLogo } from "@/app/_shared/branding";
-import { ThemeToggle } from "@/app/_shared/theme";
-import { TableOfContents } from "./_components";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Search } from 'lucide-react';
+import { OrbitLogo } from '@/app/_shared/branding';
+import { ThemeToggle } from '@/app/_shared/theme';
+import { TableOfContents } from './_components';
 
 interface DocsLayoutProps {
   children: React.ReactNode;
@@ -13,28 +13,28 @@ interface DocsLayoutProps {
 
 const sidebarLinks = [
   {
-    title: "Getting Started",
+    title: 'Getting Started',
     items: [
-      { href: "/docs", label: "Introduction" },
-      { href: "/docs/installation", label: "Installation" },
-      { href: "/docs/quickstart", label: "Quick Start" },
+      { href: '/docs', label: 'Introduction' },
+      { href: '/docs/installation', label: 'Installation' },
+      { href: '/docs/quickstart', label: 'Quick Start' },
     ],
   },
   {
-    title: "Core Concepts",
+    title: 'Core Concepts',
     items: [
-      { href: "/docs/agents", label: "Agents" },
-      { href: "/docs/tools", label: "Tools" },
-      { href: "/docs/providers", label: "Providers" },
-      { href: "/docs/memory", label: "Memory" },
+      { href: '/docs/agents', label: 'Agents' },
+      { href: '/docs/tools', label: 'Tools' },
+      { href: '/docs/providers', label: 'Providers' },
+      { href: '/docs/memory', label: 'Memory' },
     ],
   },
   {
-    title: "Advanced",
+    title: 'Advanced',
     items: [
-      { href: "/docs/routing", label: "Multi-Model Routing" },
-      { href: "/docs/streaming", label: "Streaming" },
-      { href: "/docs/tracing", label: "Observability" },
+      { href: '/docs/routing', label: 'Multi-Model Routing' },
+      { href: '/docs/streaming', label: 'Streaming' },
+      { href: '/docs/tracing', label: 'Observability' },
     ],
   },
 ] as const;
@@ -46,9 +46,9 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { label: "Guide", href: "/docs", active: true },
-  { label: "API Reference", href: "/docs/api" },
-  { label: "Blog", href: "/blog" },
+  { label: 'Guide', href: '/docs', active: true },
+  { label: 'API Reference', href: '/docs/api' },
+  { label: 'Blog', href: '/blog' },
 ];
 
 function Header(): React.JSX.Element {
@@ -77,9 +77,10 @@ function Header(): React.JSX.Element {
                 className={`
                   group relative flex items-center justify-center gap-1 text-center
                   px-3 py-1.5 rounded-full transition-colors duration-200
-                  ${link.active
-                    ? "text-foreground bg-card-bg"
-                    : "text-muted hover:bg-card-bg hover:text-foreground"
+                  ${
+                    link.active
+                      ? 'text-foreground bg-card-bg'
+                      : 'text-muted hover:bg-card-bg hover:text-foreground'
                   }
                 `}
               >
@@ -141,15 +142,24 @@ function SearchBar(): React.JSX.Element {
   );
 }
 
-function NavLink({ href, label, isActive }: { href: string; label: string; isActive: boolean }): React.JSX.Element {
+function NavLink({
+  href,
+  label,
+  isActive,
+}: {
+  href: string;
+  label: string;
+  isActive: boolean;
+}): React.JSX.Element {
   return (
     <Link
       href={href}
       className={`
         h-8 px-3 flex items-center text-sm rounded-lg transition-colors duration-200
-        ${isActive
-          ? "text-foreground bg-accent/10 font-medium"
-          : "text-muted hover:text-foreground hover:bg-card-bg"
+        ${
+          isActive
+            ? 'text-foreground bg-accent/10 font-medium'
+            : 'text-muted hover:text-foreground hover:bg-card-bg'
         }
       `}
       data-selected={isActive || undefined}
@@ -196,12 +206,7 @@ function Sidebar(): React.JSX.Element {
           rel="noopener noreferrer"
           className="flex items-center gap-3 px-3 py-2 rounded-lg text-muted hover:text-foreground hover:bg-card-bg transition-colors"
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="h-5 w-5"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
           </svg>
           <span className="text-sm">GitHub</span>
@@ -224,9 +229,7 @@ export default function DocsLayout({ children }: DocsLayoutProps): React.JSX.Ele
         {/* Main content area with ToC */}
         <div className="flex-1 min-w-0 flex justify-center">
           <main className="flex-1 max-w-4xl min-w-0 overflow-x-hidden px-6 py-8 lg:px-8 lg:py-10">
-            <article>
-              {children}
-            </article>
+            <article>{children}</article>
           </main>
 
           {/* Table of Contents - right side */}

@@ -1,1 +1,1 @@
-export { FadeIn } from "./fade-in";
+export { FadeIn } from './fade-in';

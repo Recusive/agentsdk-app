@@ -6,12 +6,7 @@ import { Check } from 'lucide-react';
 import { SectionLabel } from '@/app/_shared/layout';
 import { CopyIcon } from '@/app/_shared/branding';
 import { FadeIn } from '@/app/_shared/animation';
-import {
-  InputGroup,
-  InputGroupText,
-  InputGroupAddon,
-  InputGroupButton,
-} from '@/app/_shared/form';
+import { InputGroup, InputGroupText, InputGroupAddon, InputGroupButton } from '@/app/_shared/form';
 
 import { ProvidersStrip } from './ProvidersStrip';
 
@@ -35,7 +30,8 @@ export function InstallSection(): React.JSX.Element {
             <SectionLabel>Get Started</SectionLabel>
             <InputGroup className="w-full sm:max-w-[380px]">
               <InputGroupText>
-                <span className="text-muted">$</span>&nbsp;cargo add&nbsp;<span className="text-accent">agents-sdk</span>
+                <span className="text-muted">$</span>&nbsp;cargo add&nbsp;
+                <span className="text-accent">agents-sdk</span>
               </InputGroupText>
               <InputGroupAddon align="inline-end">
                 <InputGroupButton

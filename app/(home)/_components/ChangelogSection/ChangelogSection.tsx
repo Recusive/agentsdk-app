@@ -51,9 +51,7 @@ function ReleaseCard({
       <div className="flex flex-col items-center">
         <div
           className={`w-3 h-3 rounded-full shrink-0 z-10 mt-2 ${
-            isFirst
-              ? 'bg-accent'
-              : 'bg-brand-brown dark:bg-brand-oat border-2 border-card-bg'
+            isFirst ? 'bg-accent' : 'bg-brand-brown dark:bg-brand-oat border-2 border-card-bg'
           }`}
         />
         <div
@@ -98,7 +96,10 @@ function ReleaseCard({
         {/* Changes */}
         <ul className="space-y-2">
           {entry.changes.map((change, idx) => (
-            <li key={idx} className="flex items-start gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] text-muted">
+            <li
+              key={idx}
+              className="flex items-start gap-2 sm:gap-2.5 text-[12px] sm:text-[13px] text-muted"
+            >
               <span
                 className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
                 style={{ background: 'var(--accent-secondary)' }}
@@ -134,11 +135,7 @@ export function ChangelogSection(): React.JSX.Element {
         <FadeIn delay={100}>
           <div className="bg-card-bg border border-border rounded-xl p-4 pl-5 sm:p-6 sm:pl-8">
             {changelog.map((entry, idx) => (
-              <ReleaseCard
-                key={idx}
-                entry={entry}
-                isFirst={idx === 0}
-              />
+              <ReleaseCard key={idx} entry={entry} isFirst={idx === 0} />
             ))}
           </div>
         </FadeIn>

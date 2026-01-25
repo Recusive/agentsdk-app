@@ -161,10 +161,18 @@ function StatusIcon({ status }: { status: Status }): React.JSX.Element {
   );
 }
 
-function CellValue({ data, highlight }: { data: ComparisonCell | string; highlight?: boolean }): React.JSX.Element {
+function CellValue({
+  data,
+  highlight,
+}: {
+  data: ComparisonCell | string;
+  highlight?: boolean;
+}): React.JSX.Element {
   if (typeof data === 'string') {
     return (
-      <span className={`font-mono text-xs ${highlight ? 'text-foreground font-medium' : 'text-muted'}`}>
+      <span
+        className={`font-mono text-xs ${highlight ? 'text-foreground font-medium' : 'text-muted'}`}
+      >
         {data}
       </span>
     );
@@ -187,15 +195,10 @@ function MobileView(): React.JSX.Element {
   return (
     <div className="md:hidden space-y-3">
       {comparisonData.map((row, idx) => (
-        <div
-          key={idx}
-          className="bg-card-bg border border-border rounded-xl overflow-hidden"
-        >
+        <div key={idx} className="bg-card-bg border border-border rounded-xl overflow-hidden">
           {/* Feature header */}
           <div className="px-4 py-3 border-b border-border/50 bg-background/30">
-            <span className="font-mono text-xs font-medium text-foreground">
-              {row.feature}
-            </span>
+            <span className="font-mono text-xs font-medium text-foreground">{row.feature}</span>
           </div>
 
           {/* Competitor values */}
@@ -209,10 +212,10 @@ function MobileView(): React.JSX.Element {
                 }}
               >
                 <div className="flex items-center gap-2">
-                  {comp.highlight && (
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  )}
-                  <span className={`font-mono text-[11px] ${comp.highlight ? 'text-accent font-medium' : 'text-muted'}`}>
+                  {comp.highlight && <div className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                  <span
+                    className={`font-mono text-[11px] ${comp.highlight ? 'text-accent font-medium' : 'text-muted'}`}
+                  >
                     {comp.name}
                   </span>
                 </div>
@@ -249,14 +252,14 @@ function DesktopView(): React.JSX.Element {
             }}
           >
             <div className="flex items-center gap-2">
-              {comp.highlight && (
-                <div className="w-1.5 h-1.5 rounded-full bg-accent" />
-              )}
+              {comp.highlight && <div className="w-1.5 h-1.5 rounded-full bg-accent" />}
               {comp.name}
             </div>
-            <span className={`block text-[9px] tracking-normal normal-case mt-0.5 ${
-              comp.highlight ? 'text-accent/60' : 'text-muted/60'
-            }`}>
+            <span
+              className={`block text-[9px] tracking-normal normal-case mt-0.5 ${
+                comp.highlight ? 'text-accent/60' : 'text-muted/60'
+              }`}
+            >
               {comp.lang}
             </span>
           </div>

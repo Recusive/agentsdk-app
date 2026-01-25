@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Pie, PieChart, Cell, Sector } from 'recharts';
 import {
   ChartContainer,
@@ -37,10 +37,7 @@ interface RawValues {
 }
 
 // Normalize values for display (0-100 scale, higher = better)
-function normalizeMetric(
-  key: string,
-  values: RawValues
-): RawValues {
+function normalizeMetric(key: string, values: RawValues): RawValues {
   const { agentsSdk, langchain, llamaindex } = values;
 
   if (key === 'throughput') {
@@ -75,7 +72,8 @@ interface SectorPropsWithStroke extends SectorProps {
 }
 
 function renderActiveShape(props: unknown): React.JSX.Element {
-  const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, stroke } = props as SectorPropsWithStroke;
+  const { cx, cy, innerRadius, outerRadius, startAngle, endAngle, stroke } =
+    props as SectorPropsWithStroke;
 
   return (
     <g>
@@ -102,39 +100,37 @@ interface MetricPieChartProps {
   rawValues: RawValues;
 }
 
-export function MetricPieChart({
-  metricKey,
-  rawValues,
-}: MetricPieChartProps): React.JSX.Element {
+export function MetricPieChart({ metricKey, rawValues }: MetricPieChartProps): React.JSX.Element {
   const [activeIndex, setActiveIndex] = useState<number | undefined>(undefined);
-  const normalized = normalizeMetric(metricKey, rawValues);
 
-  const chartData = [
-    {
-      name: 'agents-sdk',
-      value: normalized.agentsSdk,
-      fill: COLORS.agentsSdk,
-      color: COLORS.agentsSdk,
-    },
-    {
-      name: 'LangChain',
-      value: normalized.langchain,
-      fill: COLORS.langchain,
-      color: COLORS.langchain,
-    },
-    {
-      name: 'LlamaIndex',
-      value: normalized.llamaindex,
-      fill: COLORS.llamaindex,
-      color: COLORS.llamaindex,
-    },
-  ];
+  // Memoize chart data to prevent recalculation on hover state changes
+  // Rule: rerender-memo - expensive computation should be memoized
+  const chartData = useMemo(() => {
+    const normalized = normalizeMetric(metricKey, rawValues);
+    return [
+      {
+        name: 'agents-sdk',
+        value: normalized.agentsSdk,
+        fill: COLORS.agentsSdk,
+        color: COLORS.agentsSdk,
+      },
+      {
+        name: 'LangChain',
+        value: normalized.langchain,
+        fill: COLORS.langchain,
+        color: COLORS.langchain,
+      },
+      {
+        name: 'LlamaIndex',
+        value: normalized.llamaindex,
+        fill: COLORS.llamaindex,
+        color: COLORS.llamaindex,
+      },
+    ];
+  }, [metricKey, rawValues]);
 
   return (
-    <ChartContainer
-      config={chartConfig}
-      className="aspect-square w-full max-w-[180px] mx-auto"
-    >
+    <ChartContainer config={chartConfig} className="aspect-square w-full max-w-[180px] mx-auto">
       <PieChart>
         <ChartTooltip
           content={
@@ -149,13 +145,9 @@ export function MetricPieChart({
                         className="w-2.5 h-2.5 rounded-full"
                         style={{ backgroundColor: payload.color }}
                       />
-                      <span className="text-muted-foreground">
-                        {payload.name}
-                      </span>
+                      <span className="text-muted-foreground">{payload.name}</span>
                     </div>
-                    <span className="font-mono font-medium tabular-nums">
-                      {value}%
-                    </span>
+                    <span className="font-mono font-medium tabular-nums">{value}%</span>
                   </div>
                 );
               }}
@@ -172,8 +164,12 @@ export function MetricPieChart({
           dataKey="value"
           activeIndex={activeIndex}
           activeShape={renderActiveShape}
-          onMouseEnter={(_, index) => { setActiveIndex(index); }}
-          onMouseLeave={() => { setActiveIndex(undefined); }}
+          onMouseEnter={(_, index) => {
+            setActiveIndex(index);
+          }}
+          onMouseLeave={() => {
+            setActiveIndex(undefined);
+          }}
           style={{ cursor: 'pointer' }}
         >
           {chartData.map((entry, index) => (

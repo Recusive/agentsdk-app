@@ -1,26 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  Zap,
-  GitBranch,
-  Wrench,
-  Activity,
-  RefreshCw,
-  Shield,
-  type LucideIcon,
-} from 'lucide-react';
+import { Zap, GitBranch, Wrench, Activity, RefreshCw, Shield, type LucideIcon } from 'lucide-react';
 import { SectionLabel } from '@/app/_shared/layout';
 import { FadeIn } from '@/app/_shared/animation';
 import { features } from '../../_lib/data';
 
 const iconMap: Record<string, LucideIcon> = {
-  'zap': Zap,
+  zap: Zap,
   'git-branch': GitBranch,
-  'wrench': Wrench,
-  'activity': Activity,
+  wrench: Wrench,
+  activity: Activity,
   'refresh-cw': RefreshCw,
-  'shield': Shield,
+  shield: Shield,
 };
 
 /**
@@ -94,14 +86,14 @@ export function FeaturesSection(): React.JSX.Element {
                   }}
                 >
                   <div className="mb-3 sm:mb-4 text-accent">
-                    {IconComponent && <IconComponent className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />}
+                    {IconComponent && (
+                      <IconComponent className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                    )}
                   </div>
                   <h3 className="font-mono text-sm font-medium mb-2 text-foreground">
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {feature.description}
-                  </p>
+                  <p className="text-sm text-muted leading-relaxed">{feature.description}</p>
                 </div>
               </div>
             );

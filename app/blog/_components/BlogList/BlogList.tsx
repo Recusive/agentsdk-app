@@ -1,7 +1,7 @@
-import type { BlogPostMeta } from "@/app/blog/_lib";
-import { FadeIn } from "@/app/_shared/animation";
-import { BlogCard } from "../BlogCard";
-import { SectionDivider } from "@/app/_shared/layout";
+import type { BlogPostMeta } from '@/app/blog/_lib';
+import { FadeIn } from '@/app/_shared/animation';
+import { BlogCard } from '../BlogCard';
+import { SectionDivider } from '@/app/_shared/layout';
 
 interface BlogListProps {
   posts: BlogPostMeta[];

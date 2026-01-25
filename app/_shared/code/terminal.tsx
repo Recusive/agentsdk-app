@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  Children,
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { Children, createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, type MotionProps, useInView } from 'motion/react';
 
 import { cn } from '@/app/_shared/utils';
@@ -65,7 +57,8 @@ export function AnimatedSpan({
   const completeItem = sequence?.completeItem;
 
   // Derive hasStarted from context state - item should start when activeIndex reaches it
-  const hasStarted = sequenceStarted === true &&
+  const hasStarted =
+    sequenceStarted === true &&
     activeIndex !== undefined &&
     itemIndex !== null &&
     activeIndex >= itemIndex;
@@ -178,14 +171,22 @@ export function TypingAnimation({
     }
 
     if (!startOnView) {
-      const startTimeout = setTimeout(() => { setStarted(true); }, delay);
-      return () => { clearTimeout(startTimeout); };
+      const startTimeout = setTimeout(() => {
+        setStarted(true);
+      }, delay);
+      return () => {
+        clearTimeout(startTimeout);
+      };
     }
 
     if (!isInView) return;
 
-    const startTimeout = setTimeout(() => { setStarted(true); }, delay);
-    return () => { clearTimeout(startTimeout); };
+    const startTimeout = setTimeout(() => {
+      setStarted(true);
+    }, delay);
+    return () => {
+      clearTimeout(startTimeout);
+    };
   }, [
     delay,
     startOnView,
@@ -274,7 +275,6 @@ export function Terminal({
   const [activeIndex, setActiveIndex] = useState(0);
   const sequenceHasStarted = sequence ? !startOnView || isInView : false;
 
-
   const contextValue = useMemo<SequenceContextValue | null>(() => {
     if (!sequence) return null;
     return {
@@ -308,18 +308,12 @@ export function Terminal({
         {trafficLights}
       </div>
       <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-themed p-4">
-        <code className="grid gap-y-1 font-mono text-foreground">
-          {wrappedChildren}
-        </code>
+        <code className="grid gap-y-1 font-mono text-foreground">{wrappedChildren}</code>
       </div>
     </div>
   );
 
   if (!sequence) return content;
 
-  return (
-    <SequenceContext.Provider value={contextValue}>
-      {content}
-    </SequenceContext.Provider>
-  );
+  return <SequenceContext.Provider value={contextValue}>{content}</SequenceContext.Provider>;
 }

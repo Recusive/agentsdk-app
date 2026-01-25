@@ -55,11 +55,12 @@ function CTACard({ icon, title, description, href, accent }: CTACardProps): Reac
       {/* Content */}
       <h3 className="font-mono text-sm font-medium text-foreground mb-2 flex items-center gap-2">
         {title}
-        <ArrowRight className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-accent" aria-hidden="true" />
+        <ArrowRight
+          className="h-3.5 w-3.5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-accent"
+          aria-hidden="true"
+        />
       </h3>
-      <p className="text-sm text-muted leading-relaxed">
-        {description}
-      </p>
+      <p className="text-sm text-muted leading-relaxed">{description}</p>
     </Link>
   );
 }
@@ -74,8 +75,7 @@ export function CTASection(): React.JSX.Element {
           {/* Header */}
           <div className="mt-4 sm:mt-6 mb-6 sm:mb-8">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Start building with{' '}
-              <span className="text-accent">Agents SDK</span>
+              Start building with <span className="text-accent">Agents SDK</span>
             </h2>
             <p className="text-[14px] sm:text-[15px] text-muted mt-2 sm:mt-3 max-w-[460px]">
               Everything you need to build, test, and deploy AI agents with Rust.

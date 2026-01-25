@@ -29,13 +29,46 @@ bun run lint:fix
 # Type checking
 bun run typecheck
 
-# Run all checks (typecheck + lint)
+# Formatting (Prettier)
+bun run format
+
+# Check formatting without writing
+bun run format:check
+
+# Security audit
+bun run audit
+
+# Security audit with auto-fix
+bun run audit:fix
+
+# Run all checks (typecheck + lint + format:check)
 bun run check
 ```
+
+## Code Quality Workflow
+
+**IMPORTANT:** After making any code changes, always run verification checks before considering the task complete:
+
+```bash
+# Run after every code change
+bun run check
+```
+
+This runs typecheck, lint, and format:check to ensure:
+
+1. No TypeScript errors or type mismatches
+2. No ESLint violations (strict rules are enforced)
+3. Code follows Prettier formatting conventions
+
+If any check fails, fix the issues before proceeding:
+
+- Use `bun run lint:fix` for auto-fixable lint issues
+- Use `bun run format` to auto-format code with Prettier
 
 ## Architecture
 
 ### Tech Stack
+
 - **Next.js 16** with App Router and Turbopack
 - **React 19**
 - **Tailwind CSS 4** with CSS-based configuration (`@theme` in globals.css)
@@ -86,6 +119,7 @@ app/
 ### TypeScript Configuration
 
 Strict mode enabled with additional checks:
+
 - `noImplicitAny`, `strictNullChecks`, `noUnusedLocals`, `noUnusedParameters`
 - `noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`
 - All functions require explicit return types (ESLint rule)
@@ -95,6 +129,7 @@ Strict mode enabled with additional checks:
 Uses ESLint 9 flat config (`eslint.config.mjs`) with TypeScript-ESLint strict mode.
 
 Key enforced rules:
+
 - `@typescript-eslint/explicit-function-return-type`: error (all functions need return types)
 - `@typescript-eslint/no-explicit-any`: error
 - `@typescript-eslint/no-floating-promises`: error
@@ -103,6 +138,18 @@ Key enforced rules:
 - `no-console`: warn (except warn/error)
 - React Hooks rules from `eslint-plugin-react-hooks`
 - Next.js rules from `@next/eslint-plugin-next`
+
+### Prettier Configuration
+
+Prettier is configured in `.prettierrc` with these settings:
+
+- Single quotes
+- Semicolons required
+- 100 character print width
+- ES5 trailing commas
+- 2-space indentation
+
+ESLint is configured with `eslint-config-prettier` to disable conflicting rules.
 
 ### MDX Support
 

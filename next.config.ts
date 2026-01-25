@@ -1,5 +1,5 @@
-import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
+import type { NextConfig } from 'next';
+import createMDX from '@next/mdx';
 
 const withMDX = createMDX({
   extension: /\.mdx?$/,
@@ -10,17 +10,18 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   experimental: {
     mdxRs: true,
     optimizePackageImports: [
-      "lucide-react",
-      "recharts",
-      "@radix-ui/react-tabs",
-      "@radix-ui/react-tooltip",
-      "@radix-ui/react-switch",
-      "@radix-ui/react-separator",
-      "motion",
+      'lucide-react',
+      'recharts',
+      'react-icons',
+      '@radix-ui/react-tabs',
+      '@radix-ui/react-tooltip',
+      '@radix-ui/react-switch',
+      '@radix-ui/react-separator',
+      'motion',
     ],
   },
   images: {

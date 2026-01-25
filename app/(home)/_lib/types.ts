@@ -46,10 +46,12 @@ export interface ChangelogEntry {
   changes: string[];
 }
 
-export type ComparisonValue = string | {
-  type: 'check' | 'cross' | 'partial';
-  label?: string;
-};
+export type ComparisonValue =
+  | string
+  | {
+      type: 'check' | 'cross' | 'partial';
+      label?: string;
+    };
 
 export interface ComparisonRow {
   feature: string;

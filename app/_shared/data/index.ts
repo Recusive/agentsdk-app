@@ -6,4 +6,4 @@ export {
   ChartLegendContent,
   ChartStyle,
   type ChartConfig,
-} from "./chart";
+} from './chart';

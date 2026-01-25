@@ -1,24 +1,30 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Zap, Shield, Puzzle, Cpu, Wrench, Database, Terminal, Users, BookOpen } from "lucide-react";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Zap,
+  Shield,
+  Puzzle,
+  Cpu,
+  Wrench,
+  Database,
+  Terminal,
+  Users,
+  BookOpen,
+} from 'lucide-react';
 
 function GitHubIcon({ className }: { className?: string }): React.JSX.Element {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
     </svg>
   );
 }
 
 export const metadata: Metadata = {
-  title: "Documentation | AgentSDK",
+  title: 'Documentation | AgentSDK',
   description:
-    "Learn how to build AI agents with AgentSDK. Type-safe, async-first primitives for Rust.",
+    'Learn how to build AI agents with AgentSDK. Type-safe, async-first primitives for Rust.',
 };
 
 export default function DocsPage(): React.JSX.Element {
@@ -31,8 +37,8 @@ export default function DocsPage(): React.JSX.Element {
           Introduction to AgentSDK
         </h1>
         <p className="text-lg text-muted leading-relaxed max-w-3xl">
-          AgentSDK is a Rust framework for building AI agents that can reason, use tools,
-          and interact with the world. Built with type safety and performance in mind.
+          AgentSDK is a Rust framework for building AI agents that can reason, use tools, and
+          interact with the world. Built with type safety and performance in mind.
         </p>
       </div>
 
@@ -48,9 +54,10 @@ export default function DocsPage(): React.JSX.Element {
         </p>
         <div className="rounded-xl border border-border bg-card-bg p-6">
           <p className="text-sm text-foreground-secondary leading-relaxed">
-            The SDK is designed around three core principles: <strong className="text-foreground">type safety</strong> to
-            catch errors at compile time, <strong className="text-foreground">async-first</strong> architecture
-            for efficient I/O, and <strong className="text-foreground">extensibility</strong> so you can
+            The SDK is designed around three core principles:{' '}
+            <strong className="text-foreground">type safety</strong> to catch errors at compile
+            time, <strong className="text-foreground">async-first</strong> architecture for
+            efficient I/O, and <strong className="text-foreground">extensibility</strong> so you can
             integrate any model provider or tool.
           </p>
         </div>
@@ -64,7 +71,10 @@ export default function DocsPage(): React.JSX.Element {
 
         <div className="space-y-8">
           <div>
-            <h3 id="type-safety" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="type-safety"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Shield className="h-5 w-5 text-accent" />
               Type Safety
             </h3>
@@ -74,32 +84,38 @@ export default function DocsPage(): React.JSX.Element {
               unexpected API responses.
             </p>
             <div className="rounded-lg bg-card-bg border border-border p-4 font-mono text-sm">
-              <div className="text-muted mb-1">{"// Define tools with compile-time validation"}</div>
+              <div className="text-muted mb-1">
+                {'// Define tools with compile-time validation'}
+              </div>
               <div className="text-foreground">
                 <span className="text-accent">#[derive(Tool)]</span>
               </div>
               <div className="text-foreground">
-                <span className="text-muted">struct</span> Calculator {"{"} ... {"}"}
+                <span className="text-muted">struct</span> Calculator {'{'} ... {'}'}
               </div>
             </div>
           </div>
 
           <div>
-            <h3 id="async-first" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="async-first"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Zap className="h-5 w-5 text-accent" />
               Async First
             </h3>
             <p className="text-muted leading-relaxed mb-4">
-              Built on Tokio for high-performance async I/O. Handle thousands of concurrent
-              agent sessions without blocking. Perfect for real-time applications and
-              high-throughput services.
+              Built on Tokio for high-performance async I/O. Handle thousands of concurrent agent
+              sessions without blocking. Perfect for real-time applications and high-throughput
+              services.
             </p>
             <div className="rounded-lg bg-card-bg border border-border p-4 font-mono text-sm">
               <div className="text-foreground">
                 <span className="text-muted">let</span> response = agent
               </div>
               <div className="text-foreground pl-4">
-                .<span className="text-accent">run</span>(<span className="text-green-600">&quot;What is 2 + 2?&quot;</span>)
+                .<span className="text-accent">run</span>(
+                <span className="text-green-600">&quot;What is 2 + 2?&quot;</span>)
               </div>
               <div className="text-foreground pl-4">
                 .<span className="text-muted">await</span>?;
@@ -108,14 +124,17 @@ export default function DocsPage(): React.JSX.Element {
           </div>
 
           <div>
-            <h3 id="extensible-tools" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="extensible-tools"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Puzzle className="h-5 w-5 text-accent" />
               Extensible Tools
             </h3>
             <p className="text-muted leading-relaxed">
-              Create custom tools with a simple trait implementation. The SDK handles
-              serialization, validation, and error handling automatically. Integrate
-              with any external API or service.
+              Create custom tools with a simple trait implementation. The SDK handles serialization,
+              validation, and error handling automatically. Integrate with any external API or
+              service.
             </p>
           </div>
         </div>
@@ -132,14 +151,13 @@ export default function DocsPage(): React.JSX.Element {
         <div className="rounded-lg bg-card-bg border border-border p-4 font-mono text-sm mb-4">
           <div className="text-muted mb-2"># Add to your project</div>
           <div className="text-foreground">
-            <span className="text-muted">$</span> cargo add <span className="text-accent">agents-sdk</span>
+            <span className="text-muted">$</span> cargo add{' '}
+            <span className="text-accent">agents-sdk</span>
           </div>
         </div>
         <div className="rounded-lg bg-card-bg border border-border p-4 font-mono text-sm">
           <div className="text-muted mb-2"># Or add to Cargo.toml manually</div>
-          <div className="text-foreground">
-            [dependencies]
-          </div>
+          <div className="text-foreground">[dependencies]</div>
           <div className="text-foreground">
             agents-sdk = <span className="text-green-600">&quot;0.1&quot;</span>
           </div>
@@ -156,7 +174,7 @@ export default function DocsPage(): React.JSX.Element {
         </p>
         <div className="rounded-lg bg-card-bg border border-border p-4 font-mono text-sm overflow-x-auto">
           <pre className="text-foreground">
-{`use agents_sdk::prelude::*;
+            {`use agents_sdk::prelude::*;
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -187,52 +205,64 @@ async fn main() -> Result<()> {
 
         <div className="space-y-8">
           <div>
-            <h3 id="agents" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="agents"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Cpu className="h-5 w-5 text-accent" />
               Agents
             </h3>
             <p className="text-muted leading-relaxed">
-              Agents are the core abstraction in AgentSDK. They combine a model provider,
-              system prompt, and optional tools into a single entity that can process
-              user inputs and generate responses. Agents can be configured with different
-              behaviors, memory strategies, and tool sets.
+              Agents are the core abstraction in AgentSDK. They combine a model provider, system
+              prompt, and optional tools into a single entity that can process user inputs and
+              generate responses. Agents can be configured with different behaviors, memory
+              strategies, and tool sets.
             </p>
           </div>
 
           <div>
-            <h3 id="tools" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="tools"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Wrench className="h-5 w-5 text-accent" />
               Tools
             </h3>
             <p className="text-muted leading-relaxed">
               Tools extend agent capabilities by providing structured interfaces to external
-              functionality. Whether it&apos;s a calculator, web search, or database query,
-              tools let agents take actions in the real world. The SDK validates tool
-              inputs and outputs automatically.
+              functionality. Whether it&apos;s a calculator, web search, or database query, tools
+              let agents take actions in the real world. The SDK validates tool inputs and outputs
+              automatically.
             </p>
           </div>
 
           <div>
-            <h3 id="providers" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="providers"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Database className="h-5 w-5 text-accent" />
               Providers
             </h3>
             <p className="text-muted leading-relaxed">
-              Providers are adapters for different AI model backends. AgentSDK ships with
-              built-in support for Claude, OpenAI, and local models via Ollama. The provider
-              interface is simple enough that you can add support for any model API.
+              Providers are adapters for different AI model backends. AgentSDK ships with built-in
+              support for Claude, OpenAI, and local models via Ollama. The provider interface is
+              simple enough that you can add support for any model API.
             </p>
           </div>
 
           <div>
-            <h3 id="memory" className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2">
+            <h3
+              id="memory"
+              className="text-lg font-semibold text-foreground mb-3 flex items-center gap-2"
+            >
               <Terminal className="h-5 w-5 text-accent" />
               Memory
             </h3>
             <p className="text-muted leading-relaxed">
-              Memory systems allow agents to maintain context across conversations. From
-              simple sliding window buffers to sophisticated vector stores, AgentSDK provides
-              flexible memory abstractions that can be customized to your use case.
+              Memory systems allow agents to maintain context across conversations. From simple
+              sliding window buffers to sophisticated vector stores, AgentSDK provides flexible
+              memory abstractions that can be customized to your use case.
             </p>
           </div>
         </div>
@@ -370,7 +400,10 @@ async fn main() -> Result<()> {
               <h3 className="font-semibold text-foreground">Installation Guide</h3>
               <p className="text-sm text-muted">Set up your development environment</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 text-muted group-hover:text-accent transition-colors"
+              aria-hidden="true"
+            />
           </Link>
 
           <Link
@@ -384,7 +417,10 @@ async fn main() -> Result<()> {
               <h3 className="font-semibold text-foreground">Quick Start Tutorial</h3>
               <p className="text-sm text-muted">Build your first agent in 5 minutes</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 text-muted group-hover:text-accent transition-colors"
+              aria-hidden="true"
+            />
           </Link>
 
           <Link
@@ -398,7 +434,10 @@ async fn main() -> Result<()> {
               <h3 className="font-semibold text-foreground">Core Concepts Deep Dive</h3>
               <p className="text-sm text-muted">Understand agents, tools, and providers</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-muted group-hover:text-accent transition-colors" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 text-muted group-hover:text-accent transition-colors"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </section>

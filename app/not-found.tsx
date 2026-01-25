@@ -29,12 +29,10 @@ export default function NotFound(): React.JSX.Element {
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-accent/10 mb-6">
               <span className="text-4xl font-mono font-bold text-accent">404</span>
             </div>
-            <h1 className="text-3xl font-semibold text-foreground mb-3">
-              Page not found
-            </h1>
+            <h1 className="text-3xl font-semibold text-foreground mb-3">Page not found</h1>
             <p className="text-muted leading-relaxed">
-              The page you&apos;re looking for doesn&apos;t exist or has been moved.
-              Let&apos;s get you back on track.
+              The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get
+              you back on track.
             </p>
           </div>
 
@@ -64,7 +62,9 @@ export default function NotFound(): React.JSX.Element {
           <div className="mt-8">
             <button
               type="button"
-              onClick={() => { if (typeof window !== 'undefined') window.history.back(); }}
+              onClick={() => {
+                if (typeof window !== 'undefined') window.history.back();
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm text-muted hover:text-foreground hover:bg-card-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -77,9 +77,7 @@ export default function NotFound(): React.JSX.Element {
       {/* Footer decoration */}
       <footer className="border-t border-border py-6">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-[10px]">
-          <p className="text-center text-xs text-muted font-mono">
-            AGENTS-SDK • Recursive Labs
-          </p>
+          <p className="text-center text-xs text-muted font-mono">AGENTS-SDK • Recursive Labs</p>
         </div>
       </footer>
     </div>

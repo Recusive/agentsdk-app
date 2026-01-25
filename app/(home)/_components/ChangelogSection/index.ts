@@ -1,1 +1,1 @@
-export { ChangelogSection } from "./ChangelogSection";
+export { ChangelogSection } from './ChangelogSection';

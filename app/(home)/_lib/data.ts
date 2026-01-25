@@ -17,32 +17,38 @@ export const features: Feature[] = [
   {
     icon: 'zap',
     title: 'Zero-Cost Abstractions',
-    description: 'Compile-time checked agent definitions. No reflection, no runtime overhead. Pure Rust performance.',
+    description:
+      'Compile-time checked agent definitions. No reflection, no runtime overhead. Pure Rust performance.',
   },
   {
     icon: 'git-branch',
     title: 'Multi-Model Routing',
-    description: 'Route tasks across providers with automatic fallbacks. Cost and latency-aware scheduling built in.',
+    description:
+      'Route tasks across providers with automatic fallbacks. Cost and latency-aware scheduling built in.',
   },
   {
     icon: 'wrench',
     title: 'Type-Safe Tools',
-    description: 'Derive macros for tool schemas. Full serde integration with automatic validation.',
+    description:
+      'Derive macros for tool schemas. Full serde integration with automatic validation.',
   },
   {
     icon: 'activity',
     title: 'Tracing Integration',
-    description: 'First-class tracing support. Export to OpenTelemetry, Jaeger, or any tracing subscriber.',
+    description:
+      'First-class tracing support. Export to OpenTelemetry, Jaeger, or any tracing subscriber.',
   },
   {
     icon: 'refresh-cw',
     title: 'Async Streams',
-    description: 'Native async/await with tokio. Stream responses, handle backpressure, cancel anytime.',
+    description:
+      'Native async/await with tokio. Stream responses, handle backpressure, cancel anytime.',
   },
   {
     icon: 'shield',
     title: 'Memory Safe',
-    description: "Rust's guarantees extend to your agents. No data races, no null pointers, no surprises.",
+    description:
+      "Rust's guarantees extend to your agents. No data races, no null pointers, no surprises.",
   },
 ];
 

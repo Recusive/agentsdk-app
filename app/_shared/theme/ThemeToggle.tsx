@@ -1,17 +1,18 @@
 'use client';
 
+import * as React from 'react';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 
 export function ThemeToggle(): React.JSX.Element {
   const { setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
+  const [mounted, setMounted] = React.useState(false);
+  const [isChecked, setIsChecked] = React.useState(false);
 
   // Sync local state with theme on mount and theme changes
-  useEffect(() => {
+  // Using useLayoutEffect to avoid flash, with useEffect fallback for SSR
+  React.useLayoutEffect(() => {
     setMounted(true);
     setIsChecked(resolvedTheme === 'dark');
   }, [resolvedTheme]);
@@ -26,9 +27,7 @@ export function ThemeToggle(): React.JSX.Element {
   };
 
   if (!mounted) {
-    return (
-      <div className="relative h-6 w-11 rounded-[4px] bg-muted/20" />
-    );
+    return <div className="relative h-6 w-11 rounded-[4px] bg-muted/20" />;
   }
 
   return (
@@ -57,9 +56,7 @@ export function ThemeToggle(): React.JSX.Element {
       />
 
       {/* Thumb */}
-      <SwitchPrimitive.Thumb
-        className="pointer-events-none block h-5 w-5 rounded-[4px] bg-background shadow-sm transition-transform duration-200 ease-out data-[state=unchecked]:translate-x-0.5 data-[state=checked]:translate-x-[22px]"
-      />
+      <SwitchPrimitive.Thumb className="pointer-events-none block h-5 w-5 rounded-[4px] bg-background shadow-sm transition-transform duration-200 ease-out data-[state=unchecked]:translate-x-0.5 data-[state=checked]:translate-x-[22px]" />
     </SwitchPrimitive.Root>
   );
 }

@@ -69,17 +69,20 @@ function useHeadings(contentSelector: string): TocItem[] {
     return cacheRef.current.items;
   }, []);
 
-  const subscribe = useCallback((callback: () => void): () => void => {
-    // Re-extract on DOM mutations (for dynamic content)
-    const observer = new MutationObserver(callback);
-    const content = document.querySelector(contentSelector);
-    if (content) {
-      observer.observe(content, { childList: true, subtree: true });
-    }
-    return (): void => {
-      observer.disconnect();
-    };
-  }, [contentSelector]);
+  const subscribe = useCallback(
+    (callback: () => void): (() => void) => {
+      // Re-extract on DOM mutations (for dynamic content)
+      const observer = new MutationObserver(callback);
+      const content = document.querySelector(contentSelector);
+      if (content) {
+        observer.observe(content, { childList: true, subtree: true });
+      }
+      return (): void => {
+        observer.disconnect();
+      };
+    },
+    [contentSelector]
+  );
 
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
@@ -115,7 +118,7 @@ function useScrollActiveId(headings: TocItem[]): string {
     return headings[0]?.id ?? '';
   }, [headings]);
 
-  const subscribe = useCallback((callback: () => void): () => void => {
+  const subscribe = useCallback((callback: () => void): (() => void) => {
     window.addEventListener('scroll', callback, { passive: true });
     return (): void => {
       window.removeEventListener('scroll', callback);
@@ -193,13 +196,15 @@ export function TableOfContents({
     }
   };
 
-  const setItemRef = (id: string) => (el: HTMLLIElement | null): void => {
-    if (el) {
-      itemRefs.current.set(id, el);
-    } else {
-      itemRefs.current.delete(id);
-    }
-  };
+  const setItemRef =
+    (id: string) =>
+    (el: HTMLLIElement | null): void => {
+      if (el) {
+        itemRefs.current.set(id, el);
+      } else {
+        itemRefs.current.delete(id);
+      }
+    };
 
   const handleToggleCollapse = (): void => {
     setIsCollapsed(!isCollapsed);
@@ -250,14 +255,13 @@ export function TableOfContents({
                 >
                   <button
                     type="button"
-                    onClick={() => { handleClick(heading.id); }}
+                    onClick={() => {
+                      handleClick(heading.id);
+                    }}
                     className={`
                       block w-full text-left py-1.5 pl-3 pr-2
                       transition-colors duration-200 hover:text-foreground
-                      ${activeId === heading.id
-                        ? 'text-foreground font-medium'
-                        : 'text-muted'
-                      }
+                      ${activeId === heading.id ? 'text-foreground font-medium' : 'text-muted'}
                     `}
                   >
                     {heading.text}

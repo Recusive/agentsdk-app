@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+
+# Package manager
+bun.lock
+package-lock.json
+
+# IDE
+.idea/
+.vscode/
+
+# Cache
+.cache/
+*.tsbuildinfo
+
+# Generated
+*.min.js
+*.min.css

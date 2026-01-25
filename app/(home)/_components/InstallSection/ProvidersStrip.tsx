@@ -6,16 +6,20 @@ import { SectionLabel } from '@/app/_shared/layout';
 import { providers } from '../../_lib/data';
 
 const iconMap: Record<string, React.ReactNode> = {
-  'circle': <RiOpenaiFill className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
-  'layers': <RiClaudeFill className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
-  'hexagon': <RiGeminiFill className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
-  'square': <SiOllama className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
+  circle: <RiOpenaiFill className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
+  layers: <RiClaudeFill className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
+  hexagon: <RiGeminiFill className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
+  square: <SiOllama className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
   'circle-dot': <BsTwitterX className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
-  'box': <Box className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
-  'cpu': <Cpu className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
+  box: <Box className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
+  cpu: <Cpu className="w-6 h-6 sm:w-7 sm:h-7 opacity-70" />,
 };
 
-function ProviderCard({ provider }: { provider: { name: string; icon: string } }): React.JSX.Element {
+function ProviderCard({
+  provider,
+}: {
+  provider: { name: string; icon: string };
+}): React.JSX.Element {
   return (
     <div className="shrink-0 w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] bg-card-bg border border-border rounded-xl flex flex-col items-center justify-center gap-1 sm:gap-1.5 text-muted font-mono text-[9px] sm:text-[10px] transition-all duration-200 cursor-pointer hover:border-accent">
       {iconMap[provider.icon]}

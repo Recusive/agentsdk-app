@@ -40,9 +40,7 @@ export function CodeBlock({ filename, children, code }: CodeBlockProps): React.J
             <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
           {/* Filename */}
-          <span className="font-mono text-xs text-muted">
-            {filename}
-          </span>
+          <span className="font-mono text-xs text-muted">{filename}</span>
         </div>
 
         {/* Copy button */}
@@ -52,11 +50,7 @@ export function CodeBlock({ filename, children, code }: CodeBlockProps): React.J
             className="p-1.5 rounded-md text-muted hover:text-foreground hover:bg-background transition-colors duration-150"
             aria-label={copied ? 'Copied' : 'Copy code'}
           >
-            {copied ? (
-              <Check className="w-4 h-4 text-brand-olive" />
-            ) : (
-              <Copy className="w-4 h-4" />
-            )}
+            {copied ? <Check className="w-4 h-4 text-brand-olive" /> : <Copy className="w-4 h-4" />}
           </button>
         )}
       </div>
