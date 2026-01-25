@@ -2,117 +2,73 @@
 
 import { SectionLabel } from '@/components/shared';
 import { SectionDivider } from '@/components/ui/section-divider';
-import { architectureLayers, architectureLegend } from '../_lib/data';
 
-type LayerType = 'code' | 'sdk' | 'providers' | 'storage';
+// ============================================================================
+// DATA
+// ============================================================================
 
-interface BoxStyles {
-  bg: string;
-  border: string;
-}
+const layers = [
+  {
+    id: 'app',
+    label: 'Your Application',
+    description: 'Where agents-sdk integrates',
+    color: 'var(--muted)',
+    items: ['Tauri App', 'CLI Tool', 'Backend Service'],
+  },
+  {
+    id: 'sdk',
+    label: 'agents-sdk',
+    description: 'Native Rust core',
+    color: 'var(--accent)',
+    badge: 'RUST',
+    items: ['Agent Runtime', 'Tool Engine', 'Context Manager', 'Stream Processor'],
+    highlight: true,
+  },
+  {
+    id: 'tools',
+    label: 'Native Tools',
+    description: 'Built from scratch in Rust',
+    color: 'var(--brand-heather)',
+    items: ['Shell Executor', 'File Operations', 'Code Intelligence', 'Git Integration'],
+  },
+  {
+    id: 'providers',
+    label: 'Providers',
+    description: 'Swappable LLM backends',
+    color: 'var(--brand-olive)',
+    items: ['Anthropic', 'OpenAI', 'Ollama', 'Custom'],
+  },
+];
 
-function getLayerType(label: string): LayerType {
-  switch (label) {
-    case 'Core SDK':
-      return 'sdk';
-    case 'Providers':
-      return 'providers';
-    case 'Storage':
-      return 'storage';
-    default:
-      return 'code';
-  }
-}
+// ============================================================================
+// COMPONENTS
+// ============================================================================
 
-function getBoxStyles(highlight: boolean, layerType: LayerType): BoxStyles {
-  if (highlight) {
-    return {
-      bg: 'rgba(224, 122, 107, 0.12)',
-      border: 'var(--accent)',
-    };
-  }
-  switch (layerType) {
-    case 'providers':
-      return {
-        bg: 'rgba(155, 138, 166, 0.08)',
-        border: 'var(--brand-heather)',
-      };
-    case 'storage':
-      return {
-        bg: 'rgba(139, 155, 122, 0.08)',
-        border: 'var(--brand-olive)',
-      };
-    default:
-      return {
-        bg: 'var(--background)',
-        border: 'var(--border)',
-      };
-  }
-}
-
-function LayerBox({
-  name,
-  sub,
-  highlight,
-  layerType,
-}: {
-  name: string;
-  sub: string;
-  highlight: boolean;
-  layerType: LayerType;
-}): React.JSX.Element {
-  const styles = getBoxStyles(highlight, layerType);
+function VerticalConnector({ color, isLast }: { color: string; isLast: boolean }): React.JSX.Element | null {
+  if (isLast) return null;
 
   return (
-    <div
-      className="group relative flex-1 min-w-0 rounded-lg py-3 px-3 sm:py-4 sm:px-4 text-center transition-all duration-300 sm:hover:scale-[1.03] cursor-default"
-      style={{
-        background: styles.bg,
-        border: `1px solid ${styles.border}`,
-      }}
-    >
-      {/* Subtle top accent line for highlighted items */}
-      {highlight && (
+    <div className="relative z-10 flex items-center justify-center py-3 md:py-4">
+      <div className="flex flex-col items-center gap-1">
+        {/* Vertical line */}
         <div
-          className="absolute inset-x-0 top-0 h-px rounded-t-lg"
+          className="w-px h-4 md:h-5"
           style={{
-            background: 'linear-gradient(90deg, transparent, var(--accent), transparent)',
+            background: `linear-gradient(to bottom, ${color}, var(--border))`,
           }}
         />
-      )}
-      <div className="font-mono text-[11px] sm:text-[13px] font-medium text-foreground truncate">
-        {name}
-      </div>
-      <div className="font-mono text-[9px] sm:text-[11px] text-muted mt-1 truncate opacity-70 group-hover:opacity-100 transition-opacity">
-        {sub}
-      </div>
-    </div>
-  );
-}
-
-function FlowConnector(): React.JSX.Element {
-  return (
-    <div className="flex justify-center py-3">
-      <div className="relative">
-        {/* Animated gradient line */}
-        <div
-          className="w-px h-8"
-          style={{
-            background: 'linear-gradient(180deg, var(--border) 0%, var(--accent) 50%, var(--border) 100%)',
-          }}
-        />
-        {/* Arrow head */}
+        {/* Arrow */}
         <svg
-          className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-accent"
-          width="8"
-          height="6"
-          viewBox="0 0 8 6"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
           fill="none"
+          className="text-border"
         >
           <path
-            d="M4 6L0.535898 0L7.4641 0L4 6Z"
-            fill="currentColor"
-            fillOpacity="0.7"
+            d="M6 8L0.803848 0.5L11.1962 0.5L6 8Z"
+            fill={color}
+            fillOpacity="0.5"
           />
         </svg>
       </div>
@@ -120,110 +76,152 @@ function FlowConnector(): React.JSX.Element {
   );
 }
 
-function LayerRow({
-  label,
-  boxes,
-  layerType,
+function LayerCard({
+  layer,
+  index,
+  isLast,
 }: {
-  label: string;
-  boxes: Array<{ name: string; sub: string; highlight: boolean }>;
-  layerType: LayerType;
+  layer: typeof layers[0];
+  index: number;
+  isLast: boolean;
 }): React.JSX.Element {
-  // Color for the layer indicator
-  const getIndicatorColor = (): string => {
-    switch (layerType) {
-      case 'sdk':
-        return 'var(--accent)';
-      case 'providers':
-        return 'var(--brand-heather)';
-      case 'storage':
-        return 'var(--brand-olive)';
-      default:
-        return 'var(--muted)';
-    }
-  };
-
   return (
-    <div
-      className="relative rounded-xl p-3 sm:p-5 transition-all duration-300"
-      style={{
-        background: layerType === 'sdk'
-          ? 'linear-gradient(135deg, rgba(224, 122, 107, 0.04) 0%, transparent 100%)'
-          : 'transparent',
-      }}
-    >
-      {/* Layer label with indicator */}
-      <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+    <>
+      <div
+        className={`
+          relative group
+          rounded-2xl overflow-hidden
+          transition-all duration-300
+          ${layer.highlight ? 'ring-1 ring-accent/30' : ''}
+        `}
+        style={{
+          background: layer.highlight
+            ? 'linear-gradient(135deg, rgba(224, 122, 107, 0.08) 0%, rgba(224, 122, 107, 0.02) 100%)'
+            : 'var(--card-bg)',
+        }}
+      >
+        {/* Accent line on left */}
         <div
-          className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shrink-0"
-          style={{ background: getIndicatorColor() }}
+          className="absolute left-0 top-0 bottom-0 w-1"
+          style={{ background: layer.color }}
         />
-        <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[1.5px] text-muted font-medium">
-          {label}
-        </span>
-        {layerType === 'sdk' && (
-          <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wide text-accent/60 ml-1">
-            (core)
-          </span>
-        )}
+
+        <div className="p-4 md:p-5 pl-5 md:pl-6">
+          {/* Header row */}
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="font-mono text-sm md:text-base font-semibold text-foreground">
+                  {layer.label}
+                </h3>
+                {layer.badge && (
+                  <span
+                    className="font-mono text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded"
+                    style={{
+                      background: layer.color,
+                      color: 'white',
+                    }}
+                  >
+                    {layer.badge}
+                  </span>
+                )}
+              </div>
+              <p className="font-mono text-[11px] md:text-xs text-muted">
+                {layer.description}
+              </p>
+            </div>
+
+            {/* Layer number */}
+            <div
+              className="shrink-0 w-7 h-7 md:w-8 md:h-8 rounded-lg flex items-center justify-center font-mono text-xs md:text-sm font-bold"
+              style={{
+                background: `color-mix(in srgb, ${layer.color} 15%, transparent)`,
+                color: layer.color,
+              }}
+            >
+              {index + 1}
+            </div>
+          </div>
+
+          {/* Items as inline tags */}
+          <div className="flex flex-wrap gap-1.5 md:gap-2">
+            {layer.items.map((item, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center font-mono text-[10px] md:text-[11px] px-2.5 py-1.5 rounded-md transition-all duration-200 hover:scale-[1.02]"
+                style={{
+                  background: layer.highlight
+                    ? `color-mix(in srgb, ${layer.color} 20%, transparent)`
+                    : 'var(--background)',
+                  border: `1px solid color-mix(in srgb, ${layer.color} 40%, transparent)`,
+                  color: 'var(--foreground)',
+                }}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Boxes grid - scrollable on mobile */}
-      <div className="overflow-x-auto -mx-3 px-3 sm:mx-0 sm:px-0">
-        <div className="grid gap-2 sm:gap-3 min-w-max sm:min-w-0" style={{ gridTemplateColumns: `repeat(${boxes.length}, minmax(80px, 1fr))` }}>
-          {boxes.map((box, idx) => (
-            <LayerBox
-              key={idx}
-              name={box.name}
-              sub={box.sub}
-              highlight={box.highlight}
-              layerType={layerType}
-            />
-          ))}
-        </div>
+      <VerticalConnector color={layer.color} isLast={isLast} />
+    </>
+  );
+}
+
+function CompetitorComparison(): React.JSX.Element {
+  return (
+    <div className="mt-6 pt-5 border-t border-border/30">
+      <div className="text-center mb-4">
+        <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-widest text-muted">
+          First native Rust alternative to
+        </span>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+        {['Claude Code CLI', 'Codex CLI', 'OpenCode CLI'].map((name, idx) => (
+          <div
+            key={idx}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background border border-border/50"
+          >
+            <div className="w-1.5 h-1.5 rounded-full bg-muted/50" />
+            <span className="font-mono text-[10px] md:text-[11px] text-muted line-through decoration-muted/40">
+              {name}
+            </span>
+            <span className="font-mono text-[9px] text-muted/60">TS/PY</span>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
+// ============================================================================
+// MAIN EXPORT
+// ============================================================================
+
 export function ArchitectureSection(): React.JSX.Element {
   return (
-    <section className="pb-6 sm:pb-[30px]">
-      <div className="max-w-[900px] mx-auto">
+    <section className="pb-6 md:pb-8">
+      <div className="max-w-[700px] mx-auto">
         <SectionLabel>Architecture</SectionLabel>
 
-        <div className="bg-card-bg border border-border rounded-xl p-3 sm:p-6 mt-4 sm:mt-6 overflow-hidden">
-          {/* Architecture diagram */}
-          <div className="space-y-0">
-            {architectureLayers.map((layer, idx) => (
-              <div key={idx}>
-                <LayerRow
-                  label={layer.label}
-                  boxes={layer.boxes}
-                  layerType={getLayerType(layer.label)}
-                />
-                {idx < architectureLayers.length - 1 && <FlowConnector />}
-              </div>
-            ))}
-          </div>
-
-          {/* Legend */}
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-8 pt-6 border-t border-border/40">
-            {architectureLegend.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-2.5 group cursor-default">
-                <div
-                  className="w-3 h-3 rounded-sm transition-transform duration-200 group-hover:scale-110"
-                  style={{ background: item.color }}
-                />
-                <span className="font-mono text-[10px] text-muted group-hover:text-foreground transition-colors">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
+        {/* Main container */}
+        <div className="mt-5">
+          {layers.map((layer, idx) => (
+            <LayerCard
+              key={layer.id}
+              layer={layer}
+              index={idx}
+              isLast={idx === layers.length - 1}
+            />
+          ))}
         </div>
+
+        {/* Competitor comparison */}
+        <CompetitorComparison />
       </div>
-      <SectionDivider className="mt-[30px]" />
+
+      <SectionDivider className="mt-8" />
     </section>
   );
 }

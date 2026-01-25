@@ -6,8 +6,6 @@ import type {
   RadarMetricPoint,
   ChangelogEntry,
   ComparisonRow,
-  ArchitectureLayer,
-  LegendItem,
   NavLink,
 } from './types';
 
@@ -296,49 +294,7 @@ export const comparisonData: ComparisonRow[] = [
   },
 ];
 
-export const architectureLayers: ArchitectureLayer[] = [
-  {
-    label: 'Your Code',
-    boxes: [
-      { name: 'Agent Definition', sub: 'struct MyAgent', highlight: false },
-      { name: 'Tool Implementations', sub: '#[derive(Tool)]', highlight: false },
-      { name: 'Workflows', sub: 'async fn', highlight: false },
-    ],
-  },
-  {
-    label: 'Core SDK',
-    boxes: [
-      { name: 'Agent Runtime', sub: 'Orchestration loop', highlight: true },
-      { name: 'Tool Registry', sub: 'Schema + validation', highlight: true },
-      { name: 'Memory Manager', sub: 'Context window', highlight: true },
-      { name: 'Router', sub: 'Model selection', highlight: true },
-    ],
-  },
-  {
-    label: 'Providers',
-    boxes: [
-      { name: 'anthropic', sub: 'Claude models', highlight: false },
-      { name: 'openai', sub: 'GPT models', highlight: false },
-      { name: 'ollama', sub: 'Local models', highlight: false },
-      { name: 'custom', sub: 'Implement trait', highlight: false },
-    ],
-  },
-  {
-    label: 'Storage',
-    boxes: [
-      { name: 'In-Memory', sub: 'Default', highlight: false },
-      { name: 'SQLite', sub: 'Persistent', highlight: false },
-      { name: 'Redis', sub: 'Distributed', highlight: false },
-      { name: 'Qdrant', sub: 'Vector search', highlight: false },
-    ],
-  },
-];
-
-export const architectureLegend: LegendItem[] = [
-  { color: 'var(--accent)', label: 'Core SDK (always included)' },
-  { color: 'var(--brand-heather)', label: 'Feature-gated providers' },
-  { color: 'var(--brand-olive)', label: 'Optional storage backends' },
-];
+// Architecture data is now colocated in ArchitectureSection.tsx for better maintainability
 
 export const navLinks: NavLink[] = [
   { label: 'Docs', href: '/docs' },
