@@ -1,28 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Pie, PieChart, Sector, type PieSectorShapeProps } from 'recharts';
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from '@/app/_shared/data';
-
-const chartConfig = {
-  agentsSdk: {
-    label: 'agents-sdk',
-    color: 'var(--chart-1)',
-  },
-  langchain: {
-    label: 'LangChain',
-    color: 'var(--chart-2)',
-  },
-  llamaindex: {
-    label: 'LlamaIndex',
-    color: 'var(--chart-3)',
-  },
-} satisfies ChartConfig;
+import { Pie, PieChart, Sector, Tooltip, type PieSectorShapeProps } from 'recharts';
 
 const COLORS = {
   agentsSdk: 'var(--chart-1)',
@@ -95,6 +74,13 @@ function renderActiveShape(props: unknown): React.JSX.Element {
   );
 }
 
+interface ChartDataItem {
+  name: string;
+  value: number;
+  fill: string;
+  color: string;
+}
+
 interface MetricPieChartProps {
   metricKey: string;
   rawValues: RawValues;
@@ -130,33 +116,32 @@ export function MetricPieChart({ metricKey, rawValues }: MetricPieChartProps): R
   }, [metricKey, rawValues]);
 
   return (
-    <ChartContainer config={chartConfig} className="aspect-square w-full max-w-[180px] mx-auto">
-      <PieChart>
-        <ChartTooltip
-          content={
-            <ChartTooltipContent
-              hideLabel
-              formatter={(
-                value: number,
-                _name: string,
-                item: { payload?: Record<string, unknown> }
-              ) => {
-                const payload = item.payload as { color?: string; name?: string } | undefined;
-                return (
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className="w-2.5 h-2.5 rounded-full"
-                        style={{ backgroundColor: payload?.color }}
-                      />
-                      <span className="text-muted-foreground">{payload?.name}</span>
-                    </div>
-                    <span className="font-mono font-medium tabular-nums">{value}%</span>
+    <div className="w-full max-w-[180px] mx-auto flex items-center justify-center">
+      <PieChart width={180} height={180}>
+        <Tooltip
+          content={(props): React.JSX.Element | null => {
+            const { active, payload } = props as {
+              active?: boolean;
+              payload?: readonly { payload: ChartDataItem }[];
+            };
+            const firstItem = payload?.[0];
+            if (!active || !firstItem) return null;
+            const data = firstItem.payload;
+            return (
+              <div className="border-border/50 bg-background rounded-lg border px-2.5 py-1.5 text-xs shadow-xl">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2">
+                    <div
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: data.color }}
+                    />
+                    <span className="text-muted-foreground">{data.name}</span>
                   </div>
-                );
-              }}
-            />
-          }
+                  <span className="font-mono font-medium tabular-nums">{data.value}%</span>
+                </div>
+              </div>
+            );
+          }}
         />
         <Pie
           data={chartData}
@@ -192,6 +177,6 @@ export function MetricPieChart({ metricKey, rawValues }: MetricPieChartProps): R
           }}
         />
       </PieChart>
-    </ChartContainer>
+    </div>
   );
 }
