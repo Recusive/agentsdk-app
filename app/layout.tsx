@@ -151,6 +151,7 @@ export default function RootLayout({ children }: RootLayoutProps): React.JSX.Ele
     <html
       lang="en"
       className={`${GeistSans.variable} ${GeistMono.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
